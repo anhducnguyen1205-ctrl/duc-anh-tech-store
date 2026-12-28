@@ -1,9 +1,13 @@
 """PostgreSQL connection and migrations."""
 import os
 import json
+import threading
+import time
 from pathlib import Path
 
 import psycopg2
+from psycopg2 import extensions as pg_ext
+from psycopg2.pool import ThreadedConnectionPool
 from dotenv import load_dotenv
 from psycopg2.extras import RealDictCursor
 
@@ -25,9 +29,116 @@ DB_CONFIG = {
     "port": os.getenv("DB_PORT", "5432"),
 }
 
+_POOL_LOCK = threading.Lock()
+_DB_POOL = None
+_CONN_LAST_USED: dict[int, float] = {}
+
+
+def _get_pool():
+    global _DB_POOL
+    if _DB_POOL is None:
+        with _POOL_LOCK:
+            if _DB_POOL is None:
+                _DB_POOL = ThreadedConnectionPool(
+                    minconn=1,
+                    maxconn=int(os.getenv("DB_POOL_MAX", "10")),
+                    dsn=DATABASE_URL,
+                    cursor_factory=RealDictCursor,
+                    keepalives=1,
+                    keepalives_idle=30,
+                    keepalives_interval=10,
+                    keepalives_count=5,
+                )
+    return _DB_POOL
+
+
+class _PooledConnection:
+    """Wrapper trả kết nối về ThreadedConnectionPool khi close() hoặc thoát khối with."""
+
+    def __init__(self, pool: ThreadedConnectionPool, conn):
+        object.__setattr__(self, "_pool", pool)
+        object.__setattr__(self, "_conn", conn)
+        object.__setattr__(self, "_released", False)
+
+    def __getattr__(self, name):
+        return getattr(self._conn, name)
+
+    def __setattr__(self, name, value):
+        setattr(self._conn, name, value)
+
+    def close(self):
+        if self._released:
+            return
+        object.__setattr__(self, "_released", True)
+        conn = self._conn
+        broken = bool(conn.closed)
+        if not broken:
+            try:
+                status = conn.info.transaction_status
+                if status in (pg_ext.TRANSACTION_STATUS_INTRANS, pg_ext.TRANSACTION_STATUS_INERROR):
+                    conn.rollback()
+            except Exception:
+                broken = True
+        if broken:
+            _CONN_LAST_USED.pop(id(conn), None)
+        else:
+            _CONN_LAST_USED[id(conn)] = time.monotonic()
+        try:
+            self._pool.putconn(conn, close=broken)
+        except Exception:
+            pass
+
+    def __enter__(self):
+        return self
+
+    def __exit__(self, exc_type, exc_val, exc_tb):
+        try:
+            if exc_type is None:
+                self._conn.commit()
+            else:
+                self._conn.rollback()
+        finally:
+            self.close()
+        return False
+
+    def __del__(self):
+        try:
+            self.close()
+        except Exception:
+            pass
+
+
+def _acquire_pooled_conn():
+    pool = _get_pool()
+    for _ in range(2):
+        conn = pool.getconn()
+        now = time.monotonic()
+        last_used = _CONN_LAST_USED.get(id(conn), 0.0)
+        if conn.closed:
+            _CONN_LAST_USED.pop(id(conn), None)
+            pool.putconn(conn, close=True)
+            continue
+        # Kiểm tra nhanh nếu kết nối idle quá 45 giây (phòng Neon auto-suspend)
+        if last_used and (now - last_used) > 45:
+            try:
+                with conn.cursor() as cur:
+                    cur.execute("SELECT 1")
+                conn.rollback()
+            except Exception:
+                _CONN_LAST_USED.pop(id(conn), None)
+                try:
+                    pool.putconn(conn, close=True)
+                except Exception:
+                    pass
+                continue
+        return _PooledConnection(pool, conn)
+    conn = pool.getconn()
+    return _PooledConnection(pool, conn)
+
+
 def get_db(actor=None):
     if DATABASE_URL:
-        conn = psycopg2.connect(DATABASE_URL, cursor_factory=RealDictCursor)
+        conn = _acquire_pooled_conn()
     else:
         conn = psycopg2.connect(**DB_CONFIG, cursor_factory=RealDictCursor)
     if actor:

@@ -29,6 +29,7 @@ import requests as http_requests
 from dotenv import load_dotenv
 from fastapi import BackgroundTasks, Depends, FastAPI, File, Form, HTTPException, Query, Request, UploadFile
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.middleware.gzip import GZipMiddleware
 from fastapi.responses import FileResponse, JSONResponse, RedirectResponse, StreamingResponse
 from fastapi.staticfiles import StaticFiles
 from fastapi.security import HTTPAuthorizationCredentials, HTTPBearer
@@ -5387,7 +5388,19 @@ app.mount(
     name="store",
 )
 
-# Bọc toàn bộ ứng dụng để cả phản hồi 500 cũng có header CORS.
+@app.middleware("http")
+async def add_static_cache_headers(request: Request, call_next):
+    response = await call_next(request)
+    path = request.url.path
+    if path.startswith("/store/images/"):
+        response.headers.setdefault("Cache-Control", "public, max-age=86400")
+    elif path.startswith("/store/") and path.endswith((".css", ".js", ".svg", ".woff2")):
+        response.headers.setdefault("Cache-Control", "public, max-age=300")
+    return response
+
+
+# Bọc nén GZip + CORS để cả phản hồi 500 cũng có header CORS.
+app = GZipMiddleware(app, minimum_size=500)
 app = CORSMiddleware(
     app,
     allow_origins=CORS_ORIGINS,
