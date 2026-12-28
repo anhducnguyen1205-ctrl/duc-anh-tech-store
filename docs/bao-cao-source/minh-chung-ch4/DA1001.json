@@ -1,0 +1,45 @@
+{
+  "before": {
+    "order": {
+      "order_code": "DA1001",
+      "status": "pending",
+      "payment_status": "unpaid",
+      "total_amount": 390000,
+      "shipping_type": "showroom_thuduc",
+      "delivery_method": "pickup",
+      "refunded": false,
+      "quantity": 1,
+      "lines": 1,
+      "stock": 31
+    },
+    "advice": {
+      "suggested": 1,
+      "viewed": 1,
+      "added": 1,
+      "active": 1,
+      "completed": 0
+    }
+  },
+  "after": {
+    "order": {
+      "order_code": "DA1001",
+      "status": "cancelled",
+      "payment_status": "unpaid",
+      "total_amount": 390000,
+      "shipping_type": "showroom_thuduc",
+      "delivery_method": "pickup",
+      "refunded": false,
+      "quantity": 1,
+      "lines": 1,
+      "stock": 32
+    },
+    "advice": {
+      "suggested": 1,
+      "viewed": 1,
+      "added": 1,
+      "active": 0,
+      "completed": 0
+    }
+  },
+  "http": 200
+}

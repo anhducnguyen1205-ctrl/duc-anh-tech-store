@@ -1,0 +1,68 @@
+﻿Trích kết quả kiểm thử ngày 27/12/2026
+py -3 -B -X utf8 -m unittest discover -v
+
+test_01_register (tests.test_shop.Shop.test_01_register) ... ok
+test_02_duplicate (tests.test_shop.Shop.test_02_duplicate) ... ok
+test_03_login (tests.test_shop.Shop.test_03_login) ... ok
+test_04_guest (tests.test_shop.Shop.test_04_guest) ... ok
+test_05_permissions (tests.test_shop.Shop.test_05_permissions) ... ok
+test_06_catalog (tests.test_shop.Shop.test_06_catalog) ... ok
+test_07_product (tests.test_shop.Shop.test_07_product) ... ok
+test_08_cart_empty (tests.test_shop.Shop.test_08_cart_empty) ... ok
+test_09_merge (tests.test_shop.Shop.test_09_merge) ... ok
+test_10_oversell (tests.test_shop.Shop.test_10_oversell) ... ok
+test_11_delivery (tests.test_shop.Shop.test_11_delivery) ... ok
+test_12_pending (tests.test_shop.Shop.test_12_pending) ... ok
+test_13_unverified (tests.test_shop.Shop.test_13_unverified) ... ok
+test_14_paid (tests.test_shop.Shop.test_14_paid) ... ok
+test_15_cancel (tests.test_shop.Shop.test_15_cancel) ... ok
+test_16_end_state (tests.test_shop.Shop.test_16_end_state) ... ok
+test_17_expiry (tests.test_shop.Shop.test_17_expiry) ... ok
+test_18_release (tests.test_shop.Shop.test_18_release) ... ok
+test_19_refund (tests.test_shop.Shop.test_19_refund) ... ok
+test_20_audit (tests.test_shop.Shop.test_20_audit) ... ok
+test_cancelled_refund (tests.test_shop.Shop.test_cancelled_refund) ... ok
+test_cancelled_transfer_not_received (tests.test_shop.Shop.test_cancelled_transfer_not_received) ... ok
+test_cancelled_transfer_received_once (tests.test_shop.Shop.test_cancelled_transfer_received_once) ... ok
+test_catalog_price_without_voucher (tests.test_shop.Shop.test_catalog_price_without_voucher) ... ok
+test_chat_combo_requires_two_categories_and_total_budget (tests.test_shop.Shop.test_chat_combo_requires_two_categories_and_total_budget) ... ok
+test_chat_conversion_counts_replies_once (tests.test_shop.Shop.test_chat_conversion_counts_replies_once) ... ok
+test_chat_conversion_ignores_unrelated_and_expired_events (tests.test_shop.Shop.test_chat_conversion_ignores_unrelated_and_expired_events) ... ok
+test_chat_conversion_mixed_order_and_refund (tests.test_shop.Shop.test_chat_conversion_mixed_order_and_refund) ... ok
+test_chat_conversion_repeated_orders_and_rejected_checkout (tests.test_shop.Shop.test_chat_conversion_repeated_orders_and_rejected_checkout) ... ok
+test_chat_latest_budget_json_and_stream (tests.test_shop.Shop.test_chat_latest_budget_json_and_stream) ... ok
+test_chat_measurement_failure_does_not_cancel_order (tests.test_shop.Shop.test_chat_measurement_failure_does_not_cancel_order) ... ok
+test_chat_stream (tests.test_shop.Shop.test_chat_stream) ... ok
+test_clarify_tv04 (tests.test_shop.Shop.test_clarify_tv04) ... ok
+test_combo_costs (tests.test_shop.Shop.test_combo_costs) ... ok
+test_delete_user_guards (tests.test_shop.Shop.test_delete_user_guards) ... ok
+test_demo_staff_accounts (tests.test_shop.Shop.test_demo_staff_accounts) ... ok
+test_device_compatibility (tests.test_shop.Shop.test_device_compatibility) ... ok
+test_hold_invalid (tests.test_shop.Shop.test_hold_invalid) ... ok
+test_invalid_receipt_no_stock_change (tests.test_shop.Shop.test_invalid_receipt_no_stock_change) ... ok
+test_multiturn_chat_tv01 (tests.test_shop.Shop.test_multiturn_chat_tv01) ... ok
+test_otp_bruteforce_lockout (tests.test_shop.Shop.test_otp_bruteforce_lockout) ... ok
+test_product_deletion_with_active_order (tests.test_shop.Shop.test_product_deletion_with_active_order) ... ok
+test_product_edit_preserves_order_stock (tests.test_shop.Shop.test_product_edit_preserves_order_stock) ... ok
+test_product_video (tests.test_shop.Shop.test_product_video) ... ok
+test_profit_snapshot (tests.test_shop.Shop.test_profit_snapshot) ... ok
+test_rate_limiter_sliding_window (tests.test_shop.Shop.test_rate_limiter_sliding_window) ... ok
+test_rating (tests.test_shop.Shop.test_rating) ... ok
+test_receipt_migration (tests.test_shop.Shop.test_receipt_migration) ... ok
+test_receipt_multiple_lines (tests.test_shop.Shop.test_receipt_multiple_lines) ... ok
+test_receipt_once (tests.test_shop.Shop.test_receipt_once) ... ok
+test_restart (tests.test_shop.Shop.test_restart) ... ok
+test_retail_roles (tests.test_shop.Shop.test_retail_roles) ... ok
+test_setup (tests.test_shop.Shop.test_setup) ... ok
+test_setup_catalog_change (tests.test_shop.Shop.test_setup_catalog_change) ... ok
+test_setup_reason_uses_final_products (tests.test_shop.Shop.test_setup_reason_uses_final_products) ... ok
+test_stale_checkout_total (tests.test_shop.Shop.test_stale_checkout_total) ... ok
+test_voucher_protected_until_cancel (tests.test_shop.Shop.test_voucher_protected_until_cancel) ... ok
+test_errors (tests.test_videos.Reviews.test_errors) ... ok
+test_links (tests.test_videos.Reviews.test_links) ... ok
+test_match_and_rank (tests.test_videos.Reviews.test_match_and_rank) ... ok
+test_search (tests.test_videos.Reviews.test_search) ... ok
+
+Ran 61 tests in 36.357s
+
+OK

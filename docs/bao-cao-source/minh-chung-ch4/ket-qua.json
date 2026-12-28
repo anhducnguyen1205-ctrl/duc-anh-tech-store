@@ -1,0 +1,474 @@
+[
+  {
+    "case": "CN01",
+    "time": "2026-12-27T07:08:03+07:00",
+    "action": "Đăng ký tài khoản mới",
+    "expected": "Hiện tên khách và tạo đúng một tài khoản khách.",
+    "ui": "Khách Kiểm Thử\nreview@example.test\nĐơn hàng của tôi\nHồ sơ cá nhân\nĐăng xuất",
+    "db": {
+      "accounts": 1,
+      "role": "customer"
+    },
+    "pass": true
+  },
+  {
+    "case": "CN02",
+    "time": "2026-12-27T07:08:05+07:00",
+    "action": "Đăng ký lại cùng email",
+    "expected": "Báo trùng và không tạo thêm tài khoản.",
+    "ui": "Email này đã được đăng ký!",
+    "db": {
+      "accounts": 1,
+      "role": "customer"
+    },
+    "pass": true
+  },
+  {
+    "case": "CN03",
+    "time": "2026-12-27T07:08:07+07:00",
+    "action": "Đăng nhập tài khoản mới",
+    "expected": "Email trong phiên trùng bản ghi đăng ký.",
+    "ui": "Khách Kiểm Thử\nreview@example.test\nĐơn hàng của tôi\nHồ sơ cá nhân\nĐăng xuất",
+    "db": {
+      "accounts": 1,
+      "role": "customer"
+    },
+    "pass": true
+  },
+  {
+    "case": "CN04",
+    "time": "2026-12-27T07:08:09+07:00",
+    "action": "Khách chưa đăng nhập chọn thanh toán",
+    "expected": "Mở hộp thoại đăng nhập, chưa tạo đơn.",
+    "ui": "ĐỨC ANH TECH\nĐăng nhập\nĐăng ký\nĐăng nhập để tiếp tục đặt hàng\n\nGiỏ hàng vẫn được giữ nguyên. Bạn có thể theo dõi đơn hàng và nhận đầy đủ quyền lợ",
+    "db": {
+      "before": 1,
+      "after": 1
+    },
+    "pass": true
+  },
+  {
+    "case": "CN05",
+    "time": "2026-12-27T07:08:12+07:00",
+    "action": "Mở trang quản trị bằng quyền khách",
+    "expected": "Trở về cửa hàng, vai trò khách giữ nguyên.",
+    "ui": "/store/index.html Khách Kiểm Thử\nreview@example.test\nĐơn hàng của tôi\nHồ sơ cá nhân\nĐăng xuất",
+    "db": {
+      "accounts": 1,
+      "role": "customer"
+    },
+    "pass": true
+  },
+  {
+    "case": "CN06",
+    "time": "2026-12-27T07:08:13+07:00",
+    "action": "Chọn bộ lọc Dưới 500k, mở toàn bộ danh sách",
+    "expected": "Các mã trên giao diện trùng truy vấn giá trên danh mục mẫu.",
+    "ui": [
+      1,
+      2,
+      9,
+      10,
+      11,
+      25,
+      26,
+      27,
+      33,
+      34,
+      35,
+      41,
+      42,
+      43,
+      44
+    ],
+    "db": [
+      {
+        "id": 1,
+        "price": 450000
+      },
+      {
+        "id": 2,
+        "price": 490000
+      },
+      {
+        "id": 9,
+        "price": 290000
+      },
+      {
+        "id": 10,
+        "price": 350000
+      },
+      {
+        "id": 11,
+        "price": 390000
+      },
+      {
+        "id": 25,
+        "price": 140000
+      },
+      {
+        "id": 26,
+        "price": 160000
+      },
+      {
+        "id": 27,
+        "price": 320000
+      },
+      {
+        "id": 33,
+        "price": 320000
+      },
+      {
+        "id": 34,
+        "price": 390000
+      },
+      {
+        "id": 35,
+        "price": 450000
+      },
+      {
+        "id": 41,
+        "price": 90000
+      },
+      {
+        "id": 42,
+        "price": 245000
+      },
+      {
+        "id": 43,
+        "price": 260000
+      },
+      {
+        "id": 44,
+        "price": 290000
+      }
+    ],
+    "pass": true
+  },
+  {
+    "case": "CN07",
+    "time": "2026-12-27T07:08:14+07:00",
+    "action": "Mở chi tiết DAT-11",
+    "expected": "Tên, mã và giá khớp danh mục.",
+    "ui": "Chuột gaming có dây Logitech G102 Lightsync Gen 2",
+    "db": {
+      "sku": "DAT-11",
+      "name": "Chuột gaming có dây Logitech G102 Lightsync Gen 2",
+      "price": 390000,
+      "stock": 32
+    },
+    "pass": true
+  },
+  {
+    "case": "CN08",
+    "time": "2026-12-27T07:08:16+07:00",
+    "action": "Mở giỏ rỗng",
+    "expected": "Nút thanh toán bị khóa, không sinh đơn.",
+    "ui": "Giỏ hàng của bạn (0)\n\nMua thêm 500.000₫ để được Miễn phí vận chuyển\n\nGiỏ hàng đang trống\n\nTạm tính\n0",
+    "db": {
+      "before": 1,
+      "after": 1
+    },
+    "pass": true
+  },
+  {
+    "case": "CN09",
+    "time": "2026-12-27T07:08:19+07:00",
+    "action": "Thêm DAT-11 hai lần rồi đặt tại quầy",
+    "expected": "Một dòng số lượng 2, trừ đúng hai chiếc.",
+    "ui": [
+      [
+        11,
+        2
+      ]
+    ],
+    "db": {
+      "initial_stock": 32,
+      "order": {
+        "order_code": "DA1002",
+        "status": "pending",
+        "payment_status": "unpaid",
+        "total_amount": 780000,
+        "shipping_type": "showroom_thuduc",
+        "delivery_method": "pickup",
+        "refunded": false,
+        "quantity": 2,
+        "lines": 1,
+        "stock": 30
+      }
+    },
+    "pass": true
+  },
+  {
+    "case": "CN10",
+    "time": "2026-12-27T07:08:23+07:00",
+    "action": "Giỏ chứa hai chiếc, giảm tồn còn một rồi mở lại giỏ",
+    "expected": "Cảnh báo thiếu hàng, khóa thanh toán và không sinh đơn.",
+    "ui": "Chỉ còn 1 sản phẩm. Vui lòng giảm số lượng.",
+    "db": {
+      "stock": 1,
+      "before": 2,
+      "after": 2
+    },
+    "pass": true
+  },
+  {
+    "case": "CN11",
+    "time": "2026-12-27T07:08:28+07:00",
+    "action": "Chọn giao tiêu chuẩn tới Hà Nội rồi đổi sang nhận tại quầy",
+    "expected": "Ẩn giao 2 giờ, ghi đúng phương thức nhận tại quầy và không thu phí giao.",
+    "ui": {
+      "express_hidden": true,
+      "pickup": true
+    },
+    "db": {
+      "order_code": "DA1003",
+      "status": "pending",
+      "payment_status": "unpaid",
+      "total_amount": 390000,
+      "shipping_type": "showroom_thuduc",
+      "delivery_method": "pickup",
+      "refunded": false,
+      "quantity": 1,
+      "lines": 1,
+      "stock": 29
+    },
+    "pass": true
+  },
+  {
+    "case": "CN12",
+    "time": "2026-12-27T07:08:30+07:00",
+    "action": "Kiểm tra báo cáo sau khi tạo DA1003 trả tiền tại quầy",
+    "expected": "Chờ thu tăng 390.000 đồng, thực thu giữ nguyên.",
+    "ui": "Doanh thu thực thu\n0₫\nChờ thu · 1.170.000₫\nChưa có doanh thu\nXem báo cáo doanh thu",
+    "db": {
+      "before": {
+        "orders": 2,
+        "paid": 0,
+        "pending": 780000
+      },
+      "after": {
+        "orders": 3,
+        "paid": 0,
+        "pending": 1170000
+      }
+    },
+    "pass": true
+  },
+  {
+    "case": "CN13",
+    "time": "2026-12-27T07:08:33+07:00",
+    "action": "Xác nhận đơn VietQR trước khi nhận tiền",
+    "expected": "Không có lựa chọn giao hoặc hoàn tất, tiền chưa được xác nhận.",
+    "ui": [
+      "confirmed",
+      "cancelled"
+    ],
+    "db": {
+      "order_code": "DA1004",
+      "status": "confirmed",
+      "payment_status": "unpaid",
+      "total_amount": 415000,
+      "shipping_type": "standard",
+      "delivery_method": "delivery",
+      "refunded": false,
+      "quantity": 1,
+      "lines": 1,
+      "stock": 28
+    },
+    "pass": true
+  },
+  {
+    "case": "CN14",
+    "time": "2026-12-27T07:08:36+07:00",
+    "action": "Xác nhận tiền VietQR, giao rồi hoàn tất",
+    "expected": "Đơn hoàn tất và khoản tiền chỉ ghi nhận một lần.",
+    "ui": "Hoàn tất",
+    "db": {
+      "before": {
+        "orders": 4,
+        "paid": 0,
+        "pending": 1585000
+      },
+      "paid": {
+        "orders": 4,
+        "paid": 415000,
+        "pending": 1170000
+      },
+      "final": {
+        "orders": 4,
+        "paid": 415000,
+        "pending": 1170000
+      },
+      "order": {
+        "order_code": "DA1004",
+        "status": "completed",
+        "payment_status": "paid",
+        "total_amount": 415000,
+        "shipping_type": "standard",
+        "delivery_method": "delivery",
+        "refunded": false,
+        "quantity": 1,
+        "lines": 1,
+        "stock": 28
+      }
+    },
+    "pass": true
+  },
+  {
+    "case": "CN15",
+    "time": "2026-12-27T07:08:39+07:00",
+    "action": "Khách hủy DA1003 đang chờ xác nhận",
+    "expected": "Đơn bị hủy, không còn nút hủy, trả lại một chiếc.",
+    "ui": "Đơn hàng của tôi\nTheo dõi tiến trình giao hàng 2H & quản lý đơn tại Đức Anh Tech\n×\nTất cả\n4\nChờ xác nhận\n1\nXử lý / Giữ hàng\n0\nĐang giao\n0\nHoàn thành\n1\nĐã hủy\n2\nDA1004 27/12/2026\nGiao tận nơi\nVietQR\nĐã thanh toán\n✓\nChờ xác nhận\n✓\nĐang đóng gói\n✓\nĐang giao hàng\n4\nHoàn thành\nYêu cầu đổi hàng hoặc hoàn tiền\nChuột gaming có dây Logitech G102 Lightsync G",
+    "db": {
+      "initial_stock": 28,
+      "order": {
+        "order_code": "DA1003",
+        "status": "cancelled",
+        "payment_status": "unpaid",
+        "total_amount": 390000,
+        "shipping_type": "showroom_thuduc",
+        "delivery_method": "pickup",
+        "refunded": false,
+        "quantity": 1,
+        "lines": 1,
+        "stock": 29
+      }
+    },
+    "pass": true
+  },
+  {
+    "case": "CN16",
+    "time": "2026-12-27T07:08:43+07:00",
+    "action": "Hoàn tất đơn tại quầy",
+    "expected": "Không có bước đang giao và khóa trạng thái sau hoàn tất.",
+    "ui": [
+      "confirmed",
+      "completed",
+      "cancelled"
+    ],
+    "db": {
+      "order_code": "DA1005",
+      "status": "completed",
+      "payment_status": "paid",
+      "total_amount": 390000,
+      "shipping_type": "showroom_thuduc",
+      "delivery_method": "pickup",
+      "refunded": false,
+      "quantity": 1,
+      "lines": 1,
+      "stock": 28
+    },
+    "pass": true
+  },
+  {
+    "case": "CN17",
+    "time": "2026-12-27T07:08:47+07:00",
+    "action": "Giữ một chiếc, đặt hạn về quá khứ và quét hai lần",
+    "expected": "Phiếu hết hạn, tồn phục hồi đúng một lần.",
+    "ui": "Hết hạn",
+    "db": {
+      "stock": [
+        28,
+        27,
+        28,
+        28
+      ],
+      "hold": {
+        "id": 1,
+        "status": "Hết hạn",
+        "product_id": 11
+      }
+    },
+    "pass": true
+  },
+  {
+    "case": "CN18",
+    "time": "2026-12-27T07:08:52+07:00",
+    "action": "Đánh dấu khách đã đến thử hàng",
+    "expected": "Khóa phiếu và trả lại một chiếc vào tồn.",
+    "ui": "Đã đến Cửa hàng",
+    "db": {
+      "stock": [
+        28,
+        27,
+        28
+      ],
+      "hold": {
+        "id": 2,
+        "status": "Đã đến Showroom",
+        "product_id": 11
+      }
+    },
+    "pass": true
+  },
+  {
+    "case": "CN19",
+    "time": "2026-12-27T07:08:58+07:00",
+    "action": "Yêu cầu hoàn tiền, duyệt và nhập lại hàng thử",
+    "expected": "Đóng yêu cầu, loại khoản đã hoàn khỏi thực thu, trả kho một chiếc.",
+    "ui": "DA1005 · Hoàn 390.000₫ · Đã xử lý · Hoàn toàn bộ đơn thử nghiệm",
+    "db": {
+      "before": {
+        "orders": 5,
+        "paid": 805000,
+        "pending": 780000
+      },
+      "initial_stock": 28,
+      "after": {
+        "orders": 5,
+        "paid": 415000,
+        "pending": 780000
+      },
+      "order": {
+        "order_code": "DA1005",
+        "status": "completed",
+        "payment_status": "paid",
+        "total_amount": 390000,
+        "shipping_type": "showroom_thuduc",
+        "delivery_method": "pickup",
+        "refunded": true,
+        "quantity": 1,
+        "lines": 1,
+        "stock": 29
+      },
+      "service": {
+        "order_id": 5,
+        "kind": "refund",
+        "status": "resolved"
+      }
+    },
+    "pass": true
+  },
+  {
+    "case": "CN20",
+    "time": "2026-12-27T07:09:02+07:00",
+    "action": "Quản trị viên hủy đơn hai chiếc DA1002, xem nhật ký kho",
+    "expected": "Đúng người thao tác, tồn tăng hai chiếc.",
+    "ui": "07:08 27/12/2026\tChuột gaming có dây Logitech G102 Lightsync Gen 2\t29\t31\t2\t1",
+    "db": {
+      "initial_stock": 29,
+      "order": {
+        "order_code": "DA1002",
+        "status": "cancelled",
+        "payment_status": "unpaid",
+        "total_amount": 780000,
+        "shipping_type": "showroom_thuduc",
+        "delivery_method": "pickup",
+        "refunded": false,
+        "quantity": 2,
+        "lines": 1,
+        "stock": 31
+      },
+      "log": {
+        "actor": 1,
+        "record_id": 11,
+        "before_qty": 29,
+        "after_qty": 31
+      },
+      "admin": 1
+    },
+    "pass": true
+  }
+]

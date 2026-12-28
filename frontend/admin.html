@@ -1,0 +1,1275 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Quản trị — ĐỨC ANH TECH</title>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+
+  <!-- Immediate Theme Sync & RBAC Pre-Guard (trước khi render body) -->
+  <script>
+    (function () {
+      try {
+        var theme = localStorage.getItem("dat_theme") === "dark" ? "dark" : "light";
+        document.documentElement.setAttribute("data-theme", theme);
+
+        var token =
+          localStorage.getItem("dat_token") ||
+          localStorage.getItem("token") ||
+          localStorage.getItem("access_token") ||
+          "";
+        var rawUser = localStorage.getItem("dat_user") || localStorage.getItem("user");
+        var user = rawUser ? JSON.parse(rawUser) : null;
+        if (!token || !user || !["admin","sales","warehouse"].includes(user.role)) {
+          window.location.replace("index.html");
+        }
+      } catch (_) {
+        window.location.replace("index.html");
+      }
+    })();
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="admin.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js" defer></script>
+  <script src="https://unpkg.com/lucide@latest" defer></script>
+  <script src="api-config.js" defer></script>
+  <script src="operations.js" defer></script>
+  <script src="chat-analytics.js" defer></script>
+  <script src="retail.js" defer></script>
+  <script src="admin.js" defer></script>
+</head>
+<body class="admin-auth-pending">
+  <!-- Auth Verification Overlay -->
+  <div id="authGateOverlay" class="auth-gate-overlay" aria-live="polite">
+    <div class="auth-gate-card">
+      <div class="spinner-ring"></div>
+      <p>Đang xác thực quyền truy cập...</p>
+    </div>
+  </div>
+
+  <!-- Mobile Sidebar Backdrop -->
+  <div id="sidebarBackdrop" class="sidebar-backdrop" aria-hidden="true"></div>
+
+  <!-- Main Admin Shell -->
+  <div class="admin-shell">
+    <!-- LEFT SIDEBAR -->
+    <aside id="adminSidebar" class="admin-sidebar" aria-label="Điều hướng quản trị">
+      <div class="sidebar-header">
+        <a href="index.html" class="brand-logo" title="Về trang cửa hàng" style="display:inline-flex;align-items:center;gap:10px;text-decoration:none;">
+          <svg width="28" height="28" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <path fill-rule="evenodd" clip-rule="evenodd" d="M4 6H17L23 12V24L17 30H4V6ZM9.5 11.5V24.5H14.8L17.5 21.8V14.2L14.8 11.5H9.5Z" fill="currentColor"/>
+            <path d="M20.5 6H26.5L32.5 12V24L26.5 30H20.5L26.5 24V12L20.5 6Z" fill="#E11D48"/>
+          </svg>
+          <span style="display:inline-flex;align-items:center;gap:6px;font-size:19px;line-height:1;letter-spacing:-0.02em;white-space:nowrap;">
+            <strong style="font-weight:800;">ĐỨC ANH</strong>
+            <span style="font-weight:800;color:var(--accent);letter-spacing:-0.02em;">TECH</span>
+          </span>
+        </a>
+        <div class="admin-user-card">
+          <div class="admin-avatar" id="adminAvatar">AD</div>
+          <div class="admin-user-meta">
+            <strong id="adminUserName">Quản trị viên</strong>
+            <span id="adminUserEmail">admin@ducanhtech.vn</span>
+          </div>
+        </div>
+      </div>
+
+      <nav class="sidebar-nav" role="tablist" aria-label="Các mục quản trị">
+        <button type="button" class="nav-item active" data-tab="dashboard" role="tab" aria-selected="true">
+          <span class="nav-icon" aria-hidden="true"><i data-lucide="layout-dashboard" aria-hidden="true"></i></span>
+          <span class="nav-label">Tổng quan</span>
+        </button>
+        <button type="button" class="nav-item" data-tab="advice" role="tab" aria-selected="false" aria-controls="tab-advice">
+          <span class="nav-icon" aria-hidden="true"><i data-lucide="chart-no-axes-combined"></i></span>
+          <span class="nav-label">Hiệu quả AI</span>
+        </button>
+        <button type="button" class="nav-item" data-tab="products" role="tab" aria-selected="false">
+          <span class="nav-icon" aria-hidden="true"><i data-lucide="package" aria-hidden="true"></i></span>
+          <span class="nav-label">Sản phẩm</span>
+          <span class="nav-pill" id="navProductsBadge">0</span>
+        </button>
+        <button type="button" class="nav-item" data-tab="orders" role="tab" aria-selected="false">
+          <span class="nav-icon" aria-hidden="true"><i data-lucide="shopping-bag" aria-hidden="true"></i></span>
+          <span class="nav-label">Đơn hàng</span>
+          <span class="nav-pill" id="navPendingOrdersBadge">0</span>
+        </button>
+        <button type="button" class="nav-item" data-tab="reservations" role="tab" aria-selected="false">
+          <span class="nav-icon" aria-hidden="true"><i data-lucide="store" aria-hidden="true"></i></span>
+          <span class="nav-label">Giữ hàng tại Cửa hàng</span>
+          <span class="nav-pill" id="navReservationsBadge">0</span>
+        </button>
+        <button type="button" class="nav-item" data-tab="customers" role="tab" aria-selected="false">
+          <span class="nav-icon" aria-hidden="true"><i data-lucide="users" aria-hidden="true"></i></span>
+          <span class="nav-label">Tài khoản</span>
+          <span class="nav-pill" id="navCustomersBadge">0</span>
+        </button>
+        <button type="button" class="nav-item" data-tab="reviews" role="tab" aria-selected="false">
+          <span class="nav-icon" aria-hidden="true"><i data-lucide="star" aria-hidden="true"></i></span>
+          <span class="nav-label">Đánh giá</span>
+          <span class="nav-pill" id="navReviewsBadge">0</span>
+        </button>
+        <button type="button" class="nav-item" data-tab="vouchers" role="tab" aria-selected="false">
+          <span class="nav-icon" aria-hidden="true">
+            <i data-lucide="ticket-percent" aria-hidden="true"></i>
+          </span>
+          <span class="nav-label">Mã giảm giá</span>
+          <span class="nav-pill" id="navVouchersBadge">0</span>
+        </button>
+        <button type="button" class="nav-item" data-tab="retail" role="tab" aria-selected="false">
+          <span class="nav-icon"><i data-lucide="warehouse"></i></span><span class="nav-label">Nhập kho</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <button type="button" id="themeToggleBtn" class="sidebar-action-btn">
+          <span id="themeToggleIcon" aria-hidden="true"><i data-lucide="moon" aria-hidden="true"></i></span>
+          <span id="themeToggleLabel">Chế độ Tối</span>
+        </button>
+        <a href="index.html" class="sidebar-action-btn">
+          <span aria-hidden="true"><i data-lucide="external-link" aria-hidden="true"></i></span>
+          <span>Về trang cửa hàng</span>
+        </a>
+        <button type="button" id="logoutBtn" class="sidebar-action-btn danger">
+          <span aria-hidden="true"><i data-lucide="log-out" aria-hidden="true"></i></span>
+          <span>Đăng xuất</span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- RIGHT MAIN CONTENT -->
+    <div class="admin-main">
+      <!-- Top Bar -->
+      <header class="admin-topbar">
+        <div class="topbar-left">
+          <button type="button" id="mobileMenuBtn" class="icon-btn mobile-only" aria-label="Mở menu">
+            <i data-lucide="panel-left" aria-hidden="true"></i>
+          </button>
+          <div>
+            <h1 id="pageTitle" class="page-title">Tổng quan hệ thống</h1>
+            <p id="pageSubtitle" class="page-subtitle">Theo dõi doanh thu, đơn hàng O2O và tồn kho theo thời gian thực</p>
+          </div>
+        </div>
+        <div class="topbar-right">
+          <button type="button" id="operationsBtn" class="btn btn-secondary btn-sm">Vận hành</button>
+          <button type="button" id="refreshBtn" class="btn btn-secondary btn-sm" aria-label="Làm mới">
+            <span aria-hidden="true"><i data-lucide="refresh-cw" aria-hidden="true"></i></span>
+            <span>Làm mới</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- TAB 1: TỔNG QUAN (DASHBOARD BENTO + CHART.JS) -->
+      <section id="tab-retail" class="tab-panel" role="tabpanel" hidden></section>
+      <section id="tab-advice" class="tab-panel" role="tabpanel" aria-label="Hiệu quả tư vấn AI" hidden>
+        <div class="advice-toolbar">
+          <span><i data-lucide="messages-square" aria-hidden="true"></i> Chatbot cửa hàng</span>
+          <div class="advice-period" role="group" aria-label="Thời gian tư vấn">
+            <button type="button" data-period="7d" aria-pressed="false">7 ngày</button>
+            <button type="button" data-period="30d" aria-pressed="true">30 ngày</button>
+            <button type="button" data-period="all" aria-pressed="false">Tất cả</button>
+          </div>
+        </div>
+        <div id="adviceReport" aria-live="polite"></div>
+      </section>
+      <section id="tab-dashboard" class="tab-panel active" role="tabpanel">
+        <!-- 4 Bento KPI Cards -->
+        <div class="bento-kpi-grid">
+          <article
+            class="kpi-card kpi-revenue kpi-clickable"
+            id="kpiRevenueCard"
+            role="button"
+            tabindex="0"
+            title="Bấm để xem báo cáo doanh thu chi tiết"
+          >
+            <div class="kpi-top">
+              <span class="kpi-label">Doanh thu thực thu</span>
+              <span class="kpi-icon"><i data-lucide="wallet" aria-hidden="true"></i></span>
+            </div>
+            <div class="kpi-value" id="kpiRevenue">0₫</div>
+            <small id="pendingRevenue"></small>
+            <div class="kpi-o2o-split">
+              <span class="o2o-pill kpi-context" id="kpiAverageOrder">— / đơn</span>
+            </div>
+            <div class="kpi-foot kpi-link-hint">Xem báo cáo doanh thu <i data-lucide="arrow-right" aria-hidden="true"></i></div>
+          </article>
+
+          <article
+            class="kpi-card kpi-orders kpi-clickable"
+            id="kpiOrdersCard"
+            role="button"
+            tabindex="0"
+            title="Bấm để xem danh sách đơn hàng"
+          >
+            <div class="kpi-top">
+              <span class="kpi-label">Tổng đơn hàng (O2O)</span>
+              <span class="kpi-icon"><i data-lucide="shopping-cart" aria-hidden="true"></i></span>
+            </div>
+            <div class="kpi-value" id="kpiOrders">0</div>
+            <div class="kpi-o2o-split">
+              <span class="o2o-pill o2o-delivery" id="kpiDeliveryBadge"><i data-lucide="truck" aria-hidden="true"></i> <span>Giao tận nơi: 0 (0%)</span></span>
+              <span class="o2o-pill o2o-pickup" id="kpiPickupBadge"><i data-lucide="store" aria-hidden="true"></i> <span>Cửa hàng: 0 (0%)</span></span>
+            </div>
+            <div class="kpi-foot kpi-link-hint">Xem danh sách đơn hàng <i data-lucide="arrow-right" aria-hidden="true"></i></div>
+          </article>
+
+          <article
+            class="kpi-card kpi-low-stock kpi-clickable"
+            id="kpiLowStockCard"
+            role="button"
+            tabindex="0"
+            title="Bấm để xem danh sách sản phẩm sắp hết hàng"
+          >
+            <div class="kpi-top">
+              <span class="kpi-label">Sắp hết hàng (&lt; 5)</span>
+              <span class="kpi-icon"><i data-lucide="triangle-alert" aria-hidden="true"></i></span>
+            </div>
+            <div class="kpi-value" id="kpiLowStock">0</div>
+            <div class="kpi-o2o-split">
+              <span class="o2o-pill kpi-context" id="kpiStockBadge">—</span>
+            </div>
+            <div class="kpi-foot kpi-link-hint">Xem hàng sắp hết <i data-lucide="arrow-right" aria-hidden="true"></i></div>
+          </article>
+
+          <article
+            class="kpi-card kpi-customers kpi-clickable"
+            id="kpiCustomersCard"
+            role="button"
+            tabindex="0"
+            title="Bấm để xem danh sách tài khoản"
+          >
+            <div class="kpi-top">
+              <span class="kpi-label">Tổng khách hàng</span>
+              <span class="kpi-icon"><i data-lucide="users" aria-hidden="true"></i></span>
+            </div>
+            <div class="kpi-value" id="kpiCustomers">0</div>
+            <div class="kpi-o2o-split">
+              <span class="o2o-pill kpi-context" id="kpiCustomerAccounts">— tài khoản</span>
+            </div>
+            <div class="kpi-foot kpi-link-hint">Xem tài khoản <i data-lucide="arrow-right" aria-hidden="true"></i></div>
+          </article>
+        </div>
+
+        <section class="stock-card dashboard-profit" aria-label="Lãi gộp ước tính">
+          <h2>Lãi gộp ước tính từ trước đến nay</h2>
+          <div id="dashboardProfit"></div>
+        </section>
+
+        <!-- 2 Charts Bento Grid -->
+        <div class="bento-charts-grid">
+          <article class="panel-card chart-card chart-card-wide">
+            <div class="panel-header">
+              <div>
+                <h2 class="panel-title">Doanh thu và lãi gộp</h2>
+                <p class="panel-desc" id="revenueChartSubtitle">Biến động doanh thu 7 ngày qua</p>
+              </div>
+              <div class="dashboard-range-group" id="dashboardRangeGroup" role="group" aria-label="Chọn mốc thời gian doanh thu">
+                <button type="button" class="dashboard-range-btn" data-range="1d" aria-pressed="false">Hôm nay</button>
+                <button type="button" class="dashboard-range-btn active" data-range="7d" aria-pressed="true">7 ngày</button>
+                <button type="button" class="dashboard-range-btn" data-range="30d" aria-pressed="false">30 ngày</button>
+                <button type="button" class="dashboard-range-btn" data-range="1y" aria-pressed="false">1 năm</button>
+              </div>
+            </div>
+            <div class="chart-wrap">
+              <canvas id="revenueChart"></canvas>
+              <div id="revenueChartEmpty" class="chart-empty" hidden>
+                Chưa có dữ liệu doanh thu để vẽ biểu đồ.
+              </div>
+            </div>
+          </article>
+
+          <article class="panel-card chart-card">
+            <div class="panel-header">
+              <div>
+                <h2 class="panel-title">Tỷ trọng theo 7 danh mục</h2>
+                <p class="panel-desc">Phân bổ doanh số theo nhóm sản phẩm</p>
+              </div>
+            </div>
+            <div class="chart-wrap chart-wrap-doughnut">
+              <canvas id="categoryChart" role="img" aria-label="Tỷ trọng doanh thu theo danh mục"></canvas>
+              <div id="categoryChartEmpty" class="chart-empty" hidden>
+                Chưa có doanh số phát sinh theo danh mục.
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <div class="dashboard-activity-grid">
+          <article class="panel-card dashboard-activity-card" aria-labelledby="recentOrdersTitle">
+            <div class="panel-header">
+              <h2 class="panel-title" id="recentOrdersTitle"><i data-lucide="clock" aria-hidden="true"></i> Đơn hàng gần đây</h2>
+              <button type="button" class="dashboard-action" data-dashboard-tab="orders">
+                Xem tất cả <i data-lucide="arrow-right" aria-hidden="true"></i>
+              </button>
+            </div>
+            <div class="table-wrap" role="region" aria-labelledby="recentOrdersTitle" tabindex="0">
+              <table class="dashboard-orders-table">
+                <thead>
+                  <tr>
+                    <th scope="col">Mã đơn</th>
+                    <th scope="col">Khách hàng</th>
+                    <th scope="col">Hình thức</th>
+                    <th scope="col" class="text-right">Tổng tiền</th>
+                    <th scope="col">Trạng thái</th>
+                  </tr>
+                </thead>
+                <tbody id="recentOrdersBody">
+                  <tr><td colspan="5" class="table-empty">Đang tải đơn hàng…</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </article>
+
+          <article class="panel-card dashboard-activity-card" aria-labelledby="topProductsTitle">
+            <div class="panel-header">
+              <h2 class="panel-title" id="topProductsTitle"><i data-lucide="flame" aria-hidden="true"></i> Top sản phẩm bán chạy</h2>
+              <button type="button" class="dashboard-action" data-dashboard-tab="products">
+                Kho sản phẩm <i data-lucide="arrow-right" aria-hidden="true"></i>
+              </button>
+            </div>
+            <ol class="dashboard-product-list" id="topProductsList" role="list">
+              <li class="table-empty">Đang tải sản phẩm…</li>
+            </ol>
+          </article>
+        </div>
+
+        <article class="panel-card funnel-card" id="funnelPanel" aria-labelledby="funnelTitle">
+          <div class="panel-header">
+            <div>
+              <h2 class="panel-title" id="funnelTitle"><i data-lucide="filter" aria-hidden="true"></i> Phễu hành vi mua hàng &amp; Tỷ lệ bỏ giỏ</h2>
+              <p class="panel-desc">Đo lường phiên mua sắm từ xem sản phẩm đến đặt hàng thành công</p>
+            </div>
+            <div class="funnel-period-group" id="funnelPeriodGroup" role="group" aria-label="Khoảng thời gian phễu mua hàng">
+              <button type="button" class="btn btn-secondary btn-xs" data-funnel-period="7d" aria-pressed="false">7 ngày</button>
+              <button type="button" class="btn btn-secondary btn-xs active" data-funnel-period="30d" aria-pressed="true">30 ngày</button>
+              <button type="button" class="btn btn-secondary btn-xs" data-funnel-period="all" aria-pressed="false">Tất cả</button>
+            </div>
+          </div>
+          <div id="funnelBody" class="funnel-body" aria-live="polite">
+            <div class="table-empty">Đang tải dữ liệu phễu mua hàng…</div>
+          </div>
+        </article>
+      </section>
+
+      <!-- TAB 2: QUẢN LÝ SẢN PHẨM -->
+      <section id="tab-products" class="tab-panel" role="tabpanel" hidden>
+        <div class="panel-card">
+          <div class="toolbar-stack">
+            <div class="toolbar-top">
+              <button type="button" class="featured-counter-pill" id="featuredCounterPill" aria-pressed="false" title="Lọc sản phẩm đang hiển thị trang chủ">
+                <span aria-hidden="true"><i data-lucide="star" aria-hidden="true"></i></span>
+                <span>Đang hiển thị trang chủ: <strong id="featuredCountText">0 / 0</strong></span>
+              </button>
+              <button type="button" class="btn btn-secondary" id="fillVideos">Tìm video còn thiếu</button>
+              <button type="button" id="addProductBtn" class="btn btn-primary">
+                <span><i data-lucide="plus" aria-hidden="true"></i> Thêm sản phẩm mới</span>
+              </button>
+            </div>
+
+            <small id="fillReport" role="status"></small>
+            <div class="toolbar-filters">
+              <div class="search-box">
+                <span class="search-icon" aria-hidden="true"><i data-lucide="search" aria-hidden="true"></i></span>
+                <input
+                  type="text"
+                  id="productSearchInput"
+                  class="form-input"
+                  placeholder="Tìm theo tên sản phẩm hoặc mã SKU..."
+                  aria-label="Tìm theo tên sản phẩm hoặc mã SKU"
+                />
+              </div>
+              <select id="productCategoryFilter" class="form-select" aria-label="Lọc theo danh mục">
+                <option value="all">Tất cả 7 danh mục</option>
+              </select>
+              <button type="button" id="lowStockFilterBtn" class="btn btn-filter-alert" aria-pressed="false">
+                <i data-lucide="triangle-alert" aria-hidden="true"></i> Sắp hết hàng (&lt; 5)
+              </button>
+              <label class="product-sort-control">
+                <span>Sắp xếp</span>
+                <select id="productSortSelect" class="form-select">
+                  <option value="default">Mặc định</option>
+                  <option value="stock-asc">Tồn kho thấp → cao</option>
+                  <option value="price-asc">Giá thấp → cao</option>
+                  <option value="price-desc">Giá cao → thấp</option>
+                </select>
+              </label>
+            </div>
+          </div>
+
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Sản phẩm</th>
+                  <th>Giá bán</th>
+                  <th>Tồn kho</th>
+                  <th>Đánh giá</th>
+                  <th class="text-center">Trang chủ</th>
+                  <th class="text-right">Thao tác</th>
+                </tr>
+              </thead>
+              <tbody id="productsTableBody">
+                <tr>
+                  <td colspan="6" class="table-empty">Đang tải danh sách sản phẩm...</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="order-table-footer" id="productTableFooter" hidden>
+            <span id="productPageSummary" role="status" aria-live="polite"></span>
+            <nav id="productPagination" class="order-pagination" aria-label="Phân trang sản phẩm"></nav>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 3: QUẢN LÝ ĐƠN HÀNG -->
+      <section id="tab-orders" class="tab-panel" role="tabpanel" hidden>
+        <div class="panel-card">
+          <div class="order-summary" id="orderSummary" role="group" aria-label="Thống kê nhanh theo trạng thái">
+            <button type="button" class="order-summary-card" data-order-status="all" aria-pressed="true">
+              <i data-lucide="shopping-bag" aria-hidden="true"></i><strong>—</strong><span>Tổng đơn</span>
+            </button>
+            <button type="button" class="order-summary-card" data-order-status="pending" aria-pressed="false">
+              <i data-lucide="clock" aria-hidden="true"></i><strong>—</strong><span>Chờ xác nhận</span>
+            </button>
+            <button type="button" class="order-summary-card" data-order-status="processing" aria-pressed="false">
+              <i data-lucide="truck" aria-hidden="true"></i><strong>—</strong><span>Đang xử lý / Giao</span>
+            </button>
+            <button type="button" class="order-summary-card" data-order-status="completed" aria-pressed="false">
+              <i data-lucide="circle-check" aria-hidden="true"></i><strong>—</strong><span>Hoàn tất</span>
+            </button>
+            <button type="button" class="order-summary-card" data-order-status="cancelled" aria-pressed="false">
+              <i data-lucide="circle-x" aria-hidden="true"></i><strong>—</strong><span>Đã hủy</span>
+            </button>
+            <button type="button" class="order-summary-card" data-order-status="service" aria-pressed="false">
+              <i data-lucide="rotate-ccw" aria-hidden="true"></i><strong>—</strong><span>Đổi trả / Hoàn</span>
+            </button>
+          </div>
+          <div class="toolbar-stack">
+            <div class="o2o-filter-chips" id="orderO2OChips" role="group" aria-label="Lọc kênh nhận hàng O2O">
+              <button type="button" class="filter-chip active" data-delivery="all" aria-pressed="true">Tất cả <span>(—)</span></button>
+              <button type="button" class="filter-chip" data-delivery="delivery" aria-pressed="false"><i data-lucide="truck" aria-hidden="true"></i> Giao tận nơi <span>(—)</span></button>
+              <button type="button" class="filter-chip" data-delivery="pickup" aria-pressed="false"><i data-lucide="store" aria-hidden="true"></i> Giữ hàng tại Cửa hàng <span>(—)</span></button>
+            </div>
+
+            <div class="toolbar-filters order-filters">
+              <div class="search-box">
+                <span class="search-icon" aria-hidden="true"><i data-lucide="search" aria-hidden="true"></i></span>
+                <input
+                  type="text"
+                  id="orderSearchInput"
+                  class="form-input"
+                  aria-label="Tìm theo mã đơn, số điện thoại hoặc tên khách"
+                  placeholder="Mã đơn, SĐT, tên khách"
+                />
+              </div>
+              <select id="orderStatusFilter" class="form-select" aria-label="Trạng thái đơn">
+                <option value="all">Tất cả trạng thái</option>
+                <option value="pending">Chờ xác nhận</option>
+                <option value="processing">Đang xử lý / Giao</option>
+                <option value="confirmed">Đã xác nhận / Giữ hàng</option>
+                <option value="shipping">Đang giao / Sẵn sàng nhận</option>
+                <option value="completed">Hoàn tất</option>
+                <option value="cancelled">Đã hủy</option>
+              </select>
+              <select id="orderPaymentFilter" class="form-select" aria-label="Thanh toán">
+                <option value="all">Tất cả thanh toán</option>
+                <option value="pending">VietQR • Chờ đối soát</option>
+                <option value="unpaid">VietQR • Chưa thanh toán</option>
+                <option value="paid">VietQR • Đã thanh toán</option>
+                <option value="refunded">Đã hoàn tiền</option>
+                <option value="refund">VietQR • Cần hoàn tiền</option>
+                <option value="cod">COD</option>
+                <option value="counter">Thanh toán tại quầy</option>
+              </select>
+              <select id="orderTimeFilter" class="form-select" aria-label="Thời gian đặt hàng">
+                <option value="all">Tất cả thời gian</option>
+                <option value="today">Hôm nay</option>
+                <option value="7">7 ngày qua</option>
+                <option value="30">30 ngày qua</option>
+              </select>
+              <button type="button" id="clearOrderFilters" class="btn btn-secondary btn-xs order-clear-filters" hidden>Xóa lọc</button>
+            </div>
+          </div>
+
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Mã đơn & Ngày đặt</th>
+                  <th>Khách hàng</th>
+                  <th>Kênh O2O</th>
+                  <th>Thanh toán</th>
+                  <th>Tổng tiền</th>
+                  <th>Trạng thái</th>
+                  <th class="text-right">Thao tác</th>
+                </tr>
+              </thead>
+              <tbody id="ordersTableBody">
+                <tr>
+                  <td colspan="7" class="table-empty">Đang tải danh sách đơn hàng...</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="order-table-footer" id="orderTableFooter" hidden>
+            <span id="orderPageSummary" role="status"></span>
+            <nav id="orderPagination" class="order-pagination" aria-label="Phân trang đơn hàng"></nav>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 3B: QUẢN LÝ TÀI KHOẢN -->
+      <section id="tab-customers" class="tab-panel" role="tabpanel" hidden>
+        <div class="panel-card">
+          <div class="order-summary customer-summary" role="group" aria-label="Thống kê tài khoản">
+            <div class="order-summary-card">
+              <i data-lucide="users" aria-hidden="true"></i><strong data-customer-count="all">—</strong><span>Tổng tài khoản</span>
+            </div>
+            <div class="order-summary-card">
+              <i data-lucide="user-round" aria-hidden="true"></i><strong data-customer-count="customer">—</strong><span>Khách hàng</span>
+            </div>
+            <div class="order-summary-card customer-summary-purchased">
+              <i data-lucide="shopping-bag" aria-hidden="true"></i><strong data-customer-count="purchased">—</strong><span>Khách đã mua hàng</span>
+            </div>
+            <div class="order-summary-card customer-summary-admin">
+              <i data-lucide="shield-check" aria-hidden="true"></i><strong data-customer-count="admin">—</strong><span>Quản trị viên</span>
+            </div>
+          </div>
+          <div class="toolbar-stack">
+            <div class="toolbar-filters customer-filters">
+              <div class="o2o-filter-chips" id="customerRoleChips" role="group" aria-label="Lọc theo vai trò">
+                <button type="button" class="filter-chip active" data-role="all" aria-pressed="true">Tất cả (<span data-customer-count="all">—</span>)</button>
+                <button type="button" class="filter-chip" data-role="customer" aria-pressed="false">Khách hàng (<span data-customer-count="customer">—</span>)</button>
+                <button type="button" class="filter-chip" data-role="sales" aria-pressed="false">Bán hàng (<span data-customer-count="sales">—</span>)</button>
+                <button type="button" class="filter-chip" data-role="warehouse" aria-pressed="false">Thủ kho (<span data-customer-count="warehouse">—</span>)</button>
+                <button type="button" class="filter-chip" data-role="admin" aria-pressed="false">Quản trị viên (<span data-customer-count="admin">—</span>)</button>
+              </div>
+              <div class="search-box">
+                <span class="search-icon" aria-hidden="true"><i data-lucide="search" aria-hidden="true"></i></span>
+                <input
+                  type="text"
+                  id="customerSearchInput"
+                  class="form-input"
+                  aria-label="Tìm tài khoản theo họ tên, email hoặc số điện thoại"
+                  placeholder="Tìm theo Họ tên, Email hoặc Số điện thoại..."
+                />
+              </div>
+              <select id="customerSortSelect" class="form-select" aria-label="Sắp xếp tài khoản">
+                <option value="newest">Mới nhất</option>
+                <option value="spent">Chi tiêu cao nhất</option>
+                <option value="orders">Nhiều đơn nhất</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Tài khoản</th>
+                  <th>Số điện thoại</th>
+                  <th>Vai trò</th>
+                  <th>Đơn hàng</th>
+                  <th>Tổng chi tiêu</th>
+                  <th>Ngày tạo</th>
+                  <th class="text-right">Thao tác</th>
+                </tr>
+              </thead>
+              <tbody id="customersTableBody">
+                <tr>
+                  <td colspan="7" class="table-empty">Đang tải danh sách tài khoản...</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 4: QUẢN LÝ & KIỂM DUYỆT ĐÁNH GIÁ -->
+      <section id="tab-reviews" class="tab-panel" role="tabpanel" hidden>
+        <div class="panel-card">
+          <div class="order-summary review-summary" id="reviewSummary" role="group" aria-label="Thống kê nhanh đánh giá">
+            <button type="button" class="order-summary-card" data-review-filter="all" aria-pressed="true">
+              <i data-lucide="messages-square" aria-hidden="true"></i><strong id="reviewTotalCount">0</strong><span>Tổng đánh giá</span>
+            </button>
+            <div class="order-summary-card review-summary-average">
+              <i data-lucide="star" aria-hidden="true"></i><strong id="reviewAverageRating">— / 5★</strong><span>Điểm trung bình</span>
+            </div>
+            <button type="button" class="order-summary-card" data-review-filter="positive" aria-pressed="false">
+              <i data-lucide="thumbs-up" aria-hidden="true"></i><strong id="reviewPositiveCount">0</strong><span>Tích cực (4–5★)</span>
+            </button>
+            <button type="button" class="order-summary-card" data-review-filter="attention" aria-pressed="false">
+              <i data-lucide="triangle-alert" aria-hidden="true"></i><strong id="reviewAttentionCount">0</strong><span>Cần chú ý (1–3★)</span>
+            </button>
+          </div>
+          <div class="toolbar-stack">
+            <div class="toolbar-filters">
+              <div class="search-box">
+                <span class="search-icon" aria-hidden="true"><i data-lucide="search" aria-hidden="true"></i></span>
+                <input
+                  type="text"
+                  id="reviewSearchInput"
+                  class="form-input"
+                  placeholder="Tìm tên sản phẩm, người đánh giá, nội dung..."
+                  aria-label="Tìm tên sản phẩm, người đánh giá, nội dung"
+                />
+              </div>
+              <select id="reviewRatingFilter" class="form-select" aria-label="Lọc theo số sao">
+                <option value="all">Tất cả số sao</option>
+                <option value="5">5 sao (Rất hài lòng)</option>
+                <option value="4">4 sao (Hài lòng)</option>
+                <option value="3">3 sao (Bình thường)</option>
+                <option value="2">2 sao (Chưa tốt)</option>
+                <option value="1">1 sao (Kém)</option>
+              </select>
+              <label class="product-sort-control">
+                <span>Sắp xếp</span>
+                <select id="reviewSortSelect" class="form-select">
+                  <option value="newest">Mới nhất</option>
+                  <option value="rating-asc">Sao thấp → cao</option>
+                  <option value="rating-desc">Sao cao → thấp</option>
+                </select>
+              </label>
+            </div>
+          </div>
+
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Sản phẩm</th>
+                  <th>Người đánh giá</th>
+                  <th>Số sao</th>
+                  <th>Nội dung bình luận</th>
+                  <th>Thời gian</th>
+                  <th class="text-right">Thao tác</th>
+                </tr>
+              </thead>
+              <tbody id="reviewsTableBody">
+                <tr>
+                  <td colspan="6" class="table-empty">Đang tải danh sách đánh giá...</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <div id="reviewTableFooter" class="order-table-footer" hidden>
+            <span id="reviewPageSummary" role="status"></span>
+            <nav id="reviewPagination" class="order-pagination" aria-label="Phân trang đánh giá"></nav>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 6: QUẢN LÝ MÃ GIẢM GIÁ (VOUCHERS) -->
+      <section id="tab-vouchers" class="tab-panel" role="tabpanel" hidden>
+        <div class="panel-card">
+          <div class="order-summary voucher-summary" id="voucherSummary" role="group" aria-label="Thống kê nhanh mã giảm giá">
+            <button type="button" class="order-summary-card" data-voucher-filter="all" aria-pressed="true">
+              <i data-lucide="ticket-percent" aria-hidden="true"></i><strong data-voucher-count="all">0</strong><span>Tổng mã giảm giá</span>
+            </button>
+            <button type="button" class="order-summary-card" data-voucher-filter="active" aria-pressed="false">
+              <i data-lucide="circle-check" aria-hidden="true"></i><strong data-voucher-count="active">0</strong><span>Đang hiệu lực</span>
+            </button>
+            <button type="button" class="order-summary-card" data-voucher-filter="exhausted" aria-pressed="false">
+              <i data-lucide="ticket-x" aria-hidden="true"></i><strong data-voucher-count="exhausted">0</strong><span>Hết hạn / Hết lượt</span>
+            </button>
+            <button type="button" class="order-summary-card" data-voucher-filter="used" aria-pressed="false" title="Lọc các mã đã được sử dụng">
+              <i data-lucide="chart-no-axes-combined" aria-hidden="true"></i><strong data-voucher-count="used">0</strong><span>Tổng lượt đã dùng</span>
+            </button>
+          </div>
+          <div class="toolbar-stack">
+            <div class="toolbar-top voucher-toolbar">
+              <div class="toolbar-filters voucher-filters">
+                <div class="search-box">
+                  <span class="search-icon" aria-hidden="true"><i data-lucide="search" aria-hidden="true"></i></span>
+                  <input
+                    type="text"
+                    id="voucherSearchInput"
+                    class="form-input"
+                    placeholder="Tìm nhanh theo mã giảm giá hoặc tên chương trình..."
+                    aria-label="Tìm mã giảm giá hoặc tên chương trình"
+                  />
+                </div>
+                <select id="voucherVisibilityFilter" class="form-select" aria-label="Phân loại mã giảm giá">
+                  <option value="all">Tất cả loại</option>
+                  <option value="public">Công khai</option>
+                  <option value="private">Riêng tư</option>
+                </select>
+                <select id="voucherStatusFilter" class="form-select" aria-label="Tình trạng mã giảm giá">
+                  <option value="all">Tất cả trạng thái</option>
+                  <option value="active">Đang hiệu lực</option>
+                  <option value="exhausted">Hết hạn / Hết lượt</option>
+                  <option value="inactive">Đang tắt</option>
+                </select>
+              </div>
+              <button type="button" id="openCreateVoucherBtn" class="btn btn-primary voucher-create-btn">
+                <i data-lucide="plus" aria-hidden="true"></i> Tạo mã giảm giá
+              </button>
+            </div>
+          </div>
+
+          <div class="table-wrap">
+            <table class="data-table vouchers-table">
+              <thead>
+                <tr>
+                  <th>Mã &amp; Chương trình</th>
+                  <th>Mức giảm</th>
+                  <th>Đơn tối thiểu</th>
+                  <th>Lượt dùng</th>
+                  <th>Thời gian áp dụng</th>
+                  <th>Trạng thái</th>
+                  <th class="text-right">Thao tác</th>
+                </tr>
+              </thead>
+              <tbody id="vouchersTableBody">
+                <tr>
+                  <td colspan="7" class="table-empty">Đang tải danh sách mã giảm giá...</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 5: QUẢN LÝ PHIẾU GIỮ HÀNG 24H TẠI SHOWROOM -->
+      <section id="tab-reservations" class="tab-panel" role="tabpanel" hidden>
+        <div class="panel-card">
+          <div class="order-summary reservation-summary" id="reservationSummary" role="group" aria-label="Thống kê nhanh phiếu giữ hàng">
+            <button type="button" class="order-summary-card" data-reservation-filter="all" aria-pressed="true">
+              <i data-lucide="clipboard-list" aria-hidden="true"></i><strong data-reservation-count="all">0</strong><span>Tổng phiếu</span>
+            </button>
+            <button type="button" class="order-summary-card" data-reservation-filter="pending" aria-pressed="false">
+              <i data-lucide="clock" aria-hidden="true"></i><strong data-reservation-count="pending">0</strong><span>Chờ đến</span>
+            </button>
+            <button type="button" class="order-summary-card" data-reservation-filter="today" aria-pressed="false">
+              <i data-lucide="calendar-days" aria-hidden="true"></i><strong data-reservation-count="today">0</strong><span>Hẹn test hôm nay</span>
+            </button>
+            <button type="button" class="order-summary-card" data-reservation-filter="arrived" aria-pressed="false">
+              <i data-lucide="circle-check" aria-hidden="true"></i><strong data-reservation-count="arrived">0</strong><span>Đã đến Cửa hàng</span>
+            </button>
+          </div>
+          <div class="toolbar-stack">
+            <div class="toolbar-filters">
+              <div class="search-box">
+                <span class="search-icon" aria-hidden="true"><i data-lucide="search" aria-hidden="true"></i></span>
+                <input
+                  type="text"
+                  id="reservationSearchInput"
+                  class="form-input"
+                  placeholder="Tìm mã phiếu, tên khách, SĐT, sản phẩm..."
+                  aria-label="Tìm phiếu giữ hàng"
+                />
+              </div>
+              <select id="reservationStatusFilter" class="form-select" aria-label="Lọc theo trạng thái giữ hàng">
+                <option value="all">Tất cả trạng thái</option>
+                <option value="Hết hạn">Hết hạn</option>
+                <option value="Đang giữ 24h">Đang giữ 24h</option>
+                <option value="Đã đến Cửa hàng">Đã đến Cửa hàng</option>
+                <option value="Đã hủy">Đã hủy</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Mã phiếu</th>
+                  <th>Thời gian đăng ký</th>
+                  <th>Khách hàng</th>
+                  <th>Số điện thoại</th>
+                  <th>Món muốn test/giữ</th>
+                  <th>Trạng thái</th>
+                  <th>Thao tác</th>
+                </tr>
+              </thead>
+              <tbody id="reservationsTableBody">
+                <tr>
+                  <td colspan="7" class="table-empty">Đang tải danh sách giữ hàng tại Cửa hàng...</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <!-- MODAL: THÊM / SỬA SẢN PHẨM (TÍCH HỢP ADMIN AI) -->
+  <div id="productModal" class="modal-backdrop" aria-hidden="true">
+    <div class="modal-dialog modal-lg" role="dialog" aria-modal="true" aria-labelledby="productModalTitle">
+      <div class="modal-header">
+        <div>
+          <h2 id="productModalTitle" class="modal-title">Thêm sản phẩm mới</h2>
+          <p class="modal-subtitle">Nhập thông tin cơ bản hoặc dùng AI tự viết mô tả & 3 tem thông số</p>
+        </div>
+        <button type="button" class="modal-close" data-close-modal="productModal" aria-label="Đóng"><i data-lucide="x" aria-hidden="true"></i></button>
+      </div>
+
+      <form id="productForm" class="modal-body" novalidate>
+        <input type="hidden" id="prodId" />
+
+        <div class="form-grid-2">
+          <div class="form-group span-2">
+            <label for="prodName" class="form-label">Tên sản phẩm <span class="req">*</span></label>
+            <input type="text" id="prodName" class="form-input" placeholder="VD: Bàn phím cơ không dây Aula F75" required />
+          </div>
+
+          <div class="form-group">
+            <label for="prodCategory" class="form-label">Danh mục <span class="req">*</span></label>
+            <select id="prodCategory" class="form-select" required></select>
+          </div>
+
+          <div class="form-group">
+            <label for="prodStock" class="form-label">Số lượng tồn kho <span class="req">*</span></label>
+            <input type="number" id="prodStock" class="form-input" min="0" value="10" required />
+            <small id="kitStockHint" hidden>Tự tính theo số món lẻ còn đủ để ghép bộ.</small>
+          </div>
+
+          <div class="form-group">
+            <label for="prodPrice" class="form-label">Giá bán (VNĐ) <span class="req">*</span></label>
+            <input type="number" id="prodPrice" class="form-input" min="0" step="1000" placeholder="1290000" required />
+          </div>
+
+          <div class="form-group">
+            <label for="prodOriginalPrice" class="form-label">Giá gốc (VNĐ)</label>
+            <input type="number" id="prodOriginalPrice" class="form-input" min="0" step="1000" placeholder="1490000" />
+          </div>
+
+          <div class="form-group" id="warrantyTypeGroup">
+            <label for="prodWarrantyType" class="form-label">Chính sách bảo hành</label>
+            <select id="prodWarrantyType" class="form-select">
+              <option value="months">Bảo hành theo tháng</option>
+              <option value="days">Bao test theo ngày</option>
+              <option value="none">Không bảo hành</option>
+            </select>
+          </div>
+          <div class="form-group" id="warrantyDurationGroup">
+            <label for="prodWarrantyDuration" id="warrantyDurationLabel" class="form-label">Thời hạn (tháng)</label>
+            <input type="number" id="prodWarrantyDuration" class="form-input" min="1" max="32767" step="1" placeholder="Để trống nếu chưa xác nhận" />
+          </div>
+          <div class="span-2" id="kitWarranty" hidden>
+            <p class="form-label">Bảo hành theo từng món trong combo</p>
+            <ul id="kitWarrantyParts"></ul>
+            <small>Để thay đổi thời hạn, hãy chỉnh sửa sản phẩm lẻ tương ứng.</small>
+          </div>
+
+          <div class="form-group span-2">
+            <div class="product-image-studio" id="prodImageStudio">
+              <div class="image-studio-header">
+                <div class="image-studio-title-wrap">
+                  <span class="form-label image-studio-title">Thư viện ảnh sản phẩm (3 ảnh)</span>
+                  <span class="image-studio-progress" id="prodImageProgress">0/3</span>
+                </div>
+                <div class="image-studio-search-links" role="group" aria-label="Tìm ảnh nhanh theo tên sản phẩm">
+                  <button type="button" class="btn btn-secondary btn-xs image-search-btn" data-image-search="google" title="Tìm trên Google Ảnh theo Tên sản phẩm">
+                    <i data-lucide="image" aria-hidden="true"></i>
+                    <span>Google Ảnh</span>
+                  </button>
+                  <button type="button" class="btn btn-secondary btn-xs image-search-btn" data-image-search="shopee" title="Tìm trên Shopee theo Tên sản phẩm">
+                    <i data-lucide="shopping-bag" aria-hidden="true"></i>
+                    <span>Shopee</span>
+                  </button>
+                  <button type="button" class="btn btn-secondary btn-xs image-search-btn" data-image-search="gearvn" title="Tìm trên GearVN theo Tên sản phẩm">
+                    <i data-lucide="monitor" aria-hidden="true"></i>
+                    <span>GearVN</span>
+                  </button>
+                </div>
+              </div>
+
+              <div id="prodImageSlotsGrid" class="image-studio-slots" role="group" aria-label="3 ô ảnh sản phẩm"></div>
+
+              <div class="image-studio-status" id="prodImageStatus" role="status" aria-live="polite">
+                Đang chọn: Ảnh 1 (Chính) · Tự điền ô trống tiếp theo
+              </div>
+
+              <button type="button" id="prodPasteZone" class="image-paste-zone">
+                <span class="image-paste-main">
+                  <i data-lucide="clipboard-paste" aria-hidden="true"></i>
+                  <span>Click vào đây rồi <strong>Ctrl + V</strong> để dán ảnh liên tiếp</span>
+                </span>
+                <small class="image-paste-sub">Tự điền ô trống theo thứ tự 1 → 2 → 3 · Hỗ trợ kéo thả file ảnh từ máy</small>
+              </button>
+
+              <div class="image-studio-actions">
+                <div class="image-url-group">
+                  <input
+                    type="text"
+                    id="prodImageUrlInput"
+                    class="form-input"
+                    placeholder="Dán URL ảnh (https://... hoặc images/products/...)"
+                    aria-label="Dán URL ảnh"
+                  />
+                  <button type="button" id="applyImageUrlBtn" class="btn btn-secondary btn-sm">Áp dụng</button>
+                </div>
+                <label class="btn btn-secondary btn-sm btn-upload-inline" for="prodImageFileInput">
+                  <i data-lucide="upload" aria-hidden="true"></i>
+                  <span>Chọn file từ máy</span>
+                  <input type="file" id="prodImageFileInput" accept="image/*,.jpg,.jpeg,.png,.webp" multiple hidden />
+                </label>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Admin AI Bar -->
+        <div class="ai-assist-banner">
+          <div class="ai-assist-info">
+            <strong><i data-lucide="sparkles" aria-hidden="true"></i> Trợ lý Admin AI (Gemini)</strong>
+            <span>Nhập Tên sản phẩm + Giá bán + Danh mục, AI sẽ tự động viết mô tả, 3 tem thông số và chọn Tag nhu cầu.</span>
+          </div>
+          <button type="button" id="aiGenerateBtn" class="btn btn-ai">
+            <span class="ai-btn-text"><i data-lucide="sparkles" aria-hidden="true"></i> AI Tự viết mô tả &amp; 3 tem thông số</span>
+          </button>
+        </div>
+
+        <!-- 3 Tem thông số ngắn -->
+        <div class="form-group">
+          <label class="form-label">3 tag nổi bật (highlights)</label>
+          <div class="specs-grid-3">
+            <input type="text" id="prodSpec1" class="form-input" placeholder="Tem 1 (VD: 3 Mode kết nối)" />
+            <input type="text" id="prodSpec2" class="form-input" placeholder="Tem 2 (VD: Pin 4000mAh)" />
+            <input type="text" id="prodSpec3" class="form-input" placeholder="Tem 3 (VD: Hotswap 5 pin)" />
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="prodTechnicalSpecs" class="form-label">Thông số kỹ thuật (mỗi dòng một cặp Tên: Giá trị)</label>
+          <textarea id="prodTechnicalSpecs" class="form-input" rows="7" placeholder="Kết nối: USB-C có dây"></textarea>
+        </div>
+
+        <!-- 4 Tag nhu cầu -->
+        <div class="form-group">
+          <label class="form-label">Tag nhu cầu sử dụng</label>
+          <div class="usecase-checkbox-grid">
+            <label class="checkbox-card">
+              <input type="checkbox" name="use_cases" value="hoc-tap" />
+              <span><i data-lucide="book-open" aria-hidden="true"></i> Học tập</span>
+            </label>
+            <label class="checkbox-card">
+              <input type="checkbox" name="use_cases" value="gaming-pc" />
+              <span><i data-lucide="gamepad-2" aria-hidden="true"></i> Gaming PC</span>
+            </label>
+            <label class="checkbox-card">
+              <input type="checkbox" name="use_cases" value="game-mobile" />
+              <span><i data-lucide="smartphone" aria-hidden="true"></i> Game Mobile</span>
+            </label>
+            <label class="checkbox-card">
+              <input type="checkbox" name="use_cases" value="stream" />
+              <span><i data-lucide="mic" aria-hidden="true"></i> Stream</span>
+            </label>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="prodVideo">Video review YouTube (tùy chọn)</label>
+          <input class="form-input" id="prodVideo" maxlength="2048" placeholder="Dán link YouTube hoặc tìm theo tên sản phẩm" />
+          <div class="video-actions">
+            <button type="button" class="btn btn-secondary" id="findVideo">Tự động tìm video</button>
+            <button type="button" class="btn btn-secondary" id="previewVideo">Xem trước</button>
+            <button type="button" class="btn btn-secondary" id="clearVideo">Xóa video</button>
+          </div>
+          <small role="status" id="videoStatus"></small>
+          <div id="videoPreview"></div>
+        </div>
+
+        <!-- Mô tả chi tiết -->
+        <div class="form-group">
+          <label for="prodDescription" class="form-label">Mô tả chi tiết</label>
+          <textarea
+            id="prodDescription"
+            class="form-textarea"
+            rows="4"
+            placeholder="Nhập mô tả nổi bật về sản phẩm..."
+          ></textarea>
+        </div>
+
+        <!-- Nút gạt hiển thị trang chủ -->
+        <div class="form-toggle-row">
+          <div>
+            <strong>Hiển thị trang chủ (Featured)</strong>
+            <p class="field-hint">Bật để đưa sản phẩm vào danh sách sản phẩm nổi bật ngoài trang chủ.</p>
+          </div>
+          <label class="switch">
+            <input type="checkbox" id="prodFeatured" />
+            <span class="switch-slider"></span>
+          </label>
+        </div>
+
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-close-modal="productModal">Hủy</button>
+          <button type="submit" id="saveProductBtn" class="btn btn-primary">Lưu sản phẩm</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: CHI TIẾT & IN PHIẾU ĐƠN HÀNG -->
+  <div id="orderModal" class="modal-backdrop modal-layer-2" aria-hidden="true">
+    <div class="modal-dialog modal-lg" role="dialog" aria-modal="true" aria-labelledby="orderModalTitle">
+      <div class="modal-header no-print">
+        <div>
+          <h2 id="orderModalTitle" class="modal-title">Chi tiết đơn hàng</h2>
+          <p id="orderModalSubtitle" class="modal-subtitle">Thông tin khách hàng và danh sách sản phẩm</p>
+        </div>
+        <button type="button" class="modal-close" data-close-modal="orderModal" aria-label="Đóng"><i data-lucide="x" aria-hidden="true"></i></button>
+      </div>
+
+      <div class="modal-body" id="orderDetailContent">
+        <!-- Render động bởi admin.js -->
+      </div>
+
+      <div class="modal-footer no-print">
+        <button type="button" id="orderQuickActionBtn" class="btn btn-secondary" hidden></button>
+        <button type="button" class="btn btn-secondary" data-close-modal="orderModal">Đóng</button>
+        <button type="button" id="printOrderBtn" class="btn btn-primary"><i data-lucide="printer" aria-hidden="true"></i> In phiếu đơn hàng</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: LỊCH SỬ ĐƠN HÀNG CỦA KHÁCH HÀNG -->
+  <div id="customerOrdersModal" class="modal-backdrop" aria-hidden="true">
+    <div class="modal-dialog modal-lg" role="dialog" aria-modal="true" aria-labelledby="customerOrdersModalTitle">
+      <div class="modal-header">
+        <div>
+          <h2 id="customerOrdersModalTitle" class="modal-title">Lịch sử đơn hàng</h2>
+          <p id="customerOrdersModalSub" class="modal-subtitle">—</p>
+        </div>
+        <button type="button" class="modal-close" data-close-modal="customerOrdersModal" aria-label="Đóng"><i data-lucide="x" aria-hidden="true"></i></button>
+      </div>
+      <div class="modal-body" id="customerOrdersModalBody">
+        <!-- Render động bởi admin.js -->
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-close-modal="customerOrdersModal">Đóng</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: BÁO CÁO DOANH THU CHI TIẾT -->
+  <div id="revenueReportModal" class="modal-backdrop" aria-hidden="true">
+    <div class="modal-dialog modal-revenue" role="dialog" aria-modal="true" aria-labelledby="revenueModalTitle">
+      <div class="modal-header revenue-modal-header">
+        <div class="revenue-header-left">
+          <div class="revenue-title-row">
+            <span class="revenue-title-icon" aria-hidden="true">
+              <i data-lucide="chart-no-axes-combined" aria-hidden="true"></i>
+            </span>
+            <h2 id="revenueModalTitle" class="modal-title">Báo cáo doanh thu chi tiết</h2>
+          </div>
+          <div class="revenue-range-group" id="revenueRangeGroup" role="group" aria-label="Lọc khoảng thời gian">
+            <button type="button" class="revenue-range-btn active" data-range="all">Tất cả</button>
+            <button type="button" class="revenue-range-btn" data-range="today">Hôm nay</button>
+            <button type="button" class="revenue-range-btn" data-range="7d">7 ngày qua</button>
+            <button type="button" class="revenue-range-btn" data-range="30d">30 ngày qua</button>
+          </div>
+        </div>
+        <div class="revenue-header-actions">
+          <button type="button" id="exportRevenueCsvBtn" class="btn btn-secondary btn-sm">
+            <i data-lucide="download" aria-hidden="true"></i>
+            <span>Xuất CSV (Excel)</span>
+          </button>
+          <button type="button" class="modal-close" data-close-modal="revenueReportModal" aria-label="Đóng"><i data-lucide="x" aria-hidden="true"></i></button>
+        </div>
+      </div>
+
+      <div class="modal-body revenue-modal-body" id="revenueReportBody">
+        <div class="revenue-loading">Đang tải dữ liệu báo cáo doanh thu...</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: TẠO / SỬA MÃ GIẢM GIÁ (VOUCHER) -->
+  <div id="voucherModal" class="modal-backdrop" aria-hidden="true">
+    <div class="modal-dialog modal-lg" role="dialog" aria-modal="true" aria-labelledby="voucherModalTitle">
+      <div class="modal-header">
+        <div>
+          <h2 id="voucherModalTitle" class="modal-title">Tạo mã giảm giá</h2>
+          <p class="modal-subtitle">Cấu hình mã ưu đãi riêng tư hoặc mã dịp lễ công khai tại trang Thanh toán</p>
+        </div>
+        <button type="button" class="modal-close" data-close-modal="voucherModal" aria-label="Đóng"><i data-lucide="x" aria-hidden="true"></i></button>
+      </div>
+
+      <form id="voucherForm" class="modal-body" novalidate>
+        <input type="hidden" id="voucherEditId" value="" />
+
+        <div class="voucher-form-grid">
+          <div class="form-group">
+            <label for="voucherCode" class="form-label">Mã giảm giá *</label>
+            <input
+              type="text"
+              id="voucherCode"
+              class="form-input voucher-code-input"
+              placeholder="VD: NOEL2026"
+              maxlength="50"
+              required
+            />
+          </div>
+
+          <div class="form-group">
+            <label for="voucherTitle" class="form-label">Tên chương trình</label>
+            <input
+              type="text"
+              id="voucherTitle"
+              class="form-input"
+              placeholder="VD: Ưu đãi Giáng Sinh, Săn Sale Tết..."
+              maxlength="120"
+            />
+          </div>
+
+          <div class="form-group">
+            <label for="voucherDiscountType" class="form-label">Loại giảm *</label>
+            <select id="voucherDiscountType" class="form-select">
+              <option value="fixed">Giảm tiền cố định (VNĐ)</option>
+              <option value="percent">Giảm theo phần trăm (%)</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="voucherDiscountValue" class="form-label" id="voucherDiscountValueLabel">Mức giảm (VNĐ) *</label>
+            <input
+              type="number"
+              id="voucherDiscountValue"
+              class="form-input"
+              min="1"
+              step="1"
+              placeholder="VD: 50000"
+              required
+            />
+          </div>
+
+          <div class="form-group" id="voucherMaxDiscountGroup" hidden>
+            <label for="voucherMaxDiscount" class="form-label">Giảm tối đa (VNĐ)</label>
+            <input
+              type="number"
+              id="voucherMaxDiscount"
+              class="form-input"
+              min="1"
+              step="1000"
+              placeholder="Để trống nếu không giới hạn"
+            />
+          </div>
+
+          <div class="form-group">
+            <label for="voucherMinOrderValue" class="form-label">Đơn tối thiểu (VNĐ)</label>
+            <input
+              type="number"
+              id="voucherMinOrderValue"
+              class="form-input"
+              min="0"
+              step="1000"
+              value="0"
+              placeholder="0 = mọi đơn hàng"
+            />
+          </div>
+
+          <div class="form-group">
+            <label for="voucherUsageLimit" class="form-label">Giới hạn lượt dùng</label>
+            <input
+              type="number"
+              id="voucherUsageLimit"
+              class="form-input"
+              min="1"
+              step="1"
+              placeholder="Để trống nếu không giới hạn"
+            />
+          </div>
+
+          <div class="form-group">
+            <label for="voucherStartsAtTrigger" class="form-label">Ngày bắt đầu</label>
+            <div class="dtp-field" data-dtp-input="voucherStartsAt">
+              <input type="hidden" id="voucherStartsAt" />
+              <button
+                type="button"
+                id="voucherStartsAtTrigger"
+                class="dtp-trigger"
+                aria-haspopup="dialog"
+                aria-expanded="false"
+              >
+                <span class="dtp-value is-placeholder">Chưa thiết lập (tùy chọn)</span>
+                <i data-lucide="calendar-days" class="dtp-icon" aria-hidden="true"></i>
+              </button>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="voucherExpiresAtTrigger" class="form-label">Ngày hết hạn</label>
+            <div class="dtp-field" data-dtp-input="voucherExpiresAt">
+              <input type="hidden" id="voucherExpiresAt" />
+              <button
+                type="button"
+                id="voucherExpiresAtTrigger"
+                class="dtp-trigger"
+                aria-haspopup="dialog"
+                aria-expanded="false"
+              >
+                <span class="dtp-value is-placeholder">Chưa thiết lập (tùy chọn)</span>
+                <i data-lucide="calendar-days" class="dtp-icon" aria-hidden="true"></i>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div id="voucherMarginWarning" class="voucher-margin-warning" role="alert" aria-live="polite" hidden></div>
+
+        <div class="voucher-toggles-wrap">
+          <div class="form-toggle-row">
+            <div>
+              <strong>Hiển thị công khai tại Thanh toán</strong>
+              <p class="field-hint">Bật để hiện thẻ chọn nhanh tại Modal Thanh toán và thanh chạy chữ đầu trang.</p>
+            </div>
+            <label class="switch">
+              <input type="checkbox" id="voucherIsPublic" />
+              <span class="switch-slider"></span>
+            </label>
+          </div>
+
+          <div class="form-toggle-row">
+            <div>
+              <strong>Kích hoạt ngay</strong>
+              <p class="field-hint">Tắt nếu muốn tạm ngưng sử dụng mã này.</p>
+            </div>
+            <label class="switch">
+              <input type="checkbox" id="voucherIsActive" checked />
+              <span class="switch-slider"></span>
+            </label>
+          </div>
+        </div>
+
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-close-modal="voucherModal">Hủy</button>
+          <button type="submit" id="saveVoucherBtn" class="btn btn-primary">Lưu mã giảm giá</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: XÁC NHẬN HÀNH ĐỘNG (THAY THẾ confirm()) -->
+  <div id="confirmModal" class="modal-backdrop" aria-hidden="true">
+    <div class="modal-dialog modal-sm" role="dialog" aria-modal="true" aria-labelledby="confirmModalTitle">
+      <div class="modal-header">
+        <h2 id="confirmModalTitle" class="modal-title">Xác nhận thao tác</h2>
+        <button type="button" class="modal-close" data-close-modal="confirmModal" aria-label="Đóng"><i data-lucide="x" aria-hidden="true"></i></button>
+      </div>
+      <div class="modal-body">
+        <p id="confirmModalMessage" class="confirm-message">Bạn có chắc chắn muốn thực hiện thao tác này?</p>
+      </div>
+      <div class="modal-footer">
+        <button type="button" id="confirmCancelBtn" class="btn btn-secondary">Hủy</button>
+        <button type="button" id="confirmOkBtn" class="btn btn-danger">Xác nhận</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- PRINTABLE INVOICE CONTAINER (CHỈ HIỂN THỊ KHI window.print()) -->
+  <div id="printInvoiceArea" class="print-only" aria-hidden="true"></div>
+
+  <!-- TOAST NOTIFICATION CONTAINER -->
+  <div id="toastContainer" class="toast-container" aria-live="polite"></div>
+</body>
+</html>

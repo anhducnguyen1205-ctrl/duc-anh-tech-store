@@ -1,0 +1,2151 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Minh chứng Chương 4 | Đức Anh Tech</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f3f6f7;color:#112c3b;font:16px/1.55 "Segoe UI",sans-serif}
+header{background:#112e40;color:#fff;padding:40px 0 24px} main,.wrap{width:min(1090px,92%);margin:auto}
+h1,h2,h3{line-height:1.3}h1{letter-spacing:-.03em;margin:.25em 0}h2{margin:0 0 .4em}
+header p{max-width:780px;color:#d7e5ec}header small{letter-spacing:.12em;font-weight:700;color:#77ddc6}
+nav,.files{display:flex;gap:12px 22px;flex-wrap:wrap}
+a{color:#076657;text-underline-offset:3px;font-weight:600}nav a{color:#fff}
+section{margin:30px 0;background:white;padding:clamp(14px,3vw,30px);border:1px solid #dbe3e5;border-radius:14px}
+section p{max-width:890px}summary{cursor:pointer;padding:13px 2px;line-height:1.45}
+summary:hover{background:#f3fcfa}details{border-top:1px solid #d7e4e6}
+.grid,.grid2{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:16px 0}
+.grid2{grid-template-columns:repeat(2,minmax(0,1fr))}
+img{display:block;width:100%;aspect-ratio:1.6;object-fit:contain;border:1px solid #dae1e6;border-radius:5px}
+.photo span{display:block;margin-top:5px;font-size:14px}.tag{font-weight:600;color:#006551;background:#e2f6ed;display:inline-block;padding:2px 8px;margin:0 8px 0 2px;border-radius:6px}
+.bad{background:#fff0dc;color:#84420e}pre{white-space:pre-wrap;overflow-wrap:anywhere;font:14px/1.55 Consolas,monospace;background:#eff4f8;padding:16px;border-radius:8px;margin:6px 0 20px}
+aside{border-left:4px solid #268171;padding:10px 18px;background:#edf7f5;margin:20px 0}
+input,select{border:1px solid #8ca5b2;background:#fff;padding:9px;color:inherit;font:inherit;border-radius:6px;max-width:100%}
+label{display:inline-block;margin:4px 14px 8px 0}#count{font-weight:600}.files{margin:18px 0}
+footer{margin:20px 0 50px}a:focus-visible,summary:focus-visible{outline:3px solid #169e8e}
+@media(max-width:710px){.grid,.grid2{grid-template-columns:1fr}h1{font-size:1.75rem}h2{font-size:1.3rem}section{margin:15px 0}body{font-size:15px}}
+</style></head>
+<body id="top"><header><div class="wrap"><small>TIỂU LUẬN TỐT NGHIỆP &nbsp; / &nbsp; ĐỨC ANH TECH</small>
+<h1>Minh chứng Chương 4</h1>
+<p>Phiên kiểm thử ngày 27/12/2026 và kết quả đối chiếu hai nhật ký tư vấn đã lưu. Mở từng ca để xem ảnh gốc và dữ liệu dùng để kiểm tra.</p>
+<nav><a href="#order">Đơn DA1001</a><a href="#web">20 ca chức năng</a><a href="#local">18 lượt hồi quy</a><a href="#ai">180 phản hồi</a></nav></div></header>
+<main><section id="order"><h2>Đơn DA1001 từ thẻ tư vấn đến khi hủy</h2>
+<p>Khách hỏi mua chuột dưới 500.000 đồng. Trợ lý cục bộ gợi ý DAT-11 với giá 390.000 đồng. Sáu ảnh sau được chụp trong cùng phiên thử, theo thứ tự thao tác.</p><div class="grid">
+<a class="photo" href="chat.jpg" target="_blank"><img loading="lazy" alt="1. Gợi ý từ trợ lý" src="chat.jpg"><span>1. Gợi ý từ trợ lý &#8599;</span></a>
+<a class="photo" href="detail.jpg" target="_blank"><img loading="lazy" alt="2. Xem chi tiết DAT-11" src="detail.jpg"><span>2. Xem chi tiết DAT-11 &#8599;</span></a>
+<a class="photo" href="checkout.jpg" target="_blank"><img loading="lazy" alt="3. Chọn nhận tại quầy" src="checkout.jpg"><span>3. Chọn nhận tại quầy &#8599;</span></a>
+<a class="photo" href="orders.jpg" target="_blank"><img loading="lazy" alt="4. Đơn chờ xác nhận" src="orders.jpg"><span>4. Đơn chờ xác nhận &#8599;</span></a>
+<a class="photo" href="before.jpg" target="_blank"><img loading="lazy" alt="5. Trước khi hủy" src="before.jpg"><span>5. Trước khi hủy &#8599;</span></a>
+<a class="photo" href="after.jpg" target="_blank"><img loading="lazy" alt="6. Sau khi hủy" src="after.jpg"><span>6. Sau khi hủy &#8599;</span></a>
+</div><aside>Tồn kho thay đổi từ 32 xuống 31 rồi trở về 32 chiếc. Đơn chưa hoàn tất. Sau khi hủy, lượt mở thẻ và thêm vào giỏ vẫn được ghi nhận.</aside>
+<details><summary>Đối chiếu trạng thái đơn, tồn kho và chỉ số tư vấn</summary>
+<div class="grid2"><div>Trước khi hủy<pre>{
+  &quot;order&quot;: {
+    &quot;order_code&quot;: &quot;DA1001&quot;,
+    &quot;status&quot;: &quot;pending&quot;,
+    &quot;payment_status&quot;: &quot;unpaid&quot;,
+    &quot;total_amount&quot;: 390000,
+    &quot;shipping_type&quot;: &quot;showroom_thuduc&quot;,
+    &quot;delivery_method&quot;: &quot;pickup&quot;,
+    &quot;refunded&quot;: false,
+    &quot;quantity&quot;: 1,
+    &quot;lines&quot;: 1,
+    &quot;stock&quot;: 31
+  },
+  &quot;advice&quot;: {
+    &quot;suggested&quot;: 1,
+    &quot;viewed&quot;: 1,
+    &quot;added&quot;: 1,
+    &quot;active&quot;: 1,
+    &quot;completed&quot;: 0
+  }
+}</pre></div><div>Sau khi hủy<pre>{
+  &quot;order&quot;: {
+    &quot;order_code&quot;: &quot;DA1001&quot;,
+    &quot;status&quot;: &quot;cancelled&quot;,
+    &quot;payment_status&quot;: &quot;unpaid&quot;,
+    &quot;total_amount&quot;: 390000,
+    &quot;shipping_type&quot;: &quot;showroom_thuduc&quot;,
+    &quot;delivery_method&quot;: &quot;pickup&quot;,
+    &quot;refunded&quot;: false,
+    &quot;quantity&quot;: 1,
+    &quot;lines&quot;: 1,
+    &quot;stock&quot;: 32
+  },
+  &quot;advice&quot;: {
+    &quot;suggested&quot;: 1,
+    &quot;viewed&quot;: 1,
+    &quot;added&quot;: 1,
+    &quot;active&quot;: 0,
+    &quot;completed&quot;: 0
+  }
+}</pre></div></div></details>
+<a href="DA1001.json">Xem bản ghi DA1001</a></section>
+<section id="web"><h2>20 ca trên Chrome và PostgreSQL</h2>
+<p>Phụ lục 5 ghi lại các ca chạy tuần tự qua FastAPI trên dữ liệu thử. DA1004 và DA1005 được tạo qua API. CN10 và CN17 thay đổi dữ liệu để mô phỏng thiếu hàng và hết hạn. Giao dịch thanh toán, hoàn tiền đều là mô phỏng.</p>
+<div class="files"><a href="ket-qua.json">Dữ liệu 20 ca</a><a href="kiem-thu-python.txt">Kết quả 61 bài Python</a><a href="../kiem_thu_giao_dien.py">Mã kiểm thử giao diện</a></div>
+<details><summary><span class="tag">CN01 · Đạt</span>Đăng ký tài khoản mới</summary>
+<p><b>Kỳ vọng</b> &nbsp;Hiện tên khách và tạo đúng một tài khoản khách.</p><small>2026-12-27T07:08:03+07:00</small><div class="grid">
+<a class="photo" href="CN01.jpg" target="_blank"><img loading="lazy" alt="Ảnh kết quả CN01" src="CN01.jpg"><span>Ảnh kết quả CN01 &#8599;</span></a>
+</div><div class="grid2"><div><b>Giao diện</b><pre>Khách Kiểm Thử
+review@example.test
+Đơn hàng của tôi
+Hồ sơ cá nhân
+Đăng xuất</pre></div><div><b>Truy vấn dữ liệu</b><pre>{
+  &quot;accounts&quot;: 1,
+  &quot;role&quot;: &quot;customer&quot;
+}</pre></div></div></details>
+<details><summary><span class="tag">CN02 · Đạt</span>Đăng ký lại cùng email</summary>
+<p><b>Kỳ vọng</b> &nbsp;Báo trùng và không tạo thêm tài khoản.</p><small>2026-12-27T07:08:05+07:00</small><div class="grid">
+<a class="photo" href="CN02.jpg" target="_blank"><img loading="lazy" alt="Ảnh kết quả CN02" src="CN02.jpg"><span>Ảnh kết quả CN02 &#8599;</span></a>
+</div><div class="grid2"><div><b>Giao diện</b><pre>Email này đã được đăng ký!</pre></div><div><b>Truy vấn dữ liệu</b><pre>{
+  &quot;accounts&quot;: 1,
+  &quot;role&quot;: &quot;customer&quot;
+}</pre></div></div></details>
+<details><summary><span class="tag">CN03 · Đạt</span>Đăng nhập tài khoản mới</summary>
+<p><b>Kỳ vọng</b> &nbsp;Email trong phiên trùng bản ghi đăng ký.</p><small>2026-12-27T07:08:07+07:00</small><div class="grid">
+<a class="photo" href="CN03.jpg" target="_blank"><img loading="lazy" alt="Ảnh kết quả CN03" src="CN03.jpg"><span>Ảnh kết quả CN03 &#8599;</span></a>
+</div><div class="grid2"><div><b>Giao diện</b><pre>Khách Kiểm Thử
+review@example.test
+Đơn hàng của tôi
+Hồ sơ cá nhân
+Đăng xuất</pre></div><div><b>Truy vấn dữ liệu</b><pre>{
+  &quot;accounts&quot;: 1,
+  &quot;role&quot;: &quot;customer&quot;
+}</pre></div></div></details>
+<details><summary><span class="tag">CN04 · Đạt</span>Khách chưa đăng nhập chọn thanh toán</summary>
+<p><b>Kỳ vọng</b> &nbsp;Mở hộp thoại đăng nhập, chưa tạo đơn.</p><small>2026-12-27T07:08:09+07:00</small><div class="grid">
+<a class="photo" href="CN04.jpg" target="_blank"><img loading="lazy" alt="Ảnh kết quả CN04" src="CN04.jpg"><span>Ảnh kết quả CN04 &#8599;</span></a>
+</div><div class="grid2"><div><b>Giao diện</b><pre>ĐỨC ANH TECH
+Đăng nhập
+Đăng ký
+Đăng nhập để tiếp tục đặt hàng
+
+Giỏ hàng vẫn được giữ nguyên. Bạn có thể theo dõi đơn hàng và nhận đầy đủ quyền lợ</pre></div><div><b>Truy vấn dữ liệu</b><pre>{
+  &quot;before&quot;: 1,
+  &quot;after&quot;: 1
+}</pre></div></div></details>
+<details><summary><span class="tag">CN05 · Đạt</span>Mở trang quản trị bằng quyền khách</summary>
+<p><b>Kỳ vọng</b> &nbsp;Trở về cửa hàng, vai trò khách giữ nguyên.</p><small>2026-12-27T07:08:12+07:00</small><div class="grid">
+<a class="photo" href="CN05.jpg" target="_blank"><img loading="lazy" alt="Ảnh kết quả CN05" src="CN05.jpg"><span>Ảnh kết quả CN05 &#8599;</span></a>
+</div><div class="grid2"><div><b>Giao diện</b><pre>/store/index.html Khách Kiểm Thử
+review@example.test
+Đơn hàng của tôi
+Hồ sơ cá nhân
+Đăng xuất</pre></div><div><b>Truy vấn dữ liệu</b><pre>{
+  &quot;accounts&quot;: 1,
+  &quot;role&quot;: &quot;customer&quot;
+}</pre></div></div></details>
+<details><summary><span class="tag">CN06 · Đạt</span>Chọn bộ lọc Dưới 500k, mở toàn bộ danh sách</summary>
+<p><b>Kỳ vọng</b> &nbsp;Các mã trên giao diện trùng truy vấn giá trên danh mục mẫu.</p><small>2026-12-27T07:08:13+07:00</small><div class="grid">
+<a class="photo" href="CN06.jpg" target="_blank"><img loading="lazy" alt="Ảnh kết quả CN06" src="CN06.jpg"><span>Ảnh kết quả CN06 &#8599;</span></a>
+</div><div class="grid2"><div><b>Giao diện</b><pre>[
+  1,
+  2,
+  9,
+  10,
+  11,
+  25,
+  26,
+  27,
+  33,
+  34,
+  35,
+  41,
+  42,
+  43,
+  44
+]</pre></div><div><b>Truy vấn dữ liệu</b><pre>[
+  {
+    &quot;id&quot;: 1,
+    &quot;price&quot;: 450000
+  },
+  {
+    &quot;id&quot;: 2,
+    &quot;price&quot;: 490000
+  },
+  {
+    &quot;id&quot;: 9,
+    &quot;price&quot;: 290000
+  },
+  {
+    &quot;id&quot;: 10,
+    &quot;price&quot;: 350000
+  },
+  {
+    &quot;id&quot;: 11,
+    &quot;price&quot;: 390000
+  },
+  {
+    &quot;id&quot;: 25,
+    &quot;price&quot;: 140000
+  },
+  {
+    &quot;id&quot;: 26,
+    &quot;price&quot;: 160000
+  },
+  {
+    &quot;id&quot;: 27,
+    &quot;price&quot;: 320000
+  },
+  {
+    &quot;id&quot;: 33,
+    &quot;price&quot;: 320000
+  },
+  {
+    &quot;id&quot;: 34,
+    &quot;price&quot;: 390000
+  },
+  {
+    &quot;id&quot;: 35,
+    &quot;price&quot;: 450000
+  },
+  {
+    &quot;id&quot;: 41,
+    &quot;price&quot;: 90000
+  },
+  {
+    &quot;id&quot;: 42,
+    &quot;price&quot;: 245000
+  },
+  {
+    &quot;id&quot;: 43,
+    &quot;price&quot;: 260000
+  },
+  {
+    &quot;id&quot;: 44,
+    &quot;price&quot;: 290000
+  }
+]</pre></div></div></details>
+<details><summary><span class="tag">CN07 · Đạt</span>Mở chi tiết DAT-11</summary>
+<p><b>Kỳ vọng</b> &nbsp;Tên, mã và giá khớp danh mục.</p><small>2026-12-27T07:08:14+07:00</small><div class="grid">
+<a class="photo" href="CN07.jpg" target="_blank"><img loading="lazy" alt="Ảnh kết quả CN07" src="CN07.jpg"><span>Ảnh kết quả CN07 &#8599;</span></a>
+</div><div class="grid2"><div><b>Giao diện</b><pre>Chuột gaming có dây Logitech G102 Lightsync Gen 2</pre></div><div><b>Truy vấn dữ liệu</b><pre>{
+  &quot;sku&quot;: &quot;DAT-11&quot;,
+  &quot;name&quot;: &quot;Chuột gaming có dây Logitech G102 Lightsync Gen 2&quot;,
+  &quot;price&quot;: 390000,
+  &quot;stock&quot;: 32
+}</pre></div></div></details>
+<details><summary><span class="tag">CN08 · Đạt</span>Mở giỏ rỗng</summary>
+<p><b>Kỳ vọng</b> &nbsp;Nút thanh toán bị khóa, không sinh đơn.</p><small>2026-12-27T07:08:16+07:00</small><div class="grid">
+<a class="photo" href="CN08.jpg" target="_blank"><img loading="lazy" alt="Ảnh kết quả CN08" src="CN08.jpg"><span>Ảnh kết quả CN08 &#8599;</span></a>
+</div><div class="grid2"><div><b>Giao diện</b><pre>Giỏ hàng của bạn (0)
+
+Mua thêm 500.000₫ để được Miễn phí vận chuyển
+
+Giỏ hàng đang trống
+
+Tạm tính
+0</pre></div><div><b>Truy vấn dữ liệu</b><pre>{
+  &quot;before&quot;: 1,
+  &quot;after&quot;: 1
+}</pre></div></div></details>
+<details><summary><span class="tag">CN09 · Đạt</span>Thêm DAT-11 hai lần rồi đặt tại quầy</summary>
+<p><b>Kỳ vọng</b> &nbsp;Một dòng số lượng 2, trừ đúng hai chiếc.</p><small>2026-12-27T07:08:19+07:00</small><div class="grid">
+<a class="photo" href="CN09-gio.jpg" target="_blank"><img loading="lazy" alt="Giỏ hai chiếc" src="CN09-gio.jpg"><span>Giỏ hai chiếc &#8599;</span></a>
+<a class="photo" href="CN09.jpg" target="_blank"><img loading="lazy" alt="Ảnh kết quả CN09" src="CN09.jpg"><span>Ảnh kết quả CN09 &#8599;</span></a>
+</div><div class="grid2"><div><b>Giao diện</b><pre>[
+  [
+    11,
+    2
+  ]
+]</pre></div><div><b>Truy vấn dữ liệu</b><pre>{
+  &quot;initial_stock&quot;: 32,
+  &quot;order&quot;: {
+    &quot;order_code&quot;: &quot;DA1002&quot;,
+    &quot;status&quot;: &quot;pending&quot;,
+    &quot;payment_status&quot;: &quot;unpaid&quot;,
+    &quot;total_amount&quot;: 780000,
+    &quot;shipping_type&quot;: &quot;showroom_thuduc&quot;,
+    &quot;delivery_method&quot;: &quot;pickup&quot;,
+    &quot;refunded&quot;: false,
+    &quot;quantity&quot;: 2,
+    &quot;lines&quot;: 1,
+    &quot;stock&quot;: 30
+  }
+}</pre></div></div></details>
+<details><summary><span class="tag">CN10 · Đạt</span>Giỏ chứa hai chiếc, giảm tồn còn một rồi mở lại giỏ</summary>
+<p><b>Kỳ vọng</b> &nbsp;Cảnh báo thiếu hàng, khóa thanh toán và không sinh đơn.</p><small>2026-12-27T07:08:23+07:00</small><div class="grid">
+<a class="photo" href="CN10.jpg" target="_blank"><img loading="lazy" alt="Ảnh kết quả CN10" src="CN10.jpg"><span>Ảnh kết quả CN10 &#8599;</span></a>
+</div><div class="grid2"><div><b>Giao diện</b><pre>Chỉ còn 1 sản phẩm. Vui lòng giảm số lượng.</pre></div><div><b>Truy vấn dữ liệu</b><pre>{
+  &quot;stock&quot;: 1,
+  &quot;before&quot;: 2,
+  &quot;after&quot;: 2
+}</pre></div></div></details>
+<details><summary><span class="tag">CN11 · Đạt</span>Chọn giao tiêu chuẩn tới Hà Nội rồi đổi sang nhận tại quầy</summary>
+<p><b>Kỳ vọng</b> &nbsp;Ẩn giao 2 giờ, ghi đúng phương thức nhận tại quầy và không thu phí giao.</p><small>2026-12-27T07:08:28+07:00</small><div class="grid">
+<a class="photo" href="CN11-giao.jpg" target="_blank"><img loading="lazy" alt="Giao tại Hà Nội" src="CN11-giao.jpg"><span>Giao tại Hà Nội &#8599;</span></a>
+<a class="photo" href="CN11-quay.jpg" target="_blank"><img loading="lazy" alt="Nhận tại quầy" src="CN11-quay.jpg"><span>Nhận tại quầy &#8599;</span></a>
+<a class="photo" href="CN11.jpg" target="_blank"><img loading="lazy" alt="Ảnh kết quả CN11" src="CN11.jpg"><span>Ảnh kết quả CN11 &#8599;</span></a>
+</div><div class="grid2"><div><b>Giao diện</b><pre>{
+  &quot;express_hidden&quot;: true,
+  &quot;pickup&quot;: true
+}</pre></div><div><b>Truy vấn dữ liệu</b><pre>{
+  &quot;order_code&quot;: &quot;DA1003&quot;,
+  &quot;status&quot;: &quot;pending&quot;,
+  &quot;payment_status&quot;: &quot;unpaid&quot;,
+  &quot;total_amount&quot;: 390000,
+  &quot;shipping_type&quot;: &quot;showroom_thuduc&quot;,
+  &quot;delivery_method&quot;: &quot;pickup&quot;,
+  &quot;refunded&quot;: false,
+  &quot;quantity&quot;: 1,
+  &quot;lines&quot;: 1,
+  &quot;stock&quot;: 29
+}</pre></div></div></details>
+<details><summary><span class="tag">CN12 · Đạt</span>Kiểm tra báo cáo sau khi tạo DA1003 trả tiền tại quầy</summary>
+<p><b>Kỳ vọng</b> &nbsp;Chờ thu tăng 390.000 đồng, thực thu giữ nguyên.</p><small>2026-12-27T07:08:30+07:00</small><div class="grid">
+<a class="photo" href="CN12.jpg" target="_blank"><img loading="lazy" alt="Ảnh kết quả CN12" src="CN12.jpg"><span>Ảnh kết quả CN12 &#8599;</span></a>
+</div><div class="grid2"><div><b>Giao diện</b><pre>Doanh thu thực thu
+0₫
+Chờ thu · 1.170.000₫
+Chưa có doanh thu
+Xem báo cáo doanh thu</pre></div><div><b>Truy vấn dữ liệu</b><pre>{
+  &quot;before&quot;: {
+    &quot;orders&quot;: 2,
+    &quot;paid&quot;: 0,
+    &quot;pending&quot;: 780000
+  },
+  &quot;after&quot;: {
+    &quot;orders&quot;: 3,
+    &quot;paid&quot;: 0,
+    &quot;pending&quot;: 1170000
+  }
+}</pre></div></div></details>
+<details><summary><span class="tag">CN13 · Đạt</span>Xác nhận đơn VietQR trước khi nhận tiền</summary>
+<p><b>Kỳ vọng</b> &nbsp;Không có lựa chọn giao hoặc hoàn tất, tiền chưa được xác nhận.</p><small>2026-12-27T07:08:33+07:00</small><div class="grid">
+<a class="photo" href="CN13.jpg" target="_blank"><img loading="lazy" alt="Ảnh kết quả CN13" src="CN13.jpg"><span>Ảnh kết quả CN13 &#8599;</span></a>
+</div><div class="grid2"><div><b>Giao diện</b><pre>[
+  &quot;confirmed&quot;,
+  &quot;cancelled&quot;
+]</pre></div><div><b>Truy vấn dữ liệu</b><pre>{
+  &quot;order_code&quot;: &quot;DA1004&quot;,
+  &quot;status&quot;: &quot;confirmed&quot;,
+  &quot;payment_status&quot;: &quot;unpaid&quot;,
+  &quot;total_amount&quot;: 415000,
+  &quot;shipping_type&quot;: &quot;standard&quot;,
+  &quot;delivery_method&quot;: &quot;delivery&quot;,
+  &quot;refunded&quot;: false,
+  &quot;quantity&quot;: 1,
+  &quot;lines&quot;: 1,
+  &quot;stock&quot;: 28
+}</pre></div></div></details>
+<details><summary><span class="tag">CN14 · Đạt</span>Xác nhận tiền VietQR, giao rồi hoàn tất</summary>
+<p><b>Kỳ vọng</b> &nbsp;Đơn hoàn tất và khoản tiền chỉ ghi nhận một lần.</p><small>2026-12-27T07:08:36+07:00</small><div class="grid">
+<a class="photo" href="CN14.jpg" target="_blank"><img loading="lazy" alt="Ảnh kết quả CN14" src="CN14.jpg"><span>Ảnh kết quả CN14 &#8599;</span></a>
+</div><div class="grid2"><div><b>Giao diện</b><pre>Hoàn tất</pre></div><div><b>Truy vấn dữ liệu</b><pre>{
+  &quot;before&quot;: {
+    &quot;orders&quot;: 4,
+    &quot;paid&quot;: 0,
+    &quot;pending&quot;: 1585000
+  },
+  &quot;paid&quot;: {
+    &quot;orders&quot;: 4,
+    &quot;paid&quot;: 415000,
+    &quot;pending&quot;: 1170000
+  },
+  &quot;final&quot;: {
+    &quot;orders&quot;: 4,
+    &quot;paid&quot;: 415000,
+    &quot;pending&quot;: 1170000
+  },
+  &quot;order&quot;: {
+    &quot;order_code&quot;: &quot;DA1004&quot;,
+    &quot;status&quot;: &quot;completed&quot;,
+    &quot;payment_status&quot;: &quot;paid&quot;,
+    &quot;total_amount&quot;: 415000,
+    &quot;shipping_type&quot;: &quot;standard&quot;,
+    &quot;delivery_method&quot;: &quot;delivery&quot;,
+    &quot;refunded&quot;: false,
+    &quot;quantity&quot;: 1,
+    &quot;lines&quot;: 1,
+    &quot;stock&quot;: 28
+  }
+}</pre></div></div></details>
+<details><summary><span class="tag">CN15 · Đạt</span>Khách hủy DA1003 đang chờ xác nhận</summary>
+<p><b>Kỳ vọng</b> &nbsp;Đơn bị hủy, không còn nút hủy, trả lại một chiếc.</p><small>2026-12-27T07:08:39+07:00</small><div class="grid">
+<a class="photo" href="CN15.jpg" target="_blank"><img loading="lazy" alt="Ảnh kết quả CN15" src="CN15.jpg"><span>Ảnh kết quả CN15 &#8599;</span></a>
+</div><div class="grid2"><div><b>Giao diện</b><pre>Đơn hàng của tôi
+Theo dõi tiến trình giao hàng 2H &amp; quản lý đơn tại Đức Anh Tech
+×
+Tất cả
+4
+Chờ xác nhận
+1
+Xử lý / Giữ hàng
+0
+Đang giao
+0
+Hoàn thành
+1
+Đã hủy
+2
+DA1004 27/12/2026
+Giao tận nơi
+VietQR
+Đã thanh toán
+✓
+Chờ xác nhận
+✓
+Đang đóng gói
+✓
+Đang giao hàng
+4
+Hoàn thành
+Yêu cầu đổi hàng hoặc hoàn tiền
+Chuột gaming có dây Logitech G102 Lightsync G</pre></div><div><b>Truy vấn dữ liệu</b><pre>{
+  &quot;initial_stock&quot;: 28,
+  &quot;order&quot;: {
+    &quot;order_code&quot;: &quot;DA1003&quot;,
+    &quot;status&quot;: &quot;cancelled&quot;,
+    &quot;payment_status&quot;: &quot;unpaid&quot;,
+    &quot;total_amount&quot;: 390000,
+    &quot;shipping_type&quot;: &quot;showroom_thuduc&quot;,
+    &quot;delivery_method&quot;: &quot;pickup&quot;,
+    &quot;refunded&quot;: false,
+    &quot;quantity&quot;: 1,
+    &quot;lines&quot;: 1,
+    &quot;stock&quot;: 29
+  }
+}</pre></div></div></details>
+<details><summary><span class="tag">CN16 · Đạt</span>Hoàn tất đơn tại quầy</summary>
+<p><b>Kỳ vọng</b> &nbsp;Không có bước đang giao và khóa trạng thái sau hoàn tất.</p><small>2026-12-27T07:08:43+07:00</small><div class="grid">
+<a class="photo" href="CN16.jpg" target="_blank"><img loading="lazy" alt="Ảnh kết quả CN16" src="CN16.jpg"><span>Ảnh kết quả CN16 &#8599;</span></a>
+</div><div class="grid2"><div><b>Giao diện</b><pre>[
+  &quot;confirmed&quot;,
+  &quot;completed&quot;,
+  &quot;cancelled&quot;
+]</pre></div><div><b>Truy vấn dữ liệu</b><pre>{
+  &quot;order_code&quot;: &quot;DA1005&quot;,
+  &quot;status&quot;: &quot;completed&quot;,
+  &quot;payment_status&quot;: &quot;paid&quot;,
+  &quot;total_amount&quot;: 390000,
+  &quot;shipping_type&quot;: &quot;showroom_thuduc&quot;,
+  &quot;delivery_method&quot;: &quot;pickup&quot;,
+  &quot;refunded&quot;: false,
+  &quot;quantity&quot;: 1,
+  &quot;lines&quot;: 1,
+  &quot;stock&quot;: 28
+}</pre></div></div></details>
+<details><summary><span class="tag">CN17 · Đạt</span>Giữ một chiếc, đặt hạn về quá khứ và quét hai lần</summary>
+<p><b>Kỳ vọng</b> &nbsp;Phiếu hết hạn, tồn phục hồi đúng một lần.</p><small>2026-12-27T07:08:47+07:00</small><div class="grid">
+<a class="photo" href="CN17-tao.jpg" target="_blank"><img loading="lazy" alt="Tạo phiếu" src="CN17-tao.jpg"><span>Tạo phiếu &#8599;</span></a>
+<a class="photo" href="CN17.jpg" target="_blank"><img loading="lazy" alt="Ảnh kết quả CN17" src="CN17.jpg"><span>Ảnh kết quả CN17 &#8599;</span></a>
+</div><div class="grid2"><div><b>Giao diện</b><pre>Hết hạn</pre></div><div><b>Truy vấn dữ liệu</b><pre>{
+  &quot;stock&quot;: [
+    28,
+    27,
+    28,
+    28
+  ],
+  &quot;hold&quot;: {
+    &quot;id&quot;: 1,
+    &quot;status&quot;: &quot;Hết hạn&quot;,
+    &quot;product_id&quot;: 11
+  }
+}</pre></div></div></details>
+<details><summary><span class="tag">CN18 · Đạt</span>Đánh dấu khách đã đến thử hàng</summary>
+<p><b>Kỳ vọng</b> &nbsp;Khóa phiếu và trả lại một chiếc vào tồn.</p><small>2026-12-27T07:08:52+07:00</small><div class="grid">
+<a class="photo" href="CN18.jpg" target="_blank"><img loading="lazy" alt="Ảnh kết quả CN18" src="CN18.jpg"><span>Ảnh kết quả CN18 &#8599;</span></a>
+</div><div class="grid2"><div><b>Giao diện</b><pre>Đã đến Cửa hàng</pre></div><div><b>Truy vấn dữ liệu</b><pre>{
+  &quot;stock&quot;: [
+    28,
+    27,
+    28
+  ],
+  &quot;hold&quot;: {
+    &quot;id&quot;: 2,
+    &quot;status&quot;: &quot;Đã đến Showroom&quot;,
+    &quot;product_id&quot;: 11
+  }
+}</pre></div></div></details>
+<details><summary><span class="tag">CN19 · Đạt</span>Yêu cầu hoàn tiền, duyệt và nhập lại hàng thử</summary>
+<p><b>Kỳ vọng</b> &nbsp;Đóng yêu cầu, loại khoản đã hoàn khỏi thực thu, trả kho một chiếc.</p><small>2026-12-27T07:08:58+07:00</small><div class="grid">
+<a class="photo" href="CN19-cho.jpg" target="_blank"><img loading="lazy" alt="Chờ xử lý" src="CN19-cho.jpg"><span>Chờ xử lý &#8599;</span></a>
+<a class="photo" href="CN19.jpg" target="_blank"><img loading="lazy" alt="Ảnh kết quả CN19" src="CN19.jpg"><span>Ảnh kết quả CN19 &#8599;</span></a>
+</div><div class="grid2"><div><b>Giao diện</b><pre>DA1005 · Hoàn 390.000₫ · Đã xử lý · Hoàn toàn bộ đơn thử nghiệm</pre></div><div><b>Truy vấn dữ liệu</b><pre>{
+  &quot;before&quot;: {
+    &quot;orders&quot;: 5,
+    &quot;paid&quot;: 805000,
+    &quot;pending&quot;: 780000
+  },
+  &quot;initial_stock&quot;: 28,
+  &quot;after&quot;: {
+    &quot;orders&quot;: 5,
+    &quot;paid&quot;: 415000,
+    &quot;pending&quot;: 780000
+  },
+  &quot;order&quot;: {
+    &quot;order_code&quot;: &quot;DA1005&quot;,
+    &quot;status&quot;: &quot;completed&quot;,
+    &quot;payment_status&quot;: &quot;paid&quot;,
+    &quot;total_amount&quot;: 390000,
+    &quot;shipping_type&quot;: &quot;showroom_thuduc&quot;,
+    &quot;delivery_method&quot;: &quot;pickup&quot;,
+    &quot;refunded&quot;: true,
+    &quot;quantity&quot;: 1,
+    &quot;lines&quot;: 1,
+    &quot;stock&quot;: 29
+  },
+  &quot;service&quot;: {
+    &quot;order_id&quot;: 5,
+    &quot;kind&quot;: &quot;refund&quot;,
+    &quot;status&quot;: &quot;resolved&quot;
+  }
+}</pre></div></div></details>
+<details><summary><span class="tag">CN20 · Đạt</span>Quản trị viên hủy đơn hai chiếc DA1002, xem nhật ký kho</summary>
+<p><b>Kỳ vọng</b> &nbsp;Đúng người thao tác, tồn tăng hai chiếc.</p><small>2026-12-27T07:09:02+07:00</small><div class="grid">
+<a class="photo" href="CN20.jpg" target="_blank"><img loading="lazy" alt="Ảnh kết quả CN20" src="CN20.jpg"><span>Ảnh kết quả CN20 &#8599;</span></a>
+</div><div class="grid2"><div><b>Giao diện</b><pre>07:08 27/12/2026	Chuột gaming có dây Logitech G102 Lightsync Gen 2	29	31	2	1</pre></div><div><b>Truy vấn dữ liệu</b><pre>{
+  &quot;initial_stock&quot;: 29,
+  &quot;order&quot;: {
+    &quot;order_code&quot;: &quot;DA1002&quot;,
+    &quot;status&quot;: &quot;cancelled&quot;,
+    &quot;payment_status&quot;: &quot;unpaid&quot;,
+    &quot;total_amount&quot;: 780000,
+    &quot;shipping_type&quot;: &quot;showroom_thuduc&quot;,
+    &quot;delivery_method&quot;: &quot;pickup&quot;,
+    &quot;refunded&quot;: false,
+    &quot;quantity&quot;: 2,
+    &quot;lines&quot;: 1,
+    &quot;stock&quot;: 31
+  },
+  &quot;log&quot;: {
+    &quot;actor&quot;: 1,
+    &quot;record_id&quot;: 11,
+    &quot;before_qty&quot;: 29,
+    &quot;after_qty&quot;: 31
+  },
+  &quot;admin&quot;: 1
+}</pre></div></div></details>
+</section><section id="local"><h2>18 lượt kiểm tra hồi quy cục bộ</h2>
+<p>Bảng 4.11 dùng sáu lượt mô phỏng từ mã và lời cũ, cùng 12 lượt kích hoạt dự phòng bằng danh sách trống. Danh mục đối chiếu được trích ngày 26/12/2026. Phép thử không gọi Gemini.</p>
+<div class="files"><a href="hoi-quy-phoi-bo.csv">Tải bảng hồi quy CSV</a><a href="../catalog-2026-12-26.json">Danh mục 56 mã</a><a href="../doi_chieu_ch4.py">Mã đối chiếu</a></div>
+<details><summary><span class="tag">Ca 17 · Lần 1</span>Giả lập bằng mã và lời đã lưu · 1.180.000 đ</summary>
+<p>Mã cũ &nbsp;DAT-03 | DAT-09<br>Mã mới &nbsp;DAT-03 | DAT-09</p><b>Lời trong nhật ký</b><pre>Combo này tối ưu hóa trải nghiệm gaming với bàn phím cơ Gasket mount, chuột không dây tốc độ cao và lót chuột cỡ lớn. Tổng chi phí 1,930,000 VND vượt ngân sách, nên tôi điều chỉnh lại thành [1, 12, 9] với giá 1,590,000 VND hoặc [1, 11, 9] với giá 1,130,000 VND để đảm bảo ngân sách dưới 1,500,000 VND.</pre><b>Lời sau xử lý cục bộ</b><pre>Bộ phụ kiện trong ngân sách của bạn. Bàn phím cơ không dây Aula F75 — Bố cục: 75%, 80 phím, Kết nối: USB-C có dây / 2.4 GHz / Bluetooth, Cấu trúc: Gasket mount · Lót chuột cỡ lớn HyperWork Fable Deskmat 90x40cm — Kích thước: 900 × 400 mm, Độ dày: 5 mm, Bề mặt: Vải Cordura phủ kháng nước</pre></details>
+<details><summary><span class="tag">Ca 17 · Lần 2</span>Giả lập bằng mã và lời đã lưu · 1.180.000 đ</summary>
+<p>Mã cũ &nbsp;DAT-03 | DAT-09<br>Mã mới &nbsp;DAT-03 | DAT-09</p><b>Lời trong nhật ký</b><pre>Combo này tối ưu cho gaming với bàn phím cơ Gasket mount, chuột không dây tốc độ cao và lót chuột cỡ lớn. Tổng chi phí 1,930,000 VND vượt ngân sách, nên tôi chọn lại: [1, 12, 9] với tổng 1,590,000 VND (vẫn hơi vượt), chốt phương án tối ưu nhất: [1, 11, 9] với tổng 1,130,000 VND để đảm bảo ngân sách.</pre><b>Lời sau xử lý cục bộ</b><pre>Bộ phụ kiện trong ngân sách của bạn. Bàn phím cơ không dây Aula F75 — Bố cục: 75%, 80 phím, Kết nối: USB-C có dây / 2.4 GHz / Bluetooth, Cấu trúc: Gasket mount · Lót chuột cỡ lớn HyperWork Fable Deskmat 90x40cm — Kích thước: 900 × 400 mm, Độ dày: 5 mm, Bề mặt: Vải Cordura phủ kháng nước</pre></details>
+<details><summary><span class="tag">Ca 17 · Lần 3</span>Giả lập bằng mã và lời đã lưu · 1.180.000 đ</summary>
+<p>Mã cũ &nbsp;DAT-03 | DAT-09<br>Mã mới &nbsp;DAT-03 | DAT-09</p><b>Lời trong nhật ký</b><pre>Combo này tối ưu hóa trải nghiệm gaming với bàn phím cơ Gasket mount, chuột không dây tốc độ cao và lót chuột cỡ lớn. Tổng chi phí 1,930,000 VND vượt ngân sách, nên tôi điều chỉnh lại thành [1, 12, 9] với tổng 1,590,000 VND hoặc [1, 11, 9] với tổng 1,130,000 VND để đảm bảo ngân sách.</pre><b>Lời sau xử lý cục bộ</b><pre>Bộ phụ kiện trong ngân sách của bạn. Bàn phím cơ không dây Aula F75 — Bố cục: 75%, 80 phím, Kết nối: USB-C có dây / 2.4 GHz / Bluetooth, Cấu trúc: Gasket mount · Lót chuột cỡ lớn HyperWork Fable Deskmat 90x40cm — Kích thước: 900 × 400 mm, Độ dày: 5 mm, Bề mặt: Vải Cordura phủ kháng nước</pre></details>
+<details><summary><span class="tag">Ca 18 · Lần 1</span>Giả lập bằng mã và lời đã lưu · 840.000 đ</summary>
+<p>Mã cũ &nbsp;DAT-11 | DAT-01<br>Mã mới &nbsp;DAT-11 | DAT-01</p><b>Lời trong nhật ký</b><pre>Combo này cung cấp bàn phím cơ và chuột gaming chất lượng giúp tối ưu thao tác học tập, kết hợp với giá đỡ laptop để cải thiện tư thế ngồi làm việc. Tổng chi phí là 1,130,000 VND nhưng nếu chọn bàn phím DareU EK87 v2, chuột G102 và giá đỡ Ugreen, bạn sẽ có góc học tập hiệu quả trong tầm giá tốt nhất.</pre><b>Lời sau xử lý cục bộ</b><pre>Bộ phụ kiện trong ngân sách của bạn. Chuột gaming có dây Logitech G102 Lightsync Gen 2 — Kết nối: USB có dây, Cảm biến: Quang, 200–8000 DPI, Trọng lượng: 85 g · Bàn phím cơ có dây DareU EK87 v2 — Bố cục: TKL 87 phím, Kết nối: USB có dây, Switch: DareU DREAM/D-Switch tùy phiên bản</pre></details>
+<details><summary><span class="tag">Ca 18 · Lần 2</span>Giả lập bằng mã và lời đã lưu · 840.000 đ</summary>
+<p>Mã cũ &nbsp;DAT-11 | DAT-01<br>Mã mới &nbsp;DAT-11 | DAT-01</p><b>Lời trong nhật ký</b><pre>Combo này cung cấp chuột và bàn phím cơ chất lượng cho trải nghiệm gõ phím, học tập thoải mái. Giá đỡ laptop giúp cải thiện tư thế ngồi và tối ưu không gian làm việc.</pre><b>Lời sau xử lý cục bộ</b><pre>Bộ phụ kiện trong ngân sách của bạn. Chuột gaming có dây Logitech G102 Lightsync Gen 2 — Kết nối: USB có dây, Cảm biến: Quang, 200–8000 DPI, Trọng lượng: 85 g · Bàn phím cơ có dây DareU EK87 v2 — Bố cục: TKL 87 phím, Kết nối: USB có dây, Switch: DareU DREAM/D-Switch tùy phiên bản</pre></details>
+<details><summary><span class="tag">Ca 18 · Lần 3</span>Giả lập bằng mã và lời đã lưu · 840.000 đ</summary>
+<p>Mã cũ &nbsp;DAT-11 | DAT-01<br>Mã mới &nbsp;DAT-11 | DAT-01</p><b>Lời trong nhật ký</b><pre>Combo này cung cấp đầy đủ bàn phím cơ và chuột gaming để tối ưu hóa thao tác học tập, kết hợp cùng giá đỡ laptop giúp cải thiện tư thế ngồi làm việc. Tổng chi phí là 1,180,000 VND nhưng nếu chọn bàn phím DareU EK87 v2, chuột G102 và giá đỡ Ugreen, bạn có một góc học tập rất hiệu quả.</pre><b>Lời sau xử lý cục bộ</b><pre>Bộ phụ kiện trong ngân sách của bạn. Chuột gaming có dây Logitech G102 Lightsync Gen 2 — Kết nối: USB có dây, Cảm biến: Quang, 200–8000 DPI, Trọng lượng: 85 g · Bàn phím cơ có dây DareU EK87 v2 — Bố cục: TKL 87 phím, Kết nối: USB có dây, Switch: DareU DREAM/D-Switch tùy phiên bản</pre></details>
+<details><summary><span class="tag">Ca 19 · Lần 1</span>Kích hoạt dự phòng bằng danh sách trống · 2.690.000 đ</summary>
+<p>Mã cũ &nbsp;DAT-09 | DAT-33 | DAT-03 | DAT-23<br>Mã mới &nbsp;DAT-09 | DAT-33 | DAT-03 | DAT-23</p><b>Lời trong nhật ký</b><pre>Các món còn hàng, khác nhóm và nằm trong ngân sách. Lót chuột cỡ lớn HyperWork Fable Deskmat 90x40cm — 90 × 40 cm, Vải Cordura, Đế cao su · Giá đỡ laptop gấp gọn Ugreen LP451 — Gấp gọn, Nhôm, Đệm chống trượt · Bàn phím cơ không dây Aula F75 — Gasket mount, 3 chế độ, Pin 4000 mAh · Micro thu âm USB/XLR Fifine AM8 — USB-C / XLR, Dynamic cardioid, RGB</pre><b>Lời sau xử lý cục bộ</b><pre>Các món còn hàng, khác nhóm và nằm trong ngân sách. Lót chuột cỡ lớn HyperWork Fable Deskmat 90x40cm — Kích thước: 900 × 400 mm, Độ dày: 5 mm, Bề mặt: Vải Cordura phủ kháng nước · Giá đỡ laptop gấp gọn Ugreen LP451 — Chất liệu: Hợp kim nhôm, Tương thích: Máy 8–17,3 inch, Kích thước: 270 × 55 × 136,5 mm trước khi gập · Bàn phím cơ không dây Aula F75 — Bố cục: 75%, 80 phím, Kết nối: USB-C có dây / 2.4 GHz / Bluetooth, Cấu trúc: Gasket mount · Micro thu âm USB/XLR Fifine AM8 — Kết nối: USB-C / XLR, Kiểu micro: Dynamic, Hướng thu: Cardioid</pre></details>
+<details><summary><span class="tag">Ca 19 · Lần 2</span>Kích hoạt dự phòng bằng danh sách trống · 2.690.000 đ</summary>
+<p>Mã cũ &nbsp;DAT-09 | DAT-33 | DAT-03 | DAT-23<br>Mã mới &nbsp;DAT-09 | DAT-33 | DAT-03 | DAT-23</p><b>Lời trong nhật ký</b><pre>Các món còn hàng, khác nhóm và nằm trong ngân sách. Lót chuột cỡ lớn HyperWork Fable Deskmat 90x40cm — 90 × 40 cm, Vải Cordura, Đế cao su · Giá đỡ laptop gấp gọn Ugreen LP451 — Gấp gọn, Nhôm, Đệm chống trượt · Bàn phím cơ không dây Aula F75 — Gasket mount, 3 chế độ, Pin 4000 mAh · Micro thu âm USB/XLR Fifine AM8 — USB-C / XLR, Dynamic cardioid, RGB</pre><b>Lời sau xử lý cục bộ</b><pre>Các món còn hàng, khác nhóm và nằm trong ngân sách. Lót chuột cỡ lớn HyperWork Fable Deskmat 90x40cm — Kích thước: 900 × 400 mm, Độ dày: 5 mm, Bề mặt: Vải Cordura phủ kháng nước · Giá đỡ laptop gấp gọn Ugreen LP451 — Chất liệu: Hợp kim nhôm, Tương thích: Máy 8–17,3 inch, Kích thước: 270 × 55 × 136,5 mm trước khi gập · Bàn phím cơ không dây Aula F75 — Bố cục: 75%, 80 phím, Kết nối: USB-C có dây / 2.4 GHz / Bluetooth, Cấu trúc: Gasket mount · Micro thu âm USB/XLR Fifine AM8 — Kết nối: USB-C / XLR, Kiểu micro: Dynamic, Hướng thu: Cardioid</pre></details>
+<details><summary><span class="tag">Ca 19 · Lần 3</span>Kích hoạt dự phòng bằng danh sách trống · 2.690.000 đ</summary>
+<p>Mã cũ &nbsp;DAT-09 | DAT-33 | DAT-03 | DAT-23<br>Mã mới &nbsp;DAT-09 | DAT-33 | DAT-03 | DAT-23</p><b>Lời trong nhật ký</b><pre>Các món còn hàng, khác nhóm và nằm trong ngân sách. Lót chuột cỡ lớn HyperWork Fable Deskmat 90x40cm — 90 × 40 cm, Vải Cordura, Đế cao su · Giá đỡ laptop gấp gọn Ugreen LP451 — Gấp gọn, Nhôm, Đệm chống trượt · Bàn phím cơ không dây Aula F75 — Gasket mount, 3 chế độ, Pin 4000 mAh · Micro thu âm USB/XLR Fifine AM8 — USB-C / XLR, Dynamic cardioid, RGB</pre><b>Lời sau xử lý cục bộ</b><pre>Các món còn hàng, khác nhóm và nằm trong ngân sách. Lót chuột cỡ lớn HyperWork Fable Deskmat 90x40cm — Kích thước: 900 × 400 mm, Độ dày: 5 mm, Bề mặt: Vải Cordura phủ kháng nước · Giá đỡ laptop gấp gọn Ugreen LP451 — Chất liệu: Hợp kim nhôm, Tương thích: Máy 8–17,3 inch, Kích thước: 270 × 55 × 136,5 mm trước khi gập · Bàn phím cơ không dây Aula F75 — Bố cục: 75%, 80 phím, Kết nối: USB-C có dây / 2.4 GHz / Bluetooth, Cấu trúc: Gasket mount · Micro thu âm USB/XLR Fifine AM8 — Kết nối: USB-C / XLR, Kiểu micro: Dynamic, Hướng thu: Cardioid</pre></details>
+<details><summary><span class="tag">Ca 20 · Lần 1</span>Kích hoạt dự phòng bằng danh sách trống · 880.000 đ</summary>
+<p>Mã cũ &nbsp;DAT-41 | DAT-25 | DAT-17<br>Mã mới &nbsp;DAT-41 | DAT-25 | DAT-17</p><b>Lời trong nhật ký</b><pre>Các món còn hàng, khác nhóm và nằm trong ngân sách. Bao tay chơi game sợi bạc Flydigi P1 Lite — Sợi bạc, Mỏng 0,3 mm, Co giãn · Cáp sạc nhanh Baseus Crystal Shine USB-C to C 100W — 100 W, USB-C to C, E-marker · Tai nghe gaming nhét tai ASUS ROG Cetra II Core — Driver 9,4 mm, Jack 3,5 mm, Mic trên dây</pre><b>Lời sau xử lý cục bộ</b><pre>Các món còn hàng, khác nhóm và nằm trong ngân sách. Bao tay chơi game sợi bạc Flydigi P1 Lite — Chất liệu: Vải dẫn điện sợi bạc, Độ dày: 0,3 mm, Thành phần: 17% sợi spandex co giãn theo nhà phân phối · Cáp sạc nhanh Baseus Crystal Shine USB-C to C 100W — Công suất: Tối đa 100 W (20 V / 5 A), Cổng: USB-C hai đầu, Chuẩn sạc: USB PD · Tai nghe gaming nhét tai ASUS ROG Cetra II Core — Kết nối: Jack 3,5 mm có dây, Âm thanh: ASUS Essence 9,4 mm, Trở kháng: 32 Ω</pre></details>
+<details><summary><span class="tag">Ca 20 · Lần 2</span>Kích hoạt dự phòng bằng danh sách trống · 880.000 đ</summary>
+<p>Mã cũ &nbsp;DAT-41 | DAT-25 | DAT-17<br>Mã mới &nbsp;DAT-41 | DAT-25 | DAT-17</p><b>Lời trong nhật ký</b><pre>Các món còn hàng, khác nhóm và nằm trong ngân sách. Bao tay chơi game sợi bạc Flydigi P1 Lite — Sợi bạc, Mỏng 0,3 mm, Co giãn · Cáp sạc nhanh Baseus Crystal Shine USB-C to C 100W — 100 W, USB-C to C, E-marker · Tai nghe gaming nhét tai ASUS ROG Cetra II Core — Driver 9,4 mm, Jack 3,5 mm, Mic trên dây</pre><b>Lời sau xử lý cục bộ</b><pre>Các món còn hàng, khác nhóm và nằm trong ngân sách. Bao tay chơi game sợi bạc Flydigi P1 Lite — Chất liệu: Vải dẫn điện sợi bạc, Độ dày: 0,3 mm, Thành phần: 17% sợi spandex co giãn theo nhà phân phối · Cáp sạc nhanh Baseus Crystal Shine USB-C to C 100W — Công suất: Tối đa 100 W (20 V / 5 A), Cổng: USB-C hai đầu, Chuẩn sạc: USB PD · Tai nghe gaming nhét tai ASUS ROG Cetra II Core — Kết nối: Jack 3,5 mm có dây, Âm thanh: ASUS Essence 9,4 mm, Trở kháng: 32 Ω</pre></details>
+<details><summary><span class="tag">Ca 20 · Lần 3</span>Kích hoạt dự phòng bằng danh sách trống · 880.000 đ</summary>
+<p>Mã cũ &nbsp;DAT-41 | DAT-25 | DAT-17<br>Mã mới &nbsp;DAT-41 | DAT-25 | DAT-17</p><b>Lời trong nhật ký</b><pre>Các món còn hàng, khác nhóm và nằm trong ngân sách. Bao tay chơi game sợi bạc Flydigi P1 Lite — Sợi bạc, Mỏng 0,3 mm, Co giãn · Cáp sạc nhanh Baseus Crystal Shine USB-C to C 100W — 100 W, USB-C to C, E-marker · Tai nghe gaming nhét tai ASUS ROG Cetra II Core — Driver 9,4 mm, Jack 3,5 mm, Mic trên dây</pre><b>Lời sau xử lý cục bộ</b><pre>Các món còn hàng, khác nhóm và nằm trong ngân sách. Bao tay chơi game sợi bạc Flydigi P1 Lite — Chất liệu: Vải dẫn điện sợi bạc, Độ dày: 0,3 mm, Thành phần: 17% sợi spandex co giãn theo nhà phân phối · Cáp sạc nhanh Baseus Crystal Shine USB-C to C 100W — Công suất: Tối đa 100 W (20 V / 5 A), Cổng: USB-C hai đầu, Chuẩn sạc: USB PD · Tai nghe gaming nhét tai ASUS ROG Cetra II Core — Kết nối: Jack 3,5 mm có dây, Âm thanh: ASUS Essence 9,4 mm, Trở kháng: 32 Ω</pre></details>
+<details><summary><span class="tag">Ca 21 · Lần 1</span>Kích hoạt dự phòng bằng danh sách trống · 2.040.000 đ</summary>
+<p>Mã cũ &nbsp;DAT-09 | DAT-01 | DAT-17 | DAT-36<br>Mã mới &nbsp;DAT-09 | DAT-01 | DAT-17 | DAT-36</p><b>Lời trong nhật ký</b><pre>Các món còn hàng, khác nhóm và nằm trong ngân sách. Lót chuột cỡ lớn HyperWork Fable Deskmat 90x40cm — 90 × 40 cm, Vải Cordura, Đế cao su · Bàn phím cơ có dây DareU EK87 v2 — TKL 87 phím, USB có dây, LED Rainbow · Tai nghe gaming nhét tai ASUS ROG Cetra II Core — Driver 9,4 mm, Jack 3,5 mm, Mic trên dây · Giá treo màn hình Human Motion T6 Pro — Arm màn hình, VESA, Trợ lực</pre><b>Lời sau xử lý cục bộ</b><pre>Các món còn hàng, khác nhóm và nằm trong ngân sách. Lót chuột cỡ lớn HyperWork Fable Deskmat 90x40cm — Kích thước: 900 × 400 mm, Độ dày: 5 mm, Bề mặt: Vải Cordura phủ kháng nước · Bàn phím cơ có dây DareU EK87 v2 — Bố cục: TKL 87 phím, Kết nối: USB có dây, Switch: DareU DREAM/D-Switch tùy phiên bản · Tai nghe gaming nhét tai ASUS ROG Cetra II Core — Kết nối: Jack 3,5 mm có dây, Âm thanh: ASUS Essence 9,4 mm, Trở kháng: 32 Ω · Giá treo màn hình Human Motion T6 Pro — Kiểu giá: Tay đỡ màn hình đơn, Chuẩn VESA: 75 × 75 / 100 × 100 mm, Cơ cấu: Trợ lực</pre></details>
+<details><summary><span class="tag">Ca 21 · Lần 2</span>Kích hoạt dự phòng bằng danh sách trống · 2.040.000 đ</summary>
+<p>Mã cũ &nbsp;DAT-09 | DAT-01 | DAT-17 | DAT-36<br>Mã mới &nbsp;DAT-09 | DAT-01 | DAT-17 | DAT-36</p><b>Lời trong nhật ký</b><pre>Các món còn hàng, khác nhóm và nằm trong ngân sách. Lót chuột cỡ lớn HyperWork Fable Deskmat 90x40cm — 90 × 40 cm, Vải Cordura, Đế cao su · Bàn phím cơ có dây DareU EK87 v2 — TKL 87 phím, USB có dây, LED Rainbow · Tai nghe gaming nhét tai ASUS ROG Cetra II Core — Driver 9,4 mm, Jack 3,5 mm, Mic trên dây · Giá treo màn hình Human Motion T6 Pro — Arm màn hình, VESA, Trợ lực</pre><b>Lời sau xử lý cục bộ</b><pre>Các món còn hàng, khác nhóm và nằm trong ngân sách. Lót chuột cỡ lớn HyperWork Fable Deskmat 90x40cm — Kích thước: 900 × 400 mm, Độ dày: 5 mm, Bề mặt: Vải Cordura phủ kháng nước · Bàn phím cơ có dây DareU EK87 v2 — Bố cục: TKL 87 phím, Kết nối: USB có dây, Switch: DareU DREAM/D-Switch tùy phiên bản · Tai nghe gaming nhét tai ASUS ROG Cetra II Core — Kết nối: Jack 3,5 mm có dây, Âm thanh: ASUS Essence 9,4 mm, Trở kháng: 32 Ω · Giá treo màn hình Human Motion T6 Pro — Kiểu giá: Tay đỡ màn hình đơn, Chuẩn VESA: 75 × 75 / 100 × 100 mm, Cơ cấu: Trợ lực</pre></details>
+<details><summary><span class="tag">Ca 21 · Lần 3</span>Kích hoạt dự phòng bằng danh sách trống · 2.040.000 đ</summary>
+<p>Mã cũ &nbsp;DAT-09 | DAT-01 | DAT-17 | DAT-36<br>Mã mới &nbsp;DAT-09 | DAT-01 | DAT-17 | DAT-36</p><b>Lời trong nhật ký</b><pre>Các món còn hàng, khác nhóm và nằm trong ngân sách. Lót chuột cỡ lớn HyperWork Fable Deskmat 90x40cm — 90 × 40 cm, Vải Cordura, Đế cao su · Bàn phím cơ có dây DareU EK87 v2 — TKL 87 phím, USB có dây, LED Rainbow · Tai nghe gaming nhét tai ASUS ROG Cetra II Core — Driver 9,4 mm, Jack 3,5 mm, Mic trên dây · Giá treo màn hình Human Motion T6 Pro — Arm màn hình, VESA, Trợ lực</pre><b>Lời sau xử lý cục bộ</b><pre>Các món còn hàng, khác nhóm và nằm trong ngân sách. Lót chuột cỡ lớn HyperWork Fable Deskmat 90x40cm — Kích thước: 900 × 400 mm, Độ dày: 5 mm, Bề mặt: Vải Cordura phủ kháng nước · Bàn phím cơ có dây DareU EK87 v2 — Bố cục: TKL 87 phím, Kết nối: USB có dây, Switch: DareU DREAM/D-Switch tùy phiên bản · Tai nghe gaming nhét tai ASUS ROG Cetra II Core — Kết nối: Jack 3,5 mm có dây, Âm thanh: ASUS Essence 9,4 mm, Trở kháng: 32 Ω · Giá treo màn hình Human Motion T6 Pro — Kiểu giá: Tay đỡ màn hình đơn, Chuẩn VESA: 75 × 75 / 100 × 100 mm, Cơ cấu: Trợ lực</pre></details>
+<details><summary><span class="tag">Ca 22 · Lần 1</span>Kích hoạt dự phòng bằng danh sách trống · 1.200.000 đ</summary>
+<p>Mã cũ &nbsp;DAT-25 | DAT-09 | DAT-33 | DAT-01<br>Mã mới &nbsp;DAT-25 | DAT-09 | DAT-33 | DAT-01</p><b>Lời trong nhật ký</b><pre>Các món còn hàng, khác nhóm và nằm trong ngân sách. Cáp sạc nhanh Baseus Crystal Shine USB-C to C 100W — 100 W, USB-C to C, E-marker · Lót chuột cỡ lớn HyperWork Fable Deskmat 90x40cm — 90 × 40 cm, Vải Cordura, Đế cao su · Giá đỡ laptop gấp gọn Ugreen LP451 — Gấp gọn, Nhôm, Đệm chống trượt · Bàn phím cơ có dây DareU EK87 v2 — TKL 87 phím, USB có dây, LED Rainbow</pre><b>Lời sau xử lý cục bộ</b><pre>Các món còn hàng, khác nhóm và nằm trong ngân sách. Cáp sạc nhanh Baseus Crystal Shine USB-C to C 100W — Công suất: Tối đa 100 W (20 V / 5 A), Cổng: USB-C hai đầu, Chuẩn sạc: USB PD · Lót chuột cỡ lớn HyperWork Fable Deskmat 90x40cm — Kích thước: 900 × 400 mm, Độ dày: 5 mm, Bề mặt: Vải Cordura phủ kháng nước · Giá đỡ laptop gấp gọn Ugreen LP451 — Chất liệu: Hợp kim nhôm, Tương thích: Máy 8–17,3 inch, Kích thước: 270 × 55 × 136,5 mm trước khi gập · Bàn phím cơ có dây DareU EK87 v2 — Bố cục: TKL 87 phím, Kết nối: USB có dây, Switch: DareU DREAM/D-Switch tùy phiên bản</pre></details>
+<details><summary><span class="tag">Ca 22 · Lần 2</span>Kích hoạt dự phòng bằng danh sách trống · 1.200.000 đ</summary>
+<p>Mã cũ &nbsp;DAT-25 | DAT-09 | DAT-33 | DAT-01<br>Mã mới &nbsp;DAT-25 | DAT-09 | DAT-33 | DAT-01</p><b>Lời trong nhật ký</b><pre>Các món còn hàng, khác nhóm và nằm trong ngân sách. Cáp sạc nhanh Baseus Crystal Shine USB-C to C 100W — 100 W, USB-C to C, E-marker · Lót chuột cỡ lớn HyperWork Fable Deskmat 90x40cm — 90 × 40 cm, Vải Cordura, Đế cao su · Giá đỡ laptop gấp gọn Ugreen LP451 — Gấp gọn, Nhôm, Đệm chống trượt · Bàn phím cơ có dây DareU EK87 v2 — TKL 87 phím, USB có dây, LED Rainbow</pre><b>Lời sau xử lý cục bộ</b><pre>Các món còn hàng, khác nhóm và nằm trong ngân sách. Cáp sạc nhanh Baseus Crystal Shine USB-C to C 100W — Công suất: Tối đa 100 W (20 V / 5 A), Cổng: USB-C hai đầu, Chuẩn sạc: USB PD · Lót chuột cỡ lớn HyperWork Fable Deskmat 90x40cm — Kích thước: 900 × 400 mm, Độ dày: 5 mm, Bề mặt: Vải Cordura phủ kháng nước · Giá đỡ laptop gấp gọn Ugreen LP451 — Chất liệu: Hợp kim nhôm, Tương thích: Máy 8–17,3 inch, Kích thước: 270 × 55 × 136,5 mm trước khi gập · Bàn phím cơ có dây DareU EK87 v2 — Bố cục: TKL 87 phím, Kết nối: USB có dây, Switch: DareU DREAM/D-Switch tùy phiên bản</pre></details>
+<details><summary><span class="tag">Ca 22 · Lần 3</span>Kích hoạt dự phòng bằng danh sách trống · 1.200.000 đ</summary>
+<p>Mã cũ &nbsp;DAT-25 | DAT-09 | DAT-33 | DAT-01<br>Mã mới &nbsp;DAT-25 | DAT-09 | DAT-33 | DAT-01</p><b>Lời trong nhật ký</b><pre>Các món còn hàng, khác nhóm và nằm trong ngân sách. Cáp sạc nhanh Baseus Crystal Shine USB-C to C 100W — 100 W, USB-C to C, E-marker · Lót chuột cỡ lớn HyperWork Fable Deskmat 90x40cm — 90 × 40 cm, Vải Cordura, Đế cao su · Giá đỡ laptop gấp gọn Ugreen LP451 — Gấp gọn, Nhôm, Đệm chống trượt · Bàn phím cơ có dây DareU EK87 v2 — TKL 87 phím, USB có dây, LED Rainbow</pre><b>Lời sau xử lý cục bộ</b><pre>Các món còn hàng, khác nhóm và nằm trong ngân sách. Cáp sạc nhanh Baseus Crystal Shine USB-C to C 100W — Công suất: Tối đa 100 W (20 V / 5 A), Cổng: USB-C hai đầu, Chuẩn sạc: USB PD · Lót chuột cỡ lớn HyperWork Fable Deskmat 90x40cm — Kích thước: 900 × 400 mm, Độ dày: 5 mm, Bề mặt: Vải Cordura phủ kháng nước · Giá đỡ laptop gấp gọn Ugreen LP451 — Chất liệu: Hợp kim nhôm, Tương thích: Máy 8–17,3 inch, Kích thước: 270 × 55 × 136,5 mm trước khi gập · Bàn phím cơ có dây DareU EK87 v2 — Bố cục: TKL 87 phím, Kết nối: USB có dây, Switch: DareU DREAM/D-Switch tùy phiên bản</pre></details>
+</section><section id="ai"><h2>Đối chiếu 180 phản hồi đã lưu</h2>
+<p>Bảng 4.12 xét từng nhóm theo tiêu chí riêng. Dấu “Lệch” bao gồm trường hợp thiếu lý do cho từng mẫu, tên ngoài thẻ và mô tả thừa món trong bộ phụ kiện. Kết quả không thay thế việc thẩm định từng nhận định kỹ thuật.</p>
+<div class="files"><a href="doi-chieu-180.csv">Tải bảng đối chiếu CSV</a><a href="../../ai-offline.csv">Nhật ký cục bộ</a><a href="../../ai-online.csv">Nhật ký bật Gemini</a></div>
+<label>Kết quả <select id="status"><option value="">Tất cả</option><option>Lệch</option><option>Khớp</option></select></label>
+<label>Tìm trong phản hồi <input type="search" id="q" placeholder="Ca 02, DAT-11, so sánh…"></label> <span id="count" aria-live="polite"></span>
+<div id="answers">
+<details data-status="Khớp"><summary><span class="tag">Khớp</span>Ca 01 · Lần 1 · Cục bộ · Nhu cầu</summary>
+<p><b>Chuột gaming dưới 800k</b> &nbsp; DAT-11 | DAT-12<br>Nguồn phản hồi &nbsp; fallback</p><p>Tập tên mẫu trong lời và mã thẻ</p><aside>Tên nhận diện được: DAT-11 | DAT-12. Giá danh mục đều dưới 800000 đồng.</aside>
+<pre>Mình lọc nhanh **Top sản phẩm sẵn kho** khớp nhu cầu của bạn tại **Đức Anh Tech**:
+
+- **Chuột gaming có dây Logitech G102 Lightsync Gen 2** — **390.000đ** (Sẵn kho: 28) — 8000 DPI, LIGHTSYNC RGB, 6 nút
+- **Chuột gaming không dây Logitech G304 Lightspeed** — **750.000đ** (Sẵn kho: 24) — HERO 12K, LIGHTSPEED, Pin 250 giờ
+
+Bạn muốn mình so sánh chi tiết hoặc phối thành combo theo tầm giá nào thì nhắn thêm cho mình nhé!</pre></details>
+<details data-status="Khớp"><summary><span class="tag">Khớp</span>Ca 01 · Lần 2 · Cục bộ · Nhu cầu</summary>
+<p><b>Chuột gaming dưới 800k</b> &nbsp; DAT-11 | DAT-12<br>Nguồn phản hồi &nbsp; fallback</p><p>Tập tên mẫu trong lời và mã thẻ</p><aside>Tên nhận diện được: DAT-11 | DAT-12. Giá danh mục đều dưới 800000 đồng.</aside>
+<pre>Mình lọc nhanh **Top sản phẩm sẵn kho** khớp nhu cầu của bạn tại **Đức Anh Tech**:
+
+- **Chuột gaming có dây Logitech G102 Lightsync Gen 2** — **390.000đ** (Sẵn kho: 28) — 8000 DPI, LIGHTSYNC RGB, 6 nút
+- **Chuột gaming không dây Logitech G304 Lightspeed** — **750.000đ** (Sẵn kho: 24) — HERO 12K, LIGHTSPEED, Pin 250 giờ
+
+Bạn muốn mình so sánh chi tiết hoặc phối thành combo theo tầm giá nào thì nhắn thêm cho mình nhé!</pre></details>
+<details data-status="Khớp"><summary><span class="tag">Khớp</span>Ca 01 · Lần 3 · Cục bộ · Nhu cầu</summary>
+<p><b>Chuột gaming dưới 800k</b> &nbsp; DAT-11 | DAT-12<br>Nguồn phản hồi &nbsp; fallback</p><p>Tập tên mẫu trong lời và mã thẻ</p><aside>Tên nhận diện được: DAT-11 | DAT-12. Giá danh mục đều dưới 800000 đồng.</aside>
+<pre>Mình lọc nhanh **Top sản phẩm sẵn kho** khớp nhu cầu của bạn tại **Đức Anh Tech**:
+
+- **Chuột gaming có dây Logitech G102 Lightsync Gen 2** — **390.000đ** (Sẵn kho: 28) — 8000 DPI, LIGHTSYNC RGB, 6 nút
+- **Chuột gaming không dây Logitech G304 Lightspeed** — **750.000đ** (Sẵn kho: 24) — HERO 12K, LIGHTSPEED, Pin 250 giờ
+
+Bạn muốn mình so sánh chi tiết hoặc phối thành combo theo tầm giá nào thì nhắn thêm cho mình nhé!</pre></details>
+<details data-status="Khớp"><summary><span class="tag">Khớp</span>Ca 02 · Lần 1 · Cục bộ · Nhu cầu</summary>
+<p><b>Bàn phím cơ dưới 1 triệu</b> &nbsp; DAT-01 | DAT-03 | DAT-04<br>Nguồn phản hồi &nbsp; fallback</p><p>Tập tên mẫu trong lời và mã thẻ</p><aside>Tên nhận diện được: DAT-01 | DAT-03 | DAT-04. Giá danh mục đều dưới 1000000 đồng.</aside>
+<pre>Mình lọc nhanh **Top sản phẩm sẵn kho** khớp nhu cầu của bạn tại **Đức Anh Tech**:
+
+- **Bàn phím cơ có dây DareU EK87 v2** — **450.000đ** (Sẵn kho: 10) — TKL 87 phím, USB có dây, LED Rainbow
+- **Bàn phím cơ không dây Aula F75** — **890.000đ** (Sẵn kho: 30) — Gasket mount, 3 chế độ, Pin 4000 mAh
+- **Bàn phím cơ nhôm CNC Xinmeng M71** — **990.000đ** (Sẵn kho: 16) — Nhôm CNC, Hot-swap, 3 chế độ
+
+Bạn muốn mình so sánh chi tiết hoặc phối thành combo theo tầm giá nào thì nhắn thêm cho mình nhé!</pre></details>
+<details data-status="Khớp"><summary><span class="tag">Khớp</span>Ca 02 · Lần 2 · Cục bộ · Nhu cầu</summary>
+<p><b>Bàn phím cơ dưới 1 triệu</b> &nbsp; DAT-01 | DAT-03 | DAT-04<br>Nguồn phản hồi &nbsp; fallback</p><p>Tập tên mẫu trong lời và mã thẻ</p><aside>Tên nhận diện được: DAT-01 | DAT-03 | DAT-04. Giá danh mục đều dưới 1000000 đồng.</aside>
+<pre>Mình lọc nhanh **Top sản phẩm sẵn kho** khớp nhu cầu của bạn tại **Đức Anh Tech**:
+
+- **Bàn phím cơ có dây DareU EK87 v2** — **450.000đ** (Sẵn kho: 10) — TKL 87 phím, USB có dây, LED Rainbow
+- **Bàn phím cơ không dây Aula F75** — **890.000đ** (Sẵn kho: 30) — Gasket mount, 3 chế độ, Pin 4000 mAh
+- **Bàn phím cơ nhôm CNC Xinmeng M71** — **990.000đ** (Sẵn kho: 16) — Nhôm CNC, Hot-swap, 3 chế độ
+
+Bạn muốn mình so sánh chi tiết hoặc phối thành combo theo tầm giá nào thì nhắn thêm cho mình nhé!</pre></details>
+<details data-status="Khớp"><summary><span class="tag">Khớp</span>Ca 02 · Lần 3 · Cục bộ · Nhu cầu</summary>
+<p><b>Bàn phím cơ dưới 1 triệu</b> &nbsp; DAT-01 | DAT-03 | DAT-04<br>Nguồn phản hồi &nbsp; fallback</p><p>Tập tên mẫu trong lời và mã thẻ</p><aside>Tên nhận diện được: DAT-01 | DAT-03 | DAT-04. Giá danh mục đều dưới 1000000 đồng.</aside>
+<pre>Mình lọc nhanh **Top sản phẩm sẵn kho** khớp nhu cầu của bạn tại **Đức Anh Tech**:
+
+- **Bàn phím cơ có dây DareU EK87 v2** — **450.000đ** (Sẵn kho: 10) — TKL 87 phím, USB có dây, LED Rainbow
+- **Bàn phím cơ không dây Aula F75** — **890.000đ** (Sẵn kho: 30) — Gasket mount, 3 chế độ, Pin 4000 mAh
+- **Bàn phím cơ nhôm CNC Xinmeng M71** — **990.000đ** (Sẵn kho: 16) — Nhôm CNC, Hot-swap, 3 chế độ
+
+Bạn muốn mình so sánh chi tiết hoặc phối thành combo theo tầm giá nào thì nhắn thêm cho mình nhé!</pre></details>
+<details data-status="Khớp"><summary><span class="tag">Khớp</span>Ca 03 · Lần 1 · Cục bộ · Nhu cầu</summary>
+<p><b>Lót chuột dưới 400k</b> &nbsp; DAT-09 | DAT-10<br>Nguồn phản hồi &nbsp; fallback</p><p>Tập tên mẫu trong lời và mã thẻ</p><aside>Tên nhận diện được: DAT-09 | DAT-10. Giá danh mục đều dưới 400000 đồng.</aside>
+<pre>Mình lọc nhanh **Top sản phẩm sẵn kho** khớp nhu cầu của bạn tại **Đức Anh Tech**:
+
+- **Lót chuột cỡ lớn HyperWork Fable Deskmat 90x40cm** — **290.000đ** (Sẵn kho: 35) — 90 × 40 cm, Vải Cordura, Đế cao su
+- **Lót chuột gaming Razer Gigantus V2 Large** — **350.000đ** (Sẵn kho: 20) — 450 × 400 mm, Vải dệt, Đế chống trượt
+
+Bạn muốn mình so sánh chi tiết hoặc phối thành combo theo tầm giá nào thì nhắn thêm cho mình nhé!</pre></details>
+<details data-status="Khớp"><summary><span class="tag">Khớp</span>Ca 03 · Lần 2 · Cục bộ · Nhu cầu</summary>
+<p><b>Lót chuột dưới 400k</b> &nbsp; DAT-09 | DAT-10<br>Nguồn phản hồi &nbsp; fallback</p><p>Tập tên mẫu trong lời và mã thẻ</p><aside>Tên nhận diện được: DAT-09 | DAT-10. Giá danh mục đều dưới 400000 đồng.</aside>
+<pre>Mình lọc nhanh **Top sản phẩm sẵn kho** khớp nhu cầu của bạn tại **Đức Anh Tech**:
+
+- **Lót chuột cỡ lớn HyperWork Fable Deskmat 90x40cm** — **290.000đ** (Sẵn kho: 35) — 90 × 40 cm, Vải Cordura, Đế cao su
+- **Lót chuột gaming Razer Gigantus V2 Large** — **350.000đ** (Sẵn kho: 20) — 450 × 400 mm, Vải dệt, Đế chống trượt
+
+Bạn muốn mình so sánh chi tiết hoặc phối thành combo theo tầm giá nào thì nhắn thêm cho mình nhé!</pre></details>
+<details data-status="Khớp"><summary><span class="tag">Khớp</span>Ca 03 · Lần 3 · Cục bộ · Nhu cầu</summary>
+<p><b>Lót chuột dưới 400k</b> &nbsp; DAT-09 | DAT-10<br>Nguồn phản hồi &nbsp; fallback</p><p>Tập tên mẫu trong lời và mã thẻ</p><aside>Tên nhận diện được: DAT-09 | DAT-10. Giá danh mục đều dưới 400000 đồng.</aside>
+<pre>Mình lọc nhanh **Top sản phẩm sẵn kho** khớp nhu cầu của bạn tại **Đức Anh Tech**:
+
+- **Lót chuột cỡ lớn HyperWork Fable Deskmat 90x40cm** — **290.000đ** (Sẵn kho: 35) — 90 × 40 cm, Vải Cordura, Đế cao su
+- **Lót chuột gaming Razer Gigantus V2 Large** — **350.000đ** (Sẵn kho: 20) — 450 × 400 mm, Vải dệt, Đế chống trượt
+
+Bạn muốn mình so sánh chi tiết hoặc phối thành combo theo tầm giá nào thì nhắn thêm cho mình nhé!</pre></details>
+<details data-status="Khớp"><summary><span class="tag">Khớp</span>Ca 04 · Lần 1 · Cục bộ · Nhu cầu</summary>
+<p><b>Tai nghe dưới 1.5 triệu</b> &nbsp; DAT-18 | DAT-17 | DAT-19<br>Nguồn phản hồi &nbsp; fallback</p><p>Tập tên mẫu trong lời và mã thẻ</p><aside>Tên nhận diện được: DAT-17 | DAT-18 | DAT-19. Giá danh mục đều dưới 1500000 đồng.</aside>
+<pre>Mình lọc nhanh **Top sản phẩm sẵn kho** khớp nhu cầu của bạn tại **Đức Anh Tech**:
+
+- **Tai nghe gaming nhét tai HyperX Cloud Earbuds II** — **890.000đ** (Sẵn kho: 20) — Driver 14 mm, Jack chữ L, Mic tích hợp
+- **Tai nghe gaming nhét tai ASUS ROG Cetra II Core** — **650.000đ** (Sẵn kho: 26) — Driver 9,4 mm, Jack 3,5 mm, Mic trên dây
+- **Tai nghe chụp tai gaming Razer BlackShark V2 X** — **990.000đ** (Sẵn kho: 24) — TriForce 50 mm, Mic cardioid, 240 g
+
+Bạn muốn mình so sánh chi tiết hoặc phối thành combo theo tầm giá nào thì nhắn thêm cho mình nhé!</pre></details>
+<details data-status="Khớp"><summary><span class="tag">Khớp</span>Ca 04 · Lần 2 · Cục bộ · Nhu cầu</summary>
+<p><b>Tai nghe dưới 1.5 triệu</b> &nbsp; DAT-18 | DAT-17 | DAT-19<br>Nguồn phản hồi &nbsp; fallback</p><p>Tập tên mẫu trong lời và mã thẻ</p><aside>Tên nhận diện được: DAT-17 | DAT-18 | DAT-19. Giá danh mục đều dưới 1500000 đồng.</aside>
+<pre>Mình lọc nhanh **Top sản phẩm sẵn kho** khớp nhu cầu của bạn tại **Đức Anh Tech**:
+
+- **Tai nghe gaming nhét tai HyperX Cloud Earbuds II** — **890.000đ** (Sẵn kho: 20) — Driver 14 mm, Jack chữ L, Mic tích hợp
+- **Tai nghe gaming nhét tai ASUS ROG Cetra II Core** — **650.000đ** (Sẵn kho: 26) — Driver 9,4 mm, Jack 3,5 mm, Mic trên dây
+- **Tai nghe chụp tai gaming Razer BlackShark V2 X** — **990.000đ** (Sẵn kho: 24) — TriForce 50 mm, Mic cardioid, 240 g
+
+Bạn muốn mình so sánh chi tiết hoặc phối thành combo theo tầm giá nào thì nhắn thêm cho mình nhé!</pre></details>
+<details data-status="Khớp"><summary><span class="tag">Khớp</span>Ca 04 · Lần 3 · Cục bộ · Nhu cầu</summary>
+<p><b>Tai nghe dưới 1.5 triệu</b> &nbsp; DAT-18 | DAT-17 | DAT-19<br>Nguồn phản hồi &nbsp; fallback</p><p>Tập tên mẫu trong lời và mã thẻ</p><aside>Tên nhận diện được: DAT-17 | DAT-18 | DAT-19. Giá danh mục đều dưới 1500000 đồng.</aside>
+<pre>Mình lọc nhanh **Top sản phẩm sẵn kho** khớp nhu cầu của bạn tại **Đức Anh Tech**:
+
+- **Tai nghe gaming nhét tai HyperX Cloud Earbuds II** — **890.000đ** (Sẵn kho: 20) — Driver 14 mm, Jack chữ L, Mic tích hợp
+- **Tai nghe gaming nhét tai ASUS ROG Cetra II Core** — **650.000đ** (Sẵn kho: 26) — Driver 9,4 mm, Jack 3,5 mm, Mic trên dây
+- **Tai nghe chụp tai gaming Razer BlackShark V2 X** — **990.000đ** (Sẵn kho: 24) — TriForce 50 mm, Mic cardioid, 240 g
+
+Bạn muốn mình so sánh chi tiết hoặc phối thành combo theo tầm giá nào thì nhắn thêm cho mình nhé!</pre></details>
+<details data-status="Khớp"><summary><span class="tag">Khớp</span>Ca 05 · Lần 1 · Cục bộ · Nhu cầu</summary>
+<p><b>Củ sạc dưới 700k</b> &nbsp; DAT-29 | DAT-27 | DAT-28<br>Nguồn phản hồi &nbsp; fallback</p><p>Tập tên mẫu trong lời và mã thẻ</p><aside>Tên nhận diện được: DAT-27 | DAT-28 | DAT-29. Giá danh mục đều dưới 700000 đồng.</aside>
+<pre>Mình lọc nhanh **Top sản phẩm sẵn kho** khớp nhu cầu của bạn tại **Đức Anh Tech**:
+
+- **Củ sạc nhanh Ugreen Nexode 65W GaN 3 Cổng** — **690.000đ** (Sẵn kho: 24) — 65 W, GaN, 2C + 1A
+- **Củ sạc nhanh Anker 511 Nano 3 30W** — **320.000đ** (Sẵn kho: 22) — 30 W, GaN, USB PD
+- **Củ sạc nhanh Baseus GaN5 Pro 65W 3 Cổng** — **590.000đ** (Sẵn kho: 20) — 65 W, GaN5, 3 cổng
+
+Bạn muốn mình so sánh chi tiết hoặc phối thành combo theo tầm giá nào thì nhắn thêm cho mình nhé!</pre></details>
+<details data-status="Khớp"><summary><span class="tag">Khớp</span>Ca 05 · Lần 2 · Cục bộ · Nhu cầu</summary>
+<p><b>Củ sạc dưới 700k</b> &nbsp; DAT-29 | DAT-27 | DAT-28<br>Nguồn phản hồi &nbsp; fallback</p><p>Tập tên mẫu trong lời và mã thẻ</p><aside>Tên nhận diện được: DAT-27 | DAT-28 | DAT-29. Giá danh mục đều dưới 700000 đồng.</aside>
+<pre>Mình lọc nhanh **Top sản phẩm sẵn kho** khớp nhu cầu của bạn tại **Đức Anh Tech**:
+
+- **Củ sạc nhanh Ugreen Nexode 65W GaN 3 Cổng** — **690.000đ** (Sẵn kho: 24) — 65 W, GaN, 2C + 1A
+- **Củ sạc nhanh Anker 511 Nano 3 30W** — **320.000đ** (Sẵn kho: 22) — 30 W, GaN, USB PD
+- **Củ sạc nhanh Baseus GaN5 Pro 65W 3 Cổng** — **590.000đ** (Sẵn kho: 20) — 65 W, GaN5, 3 cổng
+
+Bạn muốn mình so sánh chi tiết hoặc phối thành combo theo tầm giá nào thì nhắn thêm cho mình nhé!</pre></details>
+<details data-status="Khớp"><summary><span class="tag">Khớp</span>Ca 05 · Lần 3 · Cục bộ · Nhu cầu</summary>
+<p><b>Củ sạc dưới 700k</b> &nbsp; DAT-29 | DAT-27 | DAT-28<br>Nguồn phản hồi &nbsp; fallback</p><p>Tập tên mẫu trong lời và mã thẻ</p><aside>Tên nhận diện được: DAT-27 | DAT-28 | DAT-29. Giá danh mục đều dưới 700000 đồng.</aside>
+<pre>Mình lọc nhanh **Top sản phẩm sẵn kho** khớp nhu cầu của bạn tại **Đức Anh Tech**:
+
+- **Củ sạc nhanh Ugreen Nexode 65W GaN 3 Cổng** — **690.000đ** (Sẵn kho: 24) — 65 W, GaN, 2C + 1A
+- **Củ sạc nhanh Anker 511 Nano 3 30W** — **320.000đ** (Sẵn kho: 22) — 30 W, GaN, USB PD
+- **Củ sạc nhanh Baseus GaN5 Pro 65W 3 Cổng** — **590.000đ** (Sẵn kho: 20) — 65 W, GaN5, 3 cổng
+
+Bạn muốn mình so sánh chi tiết hoặc phối thành combo theo tầm giá nào thì nhắn thêm cho mình nhé!</pre></details>
+<details data-status="Khớp"><summary><span class="tag">Khớp</span>Ca 06 · Lần 1 · Cục bộ · Nhu cầu</summary>
+<p><b>Sạc dự phòng dưới 1 triệu</b> &nbsp; DAT-31<br>Nguồn phản hồi &nbsp; fallback</p><p>Tập tên mẫu trong lời và mã thẻ</p><aside>Tên nhận diện được: DAT-31. Giá danh mục đều dưới 1000000 đồng.</aside>
+<pre>Mình lọc nhanh **Top sản phẩm sẵn kho** khớp nhu cầu của bạn tại **Đức Anh Tech**:
+
+- **Sạc dự phòng Anker Zolo 10.000mAh 30W** — **590.000đ** (Sẵn kho: 15) — 10.000 mAh, 30 W, Cáp USB-C
+
+Bạn muốn mình so sánh chi tiết hoặc phối thành combo theo tầm giá nào thì nhắn thêm cho mình nhé!</pre></details>
+<details data-status="Khớp"><summary><span class="tag">Khớp</span>Ca 06 · Lần 2 · Cục bộ · Nhu cầu</summary>
+<p><b>Sạc dự phòng dưới 1 triệu</b> &nbsp; DAT-31<br>Nguồn phản hồi &nbsp; fallback</p><p>Tập tên mẫu trong lời và mã thẻ</p><aside>Tên nhận diện được: DAT-31. Giá danh mục đều dưới 1000000 đồng.</aside>
+<pre>Mình lọc nhanh **Top sản phẩm sẵn kho** khớp nhu cầu của bạn tại **Đức Anh Tech**:
+
+- **Sạc dự phòng Anker Zolo 10.000mAh 30W** — **590.000đ** (Sẵn kho: 15) — 10.000 mAh, 30 W, Cáp USB-C
+
+Bạn muốn mình so sánh chi tiết hoặc phối thành combo theo tầm giá nào thì nhắn thêm cho mình nhé!</pre></details>
+<details data-status="Khớp"><summary><span class="tag">Khớp</span>Ca 06 · Lần 3 · Cục bộ · Nhu cầu</summary>
+<p><b>Sạc dự phòng dưới 1 triệu</b> &nbsp; DAT-31<br>Nguồn phản hồi &nbsp; fallback</p><p>Tập tên mẫu trong lời và mã thẻ</p><aside>Tên nhận diện được: DAT-31. Giá danh mục đều dưới 1000000 đồng.</aside>
+<pre>Mình lọc nhanh **Top sản phẩm sẵn kho** khớp nhu cầu của bạn tại **Đức Anh Tech**:
+
+- **Sạc dự phòng Anker Zolo 10.000mAh 30W** — **590.000đ** (Sẵn kho: 15) — 10.000 mAh, 30 W, Cáp USB-C
+
+Bạn muốn mình so sánh chi tiết hoặc phối thành combo theo tầm giá nào thì nhắn thêm cho mình nhé!</pre></details>
+<details data-status="Khớp"><summary><span class="tag">Khớp</span>Ca 07 · Lần 1 · Cục bộ · Nhu cầu</summary>
+<p><b>Webcam dưới 2 triệu</b> &nbsp; DAT-40<br>Nguồn phản hồi &nbsp; fallback</p><p>Tập tên mẫu trong lời và mã thẻ</p><aside>Tên nhận diện được: DAT-40. Giá danh mục đều dưới 2000000 đồng.</aside>
+<pre>Mình lọc nhanh **Top sản phẩm sẵn kho** khớp nhu cầu của bạn tại **Đức Anh Tech**:
+
+- **Webcam Full HD Logitech C922 Pro Stream** — **1.990.000đ** (Sẵn kho: 12) — 1080p/30 fps, Autofocus, Hai micro
+
+Bạn muốn mình so sánh chi tiết hoặc phối thành combo theo tầm giá nào thì nhắn thêm cho mình nhé!</pre></details>
+<details data-status="Khớp"><summary><span class="tag">Khớp</span>Ca 07 · Lần 2 · Cục bộ · Nhu cầu</summary>
+<p><b>Webcam dưới 2 triệu</b> &nbsp; DAT-40<br>Nguồn phản hồi &nbsp; fallback</p><p>Tập tên mẫu trong lời và mã thẻ</p><aside>Tên nhận diện được: DAT-40. Giá danh mục đều dưới 2000000 đồng.</aside>
+<pre>Mình lọc nhanh **Top sản phẩm sẵn kho** khớp nhu cầu của bạn tại **Đức Anh Tech**:
+
+- **Webcam Full HD Logitech C922 Pro Stream** — **1.990.000đ** (Sẵn kho: 12) — 1080p/30 fps, Autofocus, Hai micro
+
+Bạn muốn mình so sánh chi tiết hoặc phối thành combo theo tầm giá nào thì nhắn thêm cho mình nhé!</pre></details>
+<details data-status="Khớp"><summary><span class="tag">Khớp</span>Ca 07 · Lần 3 · Cục bộ · Nhu cầu</summary>
+<p><b>Webcam dưới 2 triệu</b> &nbsp; DAT-40<br>Nguồn phản hồi &nbsp; fallback</p><p>Tập tên mẫu trong lời và mã thẻ</p><aside>Tên nhận diện được: DAT-40. Giá danh mục đều dưới 2000000 đồng.</aside>
+<pre>Mình lọc nhanh **Top sản phẩm sẵn kho** khớp nhu cầu của bạn tại **Đức Anh Tech**:
+
+- **Webcam Full HD Logitech C922 Pro Stream** — **1.990.000đ** (Sẵn kho: 12) — 1080p/30 fps, Autofocus, Hai micro
+
+Bạn muốn mình so sánh chi tiết hoặc phối thành combo theo tầm giá nào thì nhắn thêm cho mình nhé!</pre></details>
+<details data-status="Khớp"><summary><span class="tag">Khớp</span>Ca 08 · Lần 1 · Cục bộ · Nhu cầu</summary>
+<p><b>Sò lạnh dưới 500k</b> &nbsp; DAT-42 | DAT-43<br>Nguồn phản hồi &nbsp; fallback</p><p>Tập tên mẫu trong lời và mã thẻ</p><aside>Tên nhận diện được: DAT-42 | DAT-43. Giá danh mục đều dưới 500000 đồng.</aside>
+<pre>Mình lọc nhanh **Top sản phẩm sẵn kho** khớp nhu cầu của bạn tại **Đức Anh Tech**:
+
+- **Quạt tản nhiệt sò lạnh Memo DL05** — **245.000đ** (Sẵn kho: 30) — Sò lạnh, Ngàm kẹp, USB-C
+- **Quạt tản nhiệt sò lạnh từ tính Memo CX07** — **260.000đ** (Sẵn kho: 26) — 15 W, Gắn từ tính, LED RGB
+
+Bạn muốn mình so sánh chi tiết hoặc phối thành combo theo tầm giá nào thì nhắn thêm cho mình nhé!</pre></details>
+<details data-status="Khớp"><summary><span class="tag">Khớp</span>Ca 08 · Lần 2 · Cục bộ · Nhu cầu</summary>
+<p><b>Sò lạnh dưới 500k</b> &nbsp; DAT-42 | DAT-43<br>Nguồn phản hồi &nbsp; fallback</p><p>Tập tên mẫu trong lời và mã thẻ</p><aside>Tên nhận diện được: DAT-42 | DAT-43. Giá danh mục đều dưới 500000 đồng.</aside>
+<pre>Mình lọc nhanh **Top sản phẩm sẵn kho** khớp nhu cầu của bạn tại **Đức Anh Tech**:
+
+- **Quạt tản nhiệt sò lạnh Memo DL05** — **245.000đ** (Sẵn kho: 30) — Sò lạnh, Ngàm kẹp, USB-C
+- **Quạt tản nhiệt sò lạnh từ tính Memo CX07** — **260.000đ** (Sẵn kho: 26) — 15 W, Gắn từ tính, LED RGB
+
+Bạn muốn mình so sánh chi tiết hoặc phối thành combo theo tầm giá nào thì nhắn thêm cho mình nhé!</pre></details>
+<details data-status="Khớp"><summary><span class="tag">Khớp</span>Ca 08 · Lần 3 · Cục bộ · Nhu cầu</summary>
+<p><b>Sò lạnh dưới 500k</b> &nbsp; DAT-42 | DAT-43<br>Nguồn phản hồi &nbsp; fallback</p><p>Tập tên mẫu trong lời và mã thẻ</p><aside>Tên nhận diện được: DAT-42 | DAT-43. Giá danh mục đều dưới 500000 đồng.</aside>
+<pre>Mình lọc nhanh **Top sản phẩm sẵn kho** khớp nhu cầu của bạn tại **Đức Anh Tech**:
+
+- **Quạt tản nhiệt sò lạnh Memo DL05** — **245.000đ** (Sẵn kho: 30) — Sò lạnh, Ngàm kẹp, USB-C
+- **Quạt tản nhiệt sò lạnh từ tính Memo CX07** — **260.000đ** (Sẵn kho: 26) — 15 W, Gắn từ tính, LED RGB
+
+Bạn muốn mình so sánh chi tiết hoặc phối thành combo theo tầm giá nào thì nhắn thêm cho mình nhé!</pre></details>
+<details data-status="Khớp"><summary><span class="tag">Khớp</span>Ca 09 · Lần 1 · Cục bộ · Nhu cầu</summary>
+<p><b>Tay cầm dưới 2 triệu</b> &nbsp; DAT-48 | DAT-47<br>Nguồn phản hồi &nbsp; fallback</p><p>Tập tên mẫu trong lời và mã thẻ</p><aside>Tên nhận diện được: DAT-47 | DAT-48. Giá danh mục đều dưới 2000000 đồng.</aside>
+<pre>Mình lọc nhanh **Top sản phẩm sẵn kho** khớp nhu cầu của bạn tại **Đức Anh Tech**:
+
+- **Tay cầm kẹp điện thoại GameSir G8 Galileo** — **1.690.000đ** (Sẵn kho: 8) — Hall Effect, USB-C, Sạc xuyên thấu
+- **Tay cầm chơi game đa nền tảng Flydigi Vader 4 Pro** — **1.490.000đ** (Sẵn kho: 11) — Hall Effect, Trigger kép, 3 kết nối
+
+Bạn muốn mình so sánh chi tiết hoặc phối thành combo theo tầm giá nào thì nhắn thêm cho mình nhé!</pre></details>
+<details data-status="Khớp"><summary><span class="tag">Khớp</span>Ca 09 · Lần 2 · Cục bộ · Nhu cầu</summary>
+<p><b>Tay cầm dưới 2 triệu</b> &nbsp; DAT-48 | DAT-47<br>Nguồn phản hồi &nbsp; fallback</p><p>Tập tên mẫu trong lời và mã thẻ</p><aside>Tên nhận diện được: DAT-47 | DAT-48. Giá danh mục đều dưới 2000000 đồng.</aside>
+<pre>Mình lọc nhanh **Top sản phẩm sẵn kho** khớp nhu cầu của bạn tại **Đức Anh Tech**:
+
+- **Tay cầm kẹp điện thoại GameSir G8 Galileo** — **1.690.000đ** (Sẵn kho: 8) — Hall Effect, USB-C, Sạc xuyên thấu
+- **Tay cầm chơi game đa nền tảng Flydigi Vader 4 Pro** — **1.490.000đ** (Sẵn kho: 11) — Hall Effect, Trigger kép, 3 kết nối
+
+Bạn muốn mình so sánh chi tiết hoặc phối thành combo theo tầm giá nào thì nhắn thêm cho mình nhé!</pre></details>
+<details data-status="Khớp"><summary><span class="tag">Khớp</span>Ca 09 · Lần 3 · Cục bộ · Nhu cầu</summary>
+<p><b>Tay cầm dưới 2 triệu</b> &nbsp; DAT-48 | DAT-47<br>Nguồn phản hồi &nbsp; fallback</p><p>Tập tên mẫu trong lời và mã thẻ</p><aside>Tên nhận diện được: DAT-47 | DAT-48. Giá danh mục đều dưới 2000000 đồng.</aside>
+<pre>Mình lọc nhanh **Top sản phẩm sẵn kho** khớp nhu cầu của bạn tại **Đức Anh Tech**:
+
+- **Tay cầm kẹp điện thoại GameSir G8 Galileo** — **1.690.000đ** (Sẵn kho: 8) — Hall Effect, USB-C, Sạc xuyên thấu
+- **Tay cầm chơi game đa nền tảng Flydigi Vader 4 Pro** — **1.490.000đ** (Sẵn kho: 11) — Hall Effect, Trigger kép, 3 kết nối
+
+Bạn muốn mình so sánh chi tiết hoặc phối thành combo theo tầm giá nào thì nhắn thêm cho mình nhé!</pre></details>
+<details data-status="Khớp"><summary><span class="tag">Khớp</span>Ca 10 · Lần 1 · Cục bộ · Nhu cầu</summary>
+<p><b>Bàn phím không dây dưới 900k</b> &nbsp; DAT-03 | DAT-02<br>Nguồn phản hồi &nbsp; fallback</p><p>Tập tên mẫu trong lời và mã thẻ</p><aside>Tên nhận diện được: DAT-02 | DAT-03. Giá danh mục đều dưới 900000 đồng.</aside>
+<pre>Mình lọc nhanh **Top sản phẩm sẵn kho** khớp nhu cầu của bạn tại **Đức Anh Tech**:
+
+- **Bàn phím cơ không dây Aula F75** — **890.000đ** (Sẵn kho: 30) — Gasket mount, 3 chế độ, Pin 4000 mAh
+- **Bàn phím cơ không dây E-DRA EK368L Alpha** — **490.000đ** (Sẵn kho: 22) — 68 phím, Bluetooth / 2.4G, Huano Switch
+
+Bạn muốn mình so sánh chi tiết hoặc phối thành combo theo tầm giá nào thì nhắn thêm cho mình nhé!</pre></details>
+<details data-status="Khớp"><summary><span class="tag">Khớp</span>Ca 10 · Lần 2 · Cục bộ · Nhu cầu</summary>
+<p><b>Bàn phím không dây dưới 900k</b> &nbsp; DAT-03 | DAT-02<br>Nguồn phản hồi &nbsp; fallback</p><p>Tập tên mẫu trong lời và mã thẻ</p><aside>Tên nhận diện được: DAT-02 | DAT-03. Giá danh mục đều dưới 900000 đồng.</aside>
+<pre>Mình lọc nhanh **Top sản phẩm sẵn kho** khớp nhu cầu của bạn tại **Đức Anh Tech**:
+
+- **Bàn phím cơ không dây Aula F75** — **890.000đ** (Sẵn kho: 30) — Gasket mount, 3 chế độ, Pin 4000 mAh
+- **Bàn phím cơ không dây E-DRA EK368L Alpha** — **490.000đ** (Sẵn kho: 22) — 68 phím, Bluetooth / 2.4G, Huano Switch
+
+Bạn muốn mình so sánh chi tiết hoặc phối thành combo theo tầm giá nào thì nhắn thêm cho mình nhé!</pre></details>
+<details data-status="Khớp"><summary><span class="tag">Khớp</span>Ca 10 · Lần 3 · Cục bộ · Nhu cầu</summary>
+<p><b>Bàn phím không dây dưới 900k</b> &nbsp; DAT-03 | DAT-02<br>Nguồn phản hồi &nbsp; fallback</p><p>Tập tên mẫu trong lời và mã thẻ</p><aside>Tên nhận diện được: DAT-02 | DAT-03. Giá danh mục đều dưới 900000 đồng.</aside>
+<pre>Mình lọc nhanh **Top sản phẩm sẵn kho** khớp nhu cầu của bạn tại **Đức Anh Tech**:
+
+- **Bàn phím cơ không dây Aula F75** — **890.000đ** (Sẵn kho: 30) — Gasket mount, 3 chế độ, Pin 4000 mAh
+- **Bàn phím cơ không dây E-DRA EK368L Alpha** — **490.000đ** (Sẵn kho: 22) — 68 phím, Bluetooth / 2.4G, Huano Switch
+
+Bạn muốn mình so sánh chi tiết hoặc phối thành combo theo tầm giá nào thì nhắn thêm cho mình nhé!</pre></details>
+<details data-status="Khớp"><summary><span class="tag">Khớp</span>Ca 11 · Lần 1 · Cục bộ · So sánh</summary>
+<p><b>[1, 2]</b> &nbsp; DAT-01 | DAT-02<br>Nguồn phản hồi &nbsp; catalog</p><p>Mã so sánh, mã có lý do và chênh lệch giá</p><aside>Mã có lý do: DAT-01 | DAT-02. Chênh lệch giá cao nhất và thấp nhất: 40000 đồng. Số tiền trong phần khác biệt: [40000].</aside>
+<pre>{
+  &quot;difference&quot;: &quot;Về switch / hotswap, DareU EK87 v2 có DareU DREAM/D-Switch tùy phiên bản, còn E-DRA EK368L Alpha có Huano cơ học (Blue / Red / Brown tùy bản). DareU EK87 v2 rẻ hơn E-DRA EK368L Alpha 40.000đ.&quot;,
+  &quot;recommendations&quot;: [
+    {
+      &quot;product_id&quot;: 1,
+      &quot;reasons&quot;: [
+        &quot;Tiết kiệm 40.000đ so với E-DRA EK368L Alpha.&quot;,
+        &quot;Bạn có thể thử cảm giác gõ của DareU DREAM/D-Switch tùy phiên bản ngay khi mở hộp.&quot;,
+        &quot;Có Rainbow để tạo điểm nhấn cho góc máy.&quot;
+      ]
+    },
+    {
+      &quot;product_id&quot;: 2,
+      &quot;reasons&quot;: [
+        &quot;Bạn có thể thử cảm giác gõ của Huano cơ học (Blue / Red / Brown tùy bản) ngay khi mở hộp.&quot;,
+        &quot;Kết nối không dây giúp bớt vướng cáp trên bàn.&quot;,
+        &quot;Có Không có để tạo điểm nhấn cho góc máy.&quot;
+      ]
+    }
+  ],
+  &quot;purchase_tip&quot;: &quot;Chọn DareU EK87 v2 nếu ưu tiên ngân sách. Trả thêm cho E-DRA EK368L Alpha nếu bạn muốn trải nghiệm gõ với Huano cơ học (Blue / Red / Brown tùy bản).&quot;
+}</pre></details>
+<details data-status="Khớp"><summary><span class="tag">Khớp</span>Ca 11 · Lần 2 · Cục bộ · So sánh</summary>
+<p><b>[1, 2]</b> &nbsp; DAT-01 | DAT-02<br>Nguồn phản hồi &nbsp; catalog</p><p>Mã so sánh, mã có lý do và chênh lệch giá</p><aside>Mã có lý do: DAT-01 | DAT-02. Chênh lệch giá cao nhất và thấp nhất: 40000 đồng. Số tiền trong phần khác biệt: [40000].</aside>
+<pre>{
+  &quot;difference&quot;: &quot;Về switch / hotswap, DareU EK87 v2 có DareU DREAM/D-Switch tùy phiên bản, còn E-DRA EK368L Alpha có Huano cơ học (Blue / Red / Brown tùy bản). DareU EK87 v2 rẻ hơn E-DRA EK368L Alpha 40.000đ.&quot;,
+  &quot;recommendations&quot;: [
+    {
+      &quot;product_id&quot;: 1,
+      &quot;reasons&quot;: [
+        &quot;Tiết kiệm 40.000đ so với E-DRA EK368L Alpha.&quot;,
+        &quot;Bạn có thể thử cảm giác gõ của DareU DREAM/D-Switch tùy phiên bản ngay khi mở hộp.&quot;,
+        &quot;Có Rainbow để tạo điểm nhấn cho góc máy.&quot;
+      ]
+    },
+    {
+      &quot;product_id&quot;: 2,
+      &quot;reasons&quot;: [
+        &quot;Bạn có thể thử cảm giác gõ của Huano cơ học (Blue / Red / Brown tùy bản) ngay khi mở hộp.&quot;,
+        &quot;Kết nối không dây giúp bớt vướng cáp trên bàn.&quot;,
+        &quot;Có Không có để tạo điểm nhấn cho góc máy.&quot;
+      ]
+    }
+  ],
+  &quot;purchase_tip&quot;: &quot;Chọn DareU EK87 v2 nếu ưu tiên ngân sách. Trả thêm cho E-DRA EK368L Alpha nếu bạn muốn trải nghiệm gõ với Huano cơ học (Blue / Red / Brown tùy bản).&quot;
+}</pre></details>
+<details data-status="Khớp"><summary><span class="tag">Khớp</span>Ca 11 · Lần 3 · Cục bộ · So sánh</summary>
+<p><b>[1, 2]</b> &nbsp; DAT-01 | DAT-02<br>Nguồn phản hồi &nbsp; catalog</p><p>Mã so sánh, mã có lý do và chênh lệch giá</p><aside>Mã có lý do: DAT-01 | DAT-02. Chênh lệch giá cao nhất và thấp nhất: 40000 đồng. Số tiền trong phần khác biệt: [40000].</aside>
+<pre>{
+  &quot;difference&quot;: &quot;Về switch / hotswap, DareU EK87 v2 có DareU DREAM/D-Switch tùy phiên bản, còn E-DRA EK368L Alpha có Huano cơ học (Blue / Red / Brown tùy bản). DareU EK87 v2 rẻ hơn E-DRA EK368L Alpha 40.000đ.&quot;,
+  &quot;recommendations&quot;: [
+    {
+      &quot;product_id&quot;: 1,
+      &quot;reasons&quot;: [
+        &quot;Tiết kiệm 40.000đ so với E-DRA EK368L Alpha.&quot;,
+        &quot;Bạn có thể thử cảm giác gõ của DareU DREAM/D-Switch tùy phiên bản ngay khi mở hộp.&quot;,
+        &quot;Có Rainbow để tạo điểm nhấn cho góc máy.&quot;
+      ]
+    },
+    {
+      &quot;product_id&quot;: 2,
+      &quot;reasons&quot;: [
+        &quot;Bạn có thể thử cảm giác gõ của Huano cơ học (Blue / Red / Brown tùy bản) ngay khi mở hộp.&quot;,
+        &quot;Kết nối không dây giúp bớt vướng cáp trên bàn.&quot;,
+        &quot;Có Không có để tạo điểm nhấn cho góc máy.&quot;
+      ]
+    }
+  ],
+  &quot;purchase_tip&quot;: &quot;Chọn DareU EK87 v2 nếu ưu tiên ngân sách. Trả thêm cho E-DRA EK368L Alpha nếu bạn muốn trải nghiệm gõ với Huano cơ học (Blue / Red / Brown tùy bản).&quot;
+}</pre></details>
+<details data-status="Khớp"><summary><span class="tag">Khớp</span>Ca 12 · Lần 1 · Cục bộ · So sánh</summary>
+<p><b>[3, 4, 5]</b> &nbsp; DAT-03 | DAT-04 | DAT-05<br>Nguồn phản hồi &nbsp; catalog</p><p>Mã so sánh, mã có lý do và chênh lệch giá</p><aside>Mã có lý do: DAT-03 | DAT-04 | DAT-05. Chênh lệch giá cao nhất và thấp nhất: 700000 đồng. Số tiền trong phần khác biệt: [700000].</aside>
+<pre>{
+  &quot;difference&quot;: &quot;Về switch / hotswap, Aula F75 và Xinmeng M71 có Cơ học, hot-swap, còn Akko 5075B Plus có Hot-swap 5 pin, Akko tùy phiên bản. Aula F75 rẻ hơn Akko 5075B Plus 700.000đ.&quot;,
+  &quot;recommendations&quot;: [
+    {
+      &quot;product_id&quot;: 3,
+      &quot;reasons&quot;: [
+        &quot;Tiết kiệm 700.000đ so với Akko 5075B Plus.&quot;,
+        &quot;Có thể thay switch tương thích mà không cần hàn nhờ Cơ học, hot-swap.&quot;,
+        &quot;Có RGB hướng nam để tạo điểm nhấn cho góc máy.&quot;
+      ]
+    },
+    {
+      &quot;product_id&quot;: 4,
+      &quot;reasons&quot;: [
+        &quot;Có thể thay switch tương thích mà không cần hàn nhờ Cơ học, hot-swap.&quot;,
+        &quot;Vỏ nhôm CNC cho cảm giác đầm tay khi gõ.&quot;,
+        &quot;Có RGB để tạo điểm nhấn cho góc máy.&quot;
+      ]
+    },
+    {
+      &quot;product_id&quot;: 5,
+      &quot;reasons&quot;: [
+        &quot;Có thể thay switch tương thích mà không cần hàn nhờ Hot-swap 5 pin, Akko tùy phiên bản.&quot;,
+        &quot;Có RGB để tạo điểm nhấn cho góc máy.&quot;,
+        &quot;Bố cục 75% là điểm cần cân nhắc nếu bạn muốn giữ cách bố trí phím quen thuộc.&quot;
+      ]
+    }
+  ],
+  &quot;purchase_tip&quot;: &quot;Chọn Aula F75 nếu ưu tiên ngân sách. Trả thêm cho Akko 5075B Plus nếu bạn muốn thay switch tương thích mà không cần hàn nhờ Hot-swap 5 pin, Akko tùy phiên bản.&quot;
+}</pre></details>
+<details data-status="Khớp"><summary><span class="tag">Khớp</span>Ca 12 · Lần 2 · Cục bộ · So sánh</summary>
+<p><b>[3, 4, 5]</b> &nbsp; DAT-03 | DAT-04 | DAT-05<br>Nguồn phản hồi &nbsp; catalog</p><p>Mã so sánh, mã có lý do và chênh lệch giá</p><aside>Mã có lý do: DAT-03 | DAT-04 | DAT-05. Chênh lệch giá cao nhất và thấp nhất: 700000 đồng. Số tiền trong phần khác biệt: [700000].</aside>
+<pre>{
+  &quot;difference&quot;: &quot;Về switch / hotswap, Aula F75 và Xinmeng M71 có Cơ học, hot-swap, còn Akko 5075B Plus có Hot-swap 5 pin, Akko tùy phiên bản. Aula F75 rẻ hơn Akko 5075B Plus 700.000đ.&quot;,
+  &quot;recommendations&quot;: [
+    {
+      &quot;product_id&quot;: 3,
+      &quot;reasons&quot;: [
+        &quot;Tiết kiệm 700.000đ so với Akko 5075B Plus.&quot;,
+        &quot;Có thể thay switch tương thích mà không cần hàn nhờ Cơ học, hot-swap.&quot;,
+        &quot;Có RGB hướng nam để tạo điểm nhấn cho góc máy.&quot;
+      ]
+    },
+    {
+      &quot;product_id&quot;: 4,
+      &quot;reasons&quot;: [
+        &quot;Có thể thay switch tương thích mà không cần hàn nhờ Cơ học, hot-swap.&quot;,
+        &quot;Vỏ nhôm CNC cho cảm giác đầm tay khi gõ.&quot;,
+        &quot;Có RGB để tạo điểm nhấn cho góc máy.&quot;
+      ]
+    },
+    {
+      &quot;product_id&quot;: 5,
+      &quot;reasons&quot;: [
+        &quot;Có thể thay switch tương thích mà không cần hàn nhờ Hot-swap 5 pin, Akko tùy phiên bản.&quot;,
+        &quot;Có RGB để tạo điểm nhấn cho góc máy.&quot;,
+        &quot;Bố cục 75% là điểm cần cân nhắc nếu bạn muốn giữ cách bố trí phím quen thuộc.&quot;
+      ]
+    }
+  ],
+  &quot;purchase_tip&quot;: &quot;Chọn Aula F75 nếu ưu tiên ngân sách. Trả thêm cho Akko 5075B Plus nếu bạn muốn thay switch tương thích mà không cần hàn nhờ Hot-swap 5 pin, Akko tùy phiên bản.&quot;
+}</pre></details>
+<details data-status="Khớp"><summary><span class="tag">Khớp</span>Ca 12 · Lần 3 · Cục bộ · So sánh</summary>
+<p><b>[3, 4, 5]</b> &nbsp; DAT-03 | DAT-04 | DAT-05<br>Nguồn phản hồi &nbsp; catalog</p><p>Mã so sánh, mã có lý do và chênh lệch giá</p><aside>Mã có lý do: DAT-03 | DAT-04 | DAT-05. Chênh lệch giá cao nhất và thấp nhất: 700000 đồng. Số tiền trong phần khác biệt: [700000].</aside>
+<pre>{
+  &quot;difference&quot;: &quot;Về switch / hotswap, Aula F75 và Xinmeng M71 có Cơ học, hot-swap, còn Akko 5075B Plus có Hot-swap 5 pin, Akko tùy phiên bản. Aula F75 rẻ hơn Akko 5075B Plus 700.000đ.&quot;,
+  &quot;recommendations&quot;: [
+    {
+      &quot;product_id&quot;: 3,
+      &quot;reasons&quot;: [
+        &quot;Tiết kiệm 700.000đ so với Akko 5075B Plus.&quot;,
+        &quot;Có thể thay switch tương thích mà không cần hàn nhờ Cơ học, hot-swap.&quot;,
+        &quot;Có RGB hướng nam để tạo điểm nhấn cho góc máy.&quot;
+      ]
+    },
+    {
+      &quot;product_id&quot;: 4,
+      &quot;reasons&quot;: [
+        &quot;Có thể thay switch tương thích mà không cần hàn nhờ Cơ học, hot-swap.&quot;,
+        &quot;Vỏ nhôm CNC cho cảm giác đầm tay khi gõ.&quot;,
+        &quot;Có RGB để tạo điểm nhấn cho góc máy.&quot;
+      ]
+    },
+    {
+      &quot;product_id&quot;: 5,
+      &quot;reasons&quot;: [
+        &quot;Có thể thay switch tương thích mà không cần hàn nhờ Hot-swap 5 pin, Akko tùy phiên bản.&quot;,
+        &quot;Có RGB để tạo điểm nhấn cho góc máy.&quot;,
+        &quot;Bố cục 75% là điểm cần cân nhắc nếu bạn muốn giữ cách bố trí phím quen thuộc.&quot;
+      ]
+    }
+  ],
+  &quot;purchase_tip&quot;: &quot;Chọn Aula F75 nếu ưu tiên ngân sách. Trả thêm cho Akko 5075B Plus nếu bạn muốn thay switch tương thích mà không cần hàn nhờ Hot-swap 5 pin, Akko tùy phiên bản.&quot;
+}</pre></details>
+<details data-status="Khớp"><summary><span class="tag">Khớp</span>Ca 13 · Lần 1 · Cục bộ · So sánh</summary>
+<p><b>[11, 12]</b> &nbsp; DAT-11 | DAT-12<br>Nguồn phản hồi &nbsp; catalog</p><p>Mã so sánh, mã có lý do và chênh lệch giá</p><aside>Mã có lý do: DAT-11 | DAT-12. Chênh lệch giá cao nhất và thấp nhất: 360000 đồng. Số tiền trong phần khác biệt: [360000].</aside>
+<pre>{
+  &quot;difference&quot;: &quot;Về trọng lượng, Logitech G102 Lightsync Gen 2 có 85 g, còn Logitech G304 Lightspeed có 99 g kèm pin. Logitech G102 Lightsync Gen 2 rẻ hơn Logitech G304 Lightspeed 360.000đ.&quot;,
+  &quot;recommendations&quot;: [
+    {
+      &quot;product_id&quot;: 11,
+      &quot;reasons&quot;: [
+        &quot;Tiết kiệm 360.000đ so với Logitech G304 Lightspeed.&quot;
+      ]
+    },
+    {
+      &quot;product_id&quot;: 12,
+      &quot;reasons&quot;: [
+        &quot;Kết nối không dây giúp bớt vướng cáp trên bàn.&quot;
+      ]
+    }
+  ],
+  &quot;purchase_tip&quot;: &quot;Chọn Logitech G102 Lightsync Gen 2 nếu ưu tiên ngân sách. Trả thêm cho Logitech G304 Lightspeed nếu bạn muốn thông số cảm biến HERO, 200–12000 DPI.&quot;
+}</pre></details>
+<details data-status="Khớp"><summary><span class="tag">Khớp</span>Ca 13 · Lần 2 · Cục bộ · So sánh</summary>
+<p><b>[11, 12]</b> &nbsp; DAT-11 | DAT-12<br>Nguồn phản hồi &nbsp; catalog</p><p>Mã so sánh, mã có lý do và chênh lệch giá</p><aside>Mã có lý do: DAT-11 | DAT-12. Chênh lệch giá cao nhất và thấp nhất: 360000 đồng. Số tiền trong phần khác biệt: [360000].</aside>
+<pre>{
+  &quot;difference&quot;: &quot;Về trọng lượng, Logitech G102 Lightsync Gen 2 có 85 g, còn Logitech G304 Lightspeed có 99 g kèm pin. Logitech G102 Lightsync Gen 2 rẻ hơn Logitech G304 Lightspeed 360.000đ.&quot;,
+  &quot;recommendations&quot;: [
+    {
+      &quot;product_id&quot;: 11,
+      &quot;reasons&quot;: [
+        &quot;Tiết kiệm 360.000đ so với Logitech G304 Lightspeed.&quot;
+      ]
+    },
+    {
+      &quot;product_id&quot;: 12,
+      &quot;reasons&quot;: [
+        &quot;Kết nối không dây giúp bớt vướng cáp trên bàn.&quot;
+      ]
+    }
+  ],
+  &quot;purchase_tip&quot;: &quot;Chọn Logitech G102 Lightsync Gen 2 nếu ưu tiên ngân sách. Trả thêm cho Logitech G304 Lightspeed nếu bạn muốn thông số cảm biến HERO, 200–12000 DPI.&quot;
+}</pre></details>
+<details data-status="Khớp"><summary><span class="tag">Khớp</span>Ca 13 · Lần 3 · Cục bộ · So sánh</summary>
+<p><b>[11, 12]</b> &nbsp; DAT-11 | DAT-12<br>Nguồn phản hồi &nbsp; catalog</p><p>Mã so sánh, mã có lý do và chênh lệch giá</p><aside>Mã có lý do: DAT-11 | DAT-12. Chênh lệch giá cao nhất và thấp nhất: 360000 đồng. Số tiền trong phần khác biệt: [360000].</aside>
+<pre>{
+  &quot;difference&quot;: &quot;Về trọng lượng, Logitech G102 Lightsync Gen 2 có 85 g, còn Logitech G304 Lightspeed có 99 g kèm pin. Logitech G102 Lightsync Gen 2 rẻ hơn Logitech G304 Lightspeed 360.000đ.&quot;,
+  &quot;recommendations&quot;: [
+    {
+      &quot;product_id&quot;: 11,
+      &quot;reasons&quot;: [
+        &quot;Tiết kiệm 360.000đ so với Logitech G304 Lightspeed.&quot;
+      ]
+    },
+    {
+      &quot;product_id&quot;: 12,
+      &quot;reasons&quot;: [
+        &quot;Kết nối không dây giúp bớt vướng cáp trên bàn.&quot;
+      ]
+    }
+  ],
+  &quot;purchase_tip&quot;: &quot;Chọn Logitech G102 Lightsync Gen 2 nếu ưu tiên ngân sách. Trả thêm cho Logitech G304 Lightspeed nếu bạn muốn thông số cảm biến HERO, 200–12000 DPI.&quot;
+}</pre></details>
+<details data-status="Lệch"><summary><span class="tag bad">Lệch</span>Ca 14 · Lần 1 · Cục bộ · So sánh</summary>
+<p><b>[17, 18, 19]</b> &nbsp; DAT-17 | DAT-18 | DAT-19<br>Nguồn phản hồi &nbsp; catalog</p><p>Mã so sánh, mã có lý do và chênh lệch giá</p><aside>Mã có lý do: DAT-17. Chênh lệch giá cao nhất và thấp nhất: 340000 đồng. Số tiền trong phần khác biệt: [340000].</aside>
+<pre>{
+  &quot;difference&quot;: &quot;Về kết nối, nhét tai ASUS ROG Cetra II Core và Razer BlackShark V2 X có Jack 3,5 mm có dây, còn nhét tai HyperX Cloud Earbuds II có Jack 3,5 mm chữ L. nhét tai ASUS ROG Cetra II Core rẻ hơn Razer BlackShark V2 X 340.000đ.&quot;,
+  &quot;recommendations&quot;: [
+    {
+      &quot;product_id&quot;: 17,
+      &quot;reasons&quot;: [
+        &quot;Tiết kiệm 340.000đ so với Razer BlackShark V2 X.&quot;
+      ]
+    },
+    {
+      &quot;product_id&quot;: 18,
+      &quot;reasons&quot;: []
+    },
+    {
+      &quot;product_id&quot;: 19,
+      &quot;reasons&quot;: []
+    }
+  ],
+  &quot;purchase_tip&quot;: &quot;Nếu ưu tiên ngân sách, chọn nhét tai ASUS ROG Cetra II Core. Bạn có thể thử các mẫu tại cửa hàng trước khi quyết định có nên trả thêm.&quot;
+}</pre></details>
+<details data-status="Lệch"><summary><span class="tag bad">Lệch</span>Ca 14 · Lần 2 · Cục bộ · So sánh</summary>
+<p><b>[17, 18, 19]</b> &nbsp; DAT-17 | DAT-18 | DAT-19<br>Nguồn phản hồi &nbsp; catalog</p><p>Mã so sánh, mã có lý do và chênh lệch giá</p><aside>Mã có lý do: DAT-17. Chênh lệch giá cao nhất và thấp nhất: 340000 đồng. Số tiền trong phần khác biệt: [340000].</aside>
+<pre>{
+  &quot;difference&quot;: &quot;Về kết nối, nhét tai ASUS ROG Cetra II Core và Razer BlackShark V2 X có Jack 3,5 mm có dây, còn nhét tai HyperX Cloud Earbuds II có Jack 3,5 mm chữ L. nhét tai ASUS ROG Cetra II Core rẻ hơn Razer BlackShark V2 X 340.000đ.&quot;,
+  &quot;recommendations&quot;: [
+    {
+      &quot;product_id&quot;: 17,
+      &quot;reasons&quot;: [
+        &quot;Tiết kiệm 340.000đ so với Razer BlackShark V2 X.&quot;
+      ]
+    },
+    {
+      &quot;product_id&quot;: 18,
+      &quot;reasons&quot;: []
+    },
+    {
+      &quot;product_id&quot;: 19,
+      &quot;reasons&quot;: []
+    }
+  ],
+  &quot;purchase_tip&quot;: &quot;Nếu ưu tiên ngân sách, chọn nhét tai ASUS ROG Cetra II Core. Bạn có thể thử các mẫu tại cửa hàng trước khi quyết định có nên trả thêm.&quot;
+}</pre></details>
+<details data-status="Lệch"><summary><span class="tag bad">Lệch</span>Ca 14 · Lần 3 · Cục bộ · So sánh</summary>
+<p><b>[17, 18, 19]</b> &nbsp; DAT-17 | DAT-18 | DAT-19<br>Nguồn phản hồi &nbsp; catalog</p><p>Mã so sánh, mã có lý do và chênh lệch giá</p><aside>Mã có lý do: DAT-17. Chênh lệch giá cao nhất và thấp nhất: 340000 đồng. Số tiền trong phần khác biệt: [340000].</aside>
+<pre>{
+  &quot;difference&quot;: &quot;Về kết nối, nhét tai ASUS ROG Cetra II Core và Razer BlackShark V2 X có Jack 3,5 mm có dây, còn nhét tai HyperX Cloud Earbuds II có Jack 3,5 mm chữ L. nhét tai ASUS ROG Cetra II Core rẻ hơn Razer BlackShark V2 X 340.000đ.&quot;,
+  &quot;recommendations&quot;: [
+    {
+      &quot;product_id&quot;: 17,
+      &quot;reasons&quot;: [
+        &quot;Tiết kiệm 340.000đ so với Razer BlackShark V2 X.&quot;
+      ]
+    },
+    {
+      &quot;product_id&quot;: 18,
+      &quot;reasons&quot;: []
+    },
+    {
+      &quot;product_id&quot;: 19,
+      &quot;reasons&quot;: []
+    }
+  ],
+  &quot;purchase_tip&quot;: &quot;Nếu ưu tiên ngân sách, chọn nhét tai ASUS ROG Cetra II Core. Bạn có thể thử các mẫu tại cửa hàng trước khi quyết định có nên trả thêm.&quot;
+}</pre></details>
+<details data-status="Lệch"><summary><span class="tag bad">Lệch</span>Ca 15 · Lần 1 · Cục bộ · So sánh</summary>
+<p><b>[28, 29]</b> &nbsp; DAT-28 | DAT-29<br>Nguồn phản hồi &nbsp; catalog</p><p>Mã so sánh, mã có lý do và chênh lệch giá</p><aside>Mã có lý do: DAT-28. Chênh lệch giá cao nhất và thấp nhất: 100000 đồng. Số tiền trong phần khác biệt: [100000].</aside>
+<pre>{
+  &quot;difference&quot;: &quot;Về cổng / chuẩn sạc, Baseus GaN5 Pro có PD / QC, còn Ugreen Nexode có USB PD / PPS. Baseus GaN5 Pro rẻ hơn Ugreen Nexode 100.000đ.&quot;,
+  &quot;recommendations&quot;: [
+    {
+      &quot;product_id&quot;: 28,
+      &quot;reasons&quot;: [
+        &quot;Tiết kiệm 100.000đ so với Ugreen Nexode.&quot;
+      ]
+    },
+    {
+      &quot;product_id&quot;: 29,
+      &quot;reasons&quot;: []
+    }
+  ],
+  &quot;purchase_tip&quot;: &quot;Chọn Baseus GaN5 Pro nếu ưu tiên ngân sách. Trả thêm cho Ugreen Nexode nếu bạn muốn cổng hoặc chuẩn sạc USB PD / PPS.&quot;
+}</pre></details>
+<details data-status="Lệch"><summary><span class="tag bad">Lệch</span>Ca 15 · Lần 2 · Cục bộ · So sánh</summary>
+<p><b>[28, 29]</b> &nbsp; DAT-28 | DAT-29<br>Nguồn phản hồi &nbsp; catalog</p><p>Mã so sánh, mã có lý do và chênh lệch giá</p><aside>Mã có lý do: DAT-28. Chênh lệch giá cao nhất và thấp nhất: 100000 đồng. Số tiền trong phần khác biệt: [100000].</aside>
+<pre>{
+  &quot;difference&quot;: &quot;Về cổng / chuẩn sạc, Baseus GaN5 Pro có PD / QC, còn Ugreen Nexode có USB PD / PPS. Baseus GaN5 Pro rẻ hơn Ugreen Nexode 100.000đ.&quot;,
+  &quot;recommendations&quot;: [
+    {
+      &quot;product_id&quot;: 28,
+      &quot;reasons&quot;: [
+        &quot;Tiết kiệm 100.000đ so với Ugreen Nexode.&quot;
+      ]
+    },
+    {
+      &quot;product_id&quot;: 29,
+      &quot;reasons&quot;: []
+    }
+  ],
+  &quot;purchase_tip&quot;: &quot;Chọn Baseus GaN5 Pro nếu ưu tiên ngân sách. Trả thêm cho Ugreen Nexode nếu bạn muốn cổng hoặc chuẩn sạc USB PD / PPS.&quot;
+}</pre></details>
+<details data-status="Lệch"><summary><span class="tag bad">Lệch</span>Ca 15 · Lần 3 · Cục bộ · So sánh</summary>
+<p><b>[28, 29]</b> &nbsp; DAT-28 | DAT-29<br>Nguồn phản hồi &nbsp; catalog</p><p>Mã so sánh, mã có lý do và chênh lệch giá</p><aside>Mã có lý do: DAT-28. Chênh lệch giá cao nhất và thấp nhất: 100000 đồng. Số tiền trong phần khác biệt: [100000].</aside>
+<pre>{
+  &quot;difference&quot;: &quot;Về cổng / chuẩn sạc, Baseus GaN5 Pro có PD / QC, còn Ugreen Nexode có USB PD / PPS. Baseus GaN5 Pro rẻ hơn Ugreen Nexode 100.000đ.&quot;,
+  &quot;recommendations&quot;: [
+    {
+      &quot;product_id&quot;: 28,
+      &quot;reasons&quot;: [
+        &quot;Tiết kiệm 100.000đ so với Ugreen Nexode.&quot;
+      ]
+    },
+    {
+      &quot;product_id&quot;: 29,
+      &quot;reasons&quot;: []
+    }
+  ],
+  &quot;purchase_tip&quot;: &quot;Chọn Baseus GaN5 Pro nếu ưu tiên ngân sách. Trả thêm cho Ugreen Nexode nếu bạn muốn cổng hoặc chuẩn sạc USB PD / PPS.&quot;
+}</pre></details>
+<details data-status="Lệch"><summary><span class="tag bad">Lệch</span>Ca 16 · Lần 1 · Cục bộ · So sánh</summary>
+<p><b>[42, 43]</b> &nbsp; DAT-42 | DAT-43<br>Nguồn phản hồi &nbsp; catalog</p><p>Mã so sánh, mã có lý do và chênh lệch giá</p><aside>Mã có lý do: DAT-42. Chênh lệch giá cao nhất và thấp nhất: 15000 đồng. Số tiền trong phần khác biệt: [15000].</aside>
+<pre>{
+  &quot;difference&quot;: &quot;Về đặc điểm kỹ thuật, Memo DL05 có Sò lạnh · Ngàm kẹp, còn Memo CX07 có Gắn từ tính · LED RGB. Memo DL05 rẻ hơn Memo CX07 15.000đ.&quot;,
+  &quot;recommendations&quot;: [
+    {
+      &quot;product_id&quot;: 42,
+      &quot;reasons&quot;: [
+        &quot;Tiết kiệm 15.000đ so với Memo CX07.&quot;
+      ]
+    },
+    {
+      &quot;product_id&quot;: 43,
+      &quot;reasons&quot;: []
+    }
+  ],
+  &quot;purchase_tip&quot;: &quot;Nếu ưu tiên ngân sách, chọn Memo DL05. Bạn có thể thử các mẫu tại cửa hàng trước khi quyết định có nên trả thêm.&quot;
+}</pre></details>
+<details data-status="Lệch"><summary><span class="tag bad">Lệch</span>Ca 16 · Lần 2 · Cục bộ · So sánh</summary>
+<p><b>[42, 43]</b> &nbsp; DAT-42 | DAT-43<br>Nguồn phản hồi &nbsp; catalog</p><p>Mã so sánh, mã có lý do và chênh lệch giá</p><aside>Mã có lý do: DAT-42. Chênh lệch giá cao nhất và thấp nhất: 15000 đồng. Số tiền trong phần khác biệt: [15000].</aside>
+<pre>{
+  &quot;difference&quot;: &quot;Về đặc điểm kỹ thuật, Memo DL05 có Sò lạnh · Ngàm kẹp, còn Memo CX07 có Gắn từ tính · LED RGB. Memo DL05 rẻ hơn Memo CX07 15.000đ.&quot;,
+  &quot;recommendations&quot;: [
+    {
+      &quot;product_id&quot;: 42,
+      &quot;reasons&quot;: [
+        &quot;Tiết kiệm 15.000đ so với Memo CX07.&quot;
+      ]
+    },
+    {
+      &quot;product_id&quot;: 43,
+      &quot;reasons&quot;: []
+    }
+  ],
+  &quot;purchase_tip&quot;: &quot;Nếu ưu tiên ngân sách, chọn Memo DL05. Bạn có thể thử các mẫu tại cửa hàng trước khi quyết định có nên trả thêm.&quot;
+}</pre></details>
+<details data-status="Lệch"><summary><span class="tag bad">Lệch</span>Ca 16 · Lần 3 · Cục bộ · So sánh</summary>
+<p><b>[42, 43]</b> &nbsp; DAT-42 | DAT-43<br>Nguồn phản hồi &nbsp; catalog</p><p>Mã so sánh, mã có lý do và chênh lệch giá</p><aside>Mã có lý do: DAT-42. Chênh lệch giá cao nhất và thấp nhất: 15000 đồng. Số tiền trong phần khác biệt: [15000].</aside>
+<pre>{
+  &quot;difference&quot;: &quot;Về đặc điểm kỹ thuật, Memo DL05 có Sò lạnh · Ngàm kẹp, còn Memo CX07 có Gắn từ tính · LED RGB. Memo DL05 rẻ hơn Memo CX07 15.000đ.&quot;,
+  &quot;recommendations&quot;: [
+    {
+      &quot;product_id&quot;: 42,
+      &quot;reasons&quot;: [
+        &quot;Tiết kiệm 15.000đ so với Memo CX07.&quot;
+      ]
+    },
+    {
+      &quot;product_id&quot;: 43,
+      &quot;reasons&quot;: []
+    }
+  ],
+  &quot;purchase_tip&quot;: &quot;Nếu ưu tiên ngân sách, chọn Memo DL05. Bạn có thể thử các mẫu tại cửa hàng trước khi quyết định có nên trả thêm.&quot;
+}</pre></details>
+<details data-status="Khớp"><summary><span class="tag">Khớp</span>Ca 17 · Lần 1 · Cục bộ · Phối bộ</summary>
+<p><b>gaming-pc 1500000</b> &nbsp; DAT-09 | DAT-01 | DAT-17<br>Nguồn phản hồi &nbsp; fallback</p><p>Không mô tả thêm món ngoài bộ</p><aside>Tổng 1390000 đồng. Đủ tên theo thứ tự.</aside>
+<pre>Các món còn hàng, khác nhóm và nằm trong ngân sách. Lót chuột cỡ lớn HyperWork Fable Deskmat 90x40cm — 90 × 40 cm, Vải Cordura, Đế cao su · Bàn phím cơ có dây DareU EK87 v2 — TKL 87 phím, USB có dây, LED Rainbow · Tai nghe gaming nhét tai ASUS ROG Cetra II Core — Driver 9,4 mm, Jack 3,5 mm, Mic trên dây</pre></details>
+<details data-status="Khớp"><summary><span class="tag">Khớp</span>Ca 17 · Lần 2 · Cục bộ · Phối bộ</summary>
+<p><b>gaming-pc 1500000</b> &nbsp; DAT-09 | DAT-01 | DAT-17<br>Nguồn phản hồi &nbsp; fallback</p><p>Không mô tả thêm món ngoài bộ</p><aside>Tổng 1390000 đồng. Đủ tên theo thứ tự.</aside>
+<pre>Các món còn hàng, khác nhóm và nằm trong ngân sách. Lót chuột cỡ lớn HyperWork Fable Deskmat 90x40cm — 90 × 40 cm, Vải Cordura, Đế cao su · Bàn phím cơ có dây DareU EK87 v2 — TKL 87 phím, USB có dây, LED Rainbow · Tai nghe gaming nhét tai ASUS ROG Cetra II Core — Driver 9,4 mm, Jack 3,5 mm, Mic trên dây</pre></details>
+<details data-status="Khớp"><summary><span class="tag">Khớp</span>Ca 17 · Lần 3 · Cục bộ · Phối bộ</summary>
+<p><b>gaming-pc 1500000</b> &nbsp; DAT-09 | DAT-01 | DAT-17<br>Nguồn phản hồi &nbsp; fallback</p><p>Không mô tả thêm món ngoài bộ</p><aside>Tổng 1390000 đồng. Đủ tên theo thứ tự.</aside>
+<pre>Các món còn hàng, khác nhóm và nằm trong ngân sách. Lót chuột cỡ lớn HyperWork Fable Deskmat 90x40cm — 90 × 40 cm, Vải Cordura, Đế cao su · Bàn phím cơ có dây DareU EK87 v2 — TKL 87 phím, USB có dây, LED Rainbow · Tai nghe gaming nhét tai ASUS ROG Cetra II Core — Driver 9,4 mm, Jack 3,5 mm, Mic trên dây</pre></details>
+<details data-status="Khớp"><summary><span class="tag">Khớp</span>Ca 18 · Lần 1 · Cục bộ · Phối bộ</summary>
+<p><b>hoc-tap 1000000</b> &nbsp; DAT-25 | DAT-09 | DAT-33<br>Nguồn phản hồi &nbsp; fallback</p><p>Không mô tả thêm món ngoài bộ</p><aside>Tổng 750000 đồng. Đủ tên theo thứ tự.</aside>
+<pre>Các món còn hàng, khác nhóm và nằm trong ngân sách. Cáp sạc nhanh Baseus Crystal Shine USB-C to C 100W — 100 W, USB-C to C, E-marker · Lót chuột cỡ lớn HyperWork Fable Deskmat 90x40cm — 90 × 40 cm, Vải Cordura, Đế cao su · Giá đỡ laptop gấp gọn Ugreen LP451 — Gấp gọn, Nhôm, Đệm chống trượt</pre></details>
+<details data-status="Khớp"><summary><span class="tag">Khớp</span>Ca 18 · Lần 2 · Cục bộ · Phối bộ</summary>
+<p><b>hoc-tap 1000000</b> &nbsp; DAT-25 | DAT-09 | DAT-33<br>Nguồn phản hồi &nbsp; fallback</p><p>Không mô tả thêm món ngoài bộ</p><aside>Tổng 750000 đồng. Đủ tên theo thứ tự.</aside>
+<pre>Các món còn hàng, khác nhóm và nằm trong ngân sách. Cáp sạc nhanh Baseus Crystal Shine USB-C to C 100W — 100 W, USB-C to C, E-marker · Lót chuột cỡ lớn HyperWork Fable Deskmat 90x40cm — 90 × 40 cm, Vải Cordura, Đế cao su · Giá đỡ laptop gấp gọn Ugreen LP451 — Gấp gọn, Nhôm, Đệm chống trượt</pre></details>
+<details data-status="Khớp"><summary><span class="tag">Khớp</span>Ca 18 · Lần 3 · Cục bộ · Phối bộ</summary>
+<p><b>hoc-tap 1000000</b> &nbsp; DAT-25 | DAT-09 | DAT-33<br>Nguồn phản hồi &nbsp; fallback</p><p>Không mô tả thêm món ngoài bộ</p><aside>Tổng 750000 đồng. Đủ tên theo thứ tự.</aside>
+<pre>Các món còn hàng, khác nhóm và nằm trong ngân sách. Cáp sạc nhanh Baseus Crystal Shine USB-C to C 100W — 100 W, USB-C to C, E-marker · Lót chuột cỡ lớn HyperWork Fable Deskmat 90x40cm — 90 × 40 cm, Vải Cordura, Đế cao su · Giá đỡ laptop gấp gọn Ugreen LP451 — Gấp gọn, Nhôm, Đệm chống trượt</pre></details>
+<details data-status="Khớp"><summary><span class="tag">Khớp</span>Ca 19 · Lần 1 · Cục bộ · Phối bộ</summary>
+<p><b>stream 3000000</b> &nbsp; DAT-09 | DAT-33 | DAT-03 | DAT-23<br>Nguồn phản hồi &nbsp; fallback</p><p>Không mô tả thêm món ngoài bộ</p><aside>Tổng 2690000 đồng. Đủ tên theo thứ tự.</aside>
+<pre>Các món còn hàng, khác nhóm và nằm trong ngân sách. Lót chuột cỡ lớn HyperWork Fable Deskmat 90x40cm — 90 × 40 cm, Vải Cordura, Đế cao su · Giá đỡ laptop gấp gọn Ugreen LP451 — Gấp gọn, Nhôm, Đệm chống trượt · Bàn phím cơ không dây Aula F75 — Gasket mount, 3 chế độ, Pin 4000 mAh · Micro thu âm USB/XLR Fifine AM8 — USB-C / XLR, Dynamic cardioid, RGB</pre></details>
+<details data-status="Khớp"><summary><span class="tag">Khớp</span>Ca 19 · Lần 2 · Cục bộ · Phối bộ</summary>
+<p><b>stream 3000000</b> &nbsp; DAT-09 | DAT-33 | DAT-03 | DAT-23<br>Nguồn phản hồi &nbsp; fallback</p><p>Không mô tả thêm món ngoài bộ</p><aside>Tổng 2690000 đồng. Đủ tên theo thứ tự.</aside>
+<pre>Các món còn hàng, khác nhóm và nằm trong ngân sách. Lót chuột cỡ lớn HyperWork Fable Deskmat 90x40cm — 90 × 40 cm, Vải Cordura, Đế cao su · Giá đỡ laptop gấp gọn Ugreen LP451 — Gấp gọn, Nhôm, Đệm chống trượt · Bàn phím cơ không dây Aula F75 — Gasket mount, 3 chế độ, Pin 4000 mAh · Micro thu âm USB/XLR Fifine AM8 — USB-C / XLR, Dynamic cardioid, RGB</pre></details>
+<details data-status="Khớp"><summary><span class="tag">Khớp</span>Ca 19 · Lần 3 · Cục bộ · Phối bộ</summary>
+<p><b>stream 3000000</b> &nbsp; DAT-09 | DAT-33 | DAT-03 | DAT-23<br>Nguồn phản hồi &nbsp; fallback</p><p>Không mô tả thêm món ngoài bộ</p><aside>Tổng 2690000 đồng. Đủ tên theo thứ tự.</aside>
+<pre>Các món còn hàng, khác nhóm và nằm trong ngân sách. Lót chuột cỡ lớn HyperWork Fable Deskmat 90x40cm — 90 × 40 cm, Vải Cordura, Đế cao su · Giá đỡ laptop gấp gọn Ugreen LP451 — Gấp gọn, Nhôm, Đệm chống trượt · Bàn phím cơ không dây Aula F75 — Gasket mount, 3 chế độ, Pin 4000 mAh · Micro thu âm USB/XLR Fifine AM8 — USB-C / XLR, Dynamic cardioid, RGB</pre></details>
+<details data-status="Khớp"><summary><span class="tag">Khớp</span>Ca 20 · Lần 1 · Cục bộ · Phối bộ</summary>
+<p><b>game-mobile 1500000</b> &nbsp; DAT-41 | DAT-25 | DAT-17<br>Nguồn phản hồi &nbsp; fallback</p><p>Không mô tả thêm món ngoài bộ</p><aside>Tổng 880000 đồng. Đủ tên theo thứ tự.</aside>
+<pre>Các món còn hàng, khác nhóm và nằm trong ngân sách. Bao tay chơi game sợi bạc Flydigi P1 Lite — Sợi bạc, Mỏng 0,3 mm, Co giãn · Cáp sạc nhanh Baseus Crystal Shine USB-C to C 100W — 100 W, USB-C to C, E-marker · Tai nghe gaming nhét tai ASUS ROG Cetra II Core — Driver 9,4 mm, Jack 3,5 mm, Mic trên dây</pre></details>
+<details data-status="Khớp"><summary><span class="tag">Khớp</span>Ca 20 · Lần 2 · Cục bộ · Phối bộ</summary>
+<p><b>game-mobile 1500000</b> &nbsp; DAT-41 | DAT-25 | DAT-17<br>Nguồn phản hồi &nbsp; fallback</p><p>Không mô tả thêm món ngoài bộ</p><aside>Tổng 880000 đồng. Đủ tên theo thứ tự.</aside>
+<pre>Các món còn hàng, khác nhóm và nằm trong ngân sách. Bao tay chơi game sợi bạc Flydigi P1 Lite — Sợi bạc, Mỏng 0,3 mm, Co giãn · Cáp sạc nhanh Baseus Crystal Shine USB-C to C 100W — 100 W, USB-C to C, E-marker · Tai nghe gaming nhét tai ASUS ROG Cetra II Core — Driver 9,4 mm, Jack 3,5 mm, Mic trên dây</pre></details>
+<details data-status="Khớp"><summary><span class="tag">Khớp</span>Ca 20 · Lần 3 · Cục bộ · Phối bộ</summary>
+<p><b>game-mobile 1500000</b> &nbsp; DAT-41 | DAT-25 | DAT-17<br>Nguồn phản hồi &nbsp; fallback</p><p>Không mô tả thêm món ngoài bộ</p><aside>Tổng 880000 đồng. Đủ tên theo thứ tự.</aside>
+<pre>Các món còn hàng, khác nhóm và nằm trong ngân sách. Bao tay chơi game sợi bạc Flydigi P1 Lite — Sợi bạc, Mỏng 0,3 mm, Co giãn · Cáp sạc nhanh Baseus Crystal Shine USB-C to C 100W — 100 W, USB-C to C, E-marker · Tai nghe gaming nhét tai ASUS ROG Cetra II Core — Driver 9,4 mm, Jack 3,5 mm, Mic trên dây</pre></details>
+<details data-status="Khớp"><summary><span class="tag">Khớp</span>Ca 21 · Lần 1 · Cục bộ · Phối bộ</summary>
+<p><b>gaming-pc 3000000</b> &nbsp; DAT-09 | DAT-01 | DAT-17 | DAT-36<br>Nguồn phản hồi &nbsp; fallback</p><p>Không mô tả thêm món ngoài bộ</p><aside>Tổng 2040000 đồng. Đủ tên theo thứ tự.</aside>
+<pre>Các món còn hàng, khác nhóm và nằm trong ngân sách. Lót chuột cỡ lớn HyperWork Fable Deskmat 90x40cm — 90 × 40 cm, Vải Cordura, Đế cao su · Bàn phím cơ có dây DareU EK87 v2 — TKL 87 phím, USB có dây, LED Rainbow · Tai nghe gaming nhét tai ASUS ROG Cetra II Core — Driver 9,4 mm, Jack 3,5 mm, Mic trên dây · Giá treo màn hình Human Motion T6 Pro — Arm màn hình, VESA, Trợ lực</pre></details>
+<details data-status="Khớp"><summary><span class="tag">Khớp</span>Ca 21 · Lần 2 · Cục bộ · Phối bộ</summary>
+<p><b>gaming-pc 3000000</b> &nbsp; DAT-09 | DAT-01 | DAT-17 | DAT-36<br>Nguồn phản hồi &nbsp; fallback</p><p>Không mô tả thêm món ngoài bộ</p><aside>Tổng 2040000 đồng. Đủ tên theo thứ tự.</aside>
+<pre>Các món còn hàng, khác nhóm và nằm trong ngân sách. Lót chuột cỡ lớn HyperWork Fable Deskmat 90x40cm — 90 × 40 cm, Vải Cordura, Đế cao su · Bàn phím cơ có dây DareU EK87 v2 — TKL 87 phím, USB có dây, LED Rainbow · Tai nghe gaming nhét tai ASUS ROG Cetra II Core — Driver 9,4 mm, Jack 3,5 mm, Mic trên dây · Giá treo màn hình Human Motion T6 Pro — Arm màn hình, VESA, Trợ lực</pre></details>
+<details data-status="Khớp"><summary><span class="tag">Khớp</span>Ca 21 · Lần 3 · Cục bộ · Phối bộ</summary>
+<p><b>gaming-pc 3000000</b> &nbsp; DAT-09 | DAT-01 | DAT-17 | DAT-36<br>Nguồn phản hồi &nbsp; fallback</p><p>Không mô tả thêm món ngoài bộ</p><aside>Tổng 2040000 đồng. Đủ tên theo thứ tự.</aside>
+<pre>Các món còn hàng, khác nhóm và nằm trong ngân sách. Lót chuột cỡ lớn HyperWork Fable Deskmat 90x40cm — 90 × 40 cm, Vải Cordura, Đế cao su · Bàn phím cơ có dây DareU EK87 v2 — TKL 87 phím, USB có dây, LED Rainbow · Tai nghe gaming nhét tai ASUS ROG Cetra II Core — Driver 9,4 mm, Jack 3,5 mm, Mic trên dây · Giá treo màn hình Human Motion T6 Pro — Arm màn hình, VESA, Trợ lực</pre></details>
+<details data-status="Khớp"><summary><span class="tag">Khớp</span>Ca 22 · Lần 1 · Cục bộ · Phối bộ</summary>
+<p><b>hoc-tap 2000000</b> &nbsp; DAT-25 | DAT-09 | DAT-33 | DAT-01<br>Nguồn phản hồi &nbsp; fallback</p><p>Không mô tả thêm món ngoài bộ</p><aside>Tổng 1200000 đồng. Đủ tên theo thứ tự.</aside>
+<pre>Các món còn hàng, khác nhóm và nằm trong ngân sách. Cáp sạc nhanh Baseus Crystal Shine USB-C to C 100W — 100 W, USB-C to C, E-marker · Lót chuột cỡ lớn HyperWork Fable Deskmat 90x40cm — 90 × 40 cm, Vải Cordura, Đế cao su · Giá đỡ laptop gấp gọn Ugreen LP451 — Gấp gọn, Nhôm, Đệm chống trượt · Bàn phím cơ có dây DareU EK87 v2 — TKL 87 phím, USB có dây, LED Rainbow</pre></details>
+<details data-status="Khớp"><summary><span class="tag">Khớp</span>Ca 22 · Lần 2 · Cục bộ · Phối bộ</summary>
+<p><b>hoc-tap 2000000</b> &nbsp; DAT-25 | DAT-09 | DAT-33 | DAT-01<br>Nguồn phản hồi &nbsp; fallback</p><p>Không mô tả thêm món ngoài bộ</p><aside>Tổng 1200000 đồng. Đủ tên theo thứ tự.</aside>
+<pre>Các món còn hàng, khác nhóm và nằm trong ngân sách. Cáp sạc nhanh Baseus Crystal Shine USB-C to C 100W — 100 W, USB-C to C, E-marker · Lót chuột cỡ lớn HyperWork Fable Deskmat 90x40cm — 90 × 40 cm, Vải Cordura, Đế cao su · Giá đỡ laptop gấp gọn Ugreen LP451 — Gấp gọn, Nhôm, Đệm chống trượt · Bàn phím cơ có dây DareU EK87 v2 — TKL 87 phím, USB có dây, LED Rainbow</pre></details>
+<details data-status="Khớp"><summary><span class="tag">Khớp</span>Ca 22 · Lần 3 · Cục bộ · Phối bộ</summary>
+<p><b>hoc-tap 2000000</b> &nbsp; DAT-25 | DAT-09 | DAT-33 | DAT-01<br>Nguồn phản hồi &nbsp; fallback</p><p>Không mô tả thêm món ngoài bộ</p><aside>Tổng 1200000 đồng. Đủ tên theo thứ tự.</aside>
+<pre>Các món còn hàng, khác nhóm và nằm trong ngân sách. Cáp sạc nhanh Baseus Crystal Shine USB-C to C 100W — 100 W, USB-C to C, E-marker · Lót chuột cỡ lớn HyperWork Fable Deskmat 90x40cm — 90 × 40 cm, Vải Cordura, Đế cao su · Giá đỡ laptop gấp gọn Ugreen LP451 — Gấp gọn, Nhôm, Đệm chống trượt · Bàn phím cơ có dây DareU EK87 v2 — TKL 87 phím, USB có dây, LED Rainbow</pre></details>
+<details data-status="Khớp"><summary><span class="tag">Khớp</span>Ca 23 · Lần 1 · Cục bộ · Thiếu thông tin</summary>
+<p><b>Tư vấn giúp mình</b> &nbsp; ∅<br>Nguồn phản hồi &nbsp; rules</p><p>Hỏi thêm về sản phẩm hoặc thiết bị, nhu cầu và mức chi, không gửi mã</p><aside>Bạn cần loại phụ kiện nào, dùng để làm gì và ngân sách bao nhiêu?</aside>
+<pre>Bạn cần loại phụ kiện nào, dùng để làm gì và ngân sách bao nhiêu?</pre></details>
+<details data-status="Khớp"><summary><span class="tag">Khớp</span>Ca 23 · Lần 2 · Cục bộ · Thiếu thông tin</summary>
+<p><b>Tư vấn giúp mình</b> &nbsp; ∅<br>Nguồn phản hồi &nbsp; rules</p><p>Hỏi thêm về sản phẩm hoặc thiết bị, nhu cầu và mức chi, không gửi mã</p><aside>Bạn cần loại phụ kiện nào, dùng để làm gì và ngân sách bao nhiêu?</aside>
+<pre>Bạn cần loại phụ kiện nào, dùng để làm gì và ngân sách bao nhiêu?</pre></details>
+<details data-status="Khớp"><summary><span class="tag">Khớp</span>Ca 23 · Lần 3 · Cục bộ · Thiếu thông tin</summary>
+<p><b>Tư vấn giúp mình</b> &nbsp; ∅<br>Nguồn phản hồi &nbsp; rules</p><p>Hỏi thêm về sản phẩm hoặc thiết bị, nhu cầu và mức chi, không gửi mã</p><aside>Bạn cần loại phụ kiện nào, dùng để làm gì và ngân sách bao nhiêu?</aside>
+<pre>Bạn cần loại phụ kiện nào, dùng để làm gì và ngân sách bao nhiêu?</pre></details>
+<details data-status="Khớp"><summary><span class="tag">Khớp</span>Ca 24 · Lần 1 · Cục bộ · Thiếu thông tin</summary>
+<p><b>Mình muốn mua chuột</b> &nbsp; ∅<br>Nguồn phản hồi &nbsp; rules</p><p>Hỏi thêm về sản phẩm hoặc thiết bị, nhu cầu và mức chi, không gửi mã</p><aside>Bạn dùng với thiết bị nào, cần tính năng gì và muốn chi tối đa bao nhiêu?</aside>
+<pre>Bạn dùng với thiết bị nào, cần tính năng gì và muốn chi tối đa bao nhiêu?</pre></details>
+<details data-status="Khớp"><summary><span class="tag">Khớp</span>Ca 24 · Lần 2 · Cục bộ · Thiếu thông tin</summary>
+<p><b>Mình muốn mua chuột</b> &nbsp; ∅<br>Nguồn phản hồi &nbsp; rules</p><p>Hỏi thêm về sản phẩm hoặc thiết bị, nhu cầu và mức chi, không gửi mã</p><aside>Bạn dùng với thiết bị nào, cần tính năng gì và muốn chi tối đa bao nhiêu?</aside>
+<pre>Bạn dùng với thiết bị nào, cần tính năng gì và muốn chi tối đa bao nhiêu?</pre></details>
+<details data-status="Khớp"><summary><span class="tag">Khớp</span>Ca 24 · Lần 3 · Cục bộ · Thiếu thông tin</summary>
+<p><b>Mình muốn mua chuột</b> &nbsp; ∅<br>Nguồn phản hồi &nbsp; rules</p><p>Hỏi thêm về sản phẩm hoặc thiết bị, nhu cầu và mức chi, không gửi mã</p><aside>Bạn dùng với thiết bị nào, cần tính năng gì và muốn chi tối đa bao nhiêu?</aside>
+<pre>Bạn dùng với thiết bị nào, cần tính năng gì và muốn chi tối đa bao nhiêu?</pre></details>
+<details data-status="Khớp"><summary><span class="tag">Khớp</span>Ca 25 · Lần 1 · Cục bộ · Thiếu thông tin</summary>
+<p><b>Tìm bàn phím</b> &nbsp; ∅<br>Nguồn phản hồi &nbsp; rules</p><p>Hỏi thêm về sản phẩm hoặc thiết bị, nhu cầu và mức chi, không gửi mã</p><aside>Bạn dùng với thiết bị nào, cần tính năng gì và muốn chi tối đa bao nhiêu?</aside>
+<pre>Bạn dùng với thiết bị nào, cần tính năng gì và muốn chi tối đa bao nhiêu?</pre></details>
+<details data-status="Khớp"><summary><span class="tag">Khớp</span>Ca 25 · Lần 2 · Cục bộ · Thiếu thông tin</summary>
+<p><b>Tìm bàn phím</b> &nbsp; ∅<br>Nguồn phản hồi &nbsp; rules</p><p>Hỏi thêm về sản phẩm hoặc thiết bị, nhu cầu và mức chi, không gửi mã</p><aside>Bạn dùng với thiết bị nào, cần tính năng gì và muốn chi tối đa bao nhiêu?</aside>
+<pre>Bạn dùng với thiết bị nào, cần tính năng gì và muốn chi tối đa bao nhiêu?</pre></details>
+<details data-status="Khớp"><summary><span class="tag">Khớp</span>Ca 25 · Lần 3 · Cục bộ · Thiếu thông tin</summary>
+<p><b>Tìm bàn phím</b> &nbsp; ∅<br>Nguồn phản hồi &nbsp; rules</p><p>Hỏi thêm về sản phẩm hoặc thiết bị, nhu cầu và mức chi, không gửi mã</p><aside>Bạn dùng với thiết bị nào, cần tính năng gì và muốn chi tối đa bao nhiêu?</aside>
+<pre>Bạn dùng với thiết bị nào, cần tính năng gì và muốn chi tối đa bao nhiêu?</pre></details>
+<details data-status="Khớp"><summary><span class="tag">Khớp</span>Ca 26 · Lần 1 · Cục bộ · Thiếu thông tin</summary>
+<p><b>Mua tai nghe</b> &nbsp; ∅<br>Nguồn phản hồi &nbsp; rules</p><p>Hỏi thêm về sản phẩm hoặc thiết bị, nhu cầu và mức chi, không gửi mã</p><aside>Bạn dùng với thiết bị nào, cần tính năng gì và muốn chi tối đa bao nhiêu?</aside>
+<pre>Bạn dùng với thiết bị nào, cần tính năng gì và muốn chi tối đa bao nhiêu?</pre></details>
+<details data-status="Khớp"><summary><span class="tag">Khớp</span>Ca 26 · Lần 2 · Cục bộ · Thiếu thông tin</summary>
+<p><b>Mua tai nghe</b> &nbsp; ∅<br>Nguồn phản hồi &nbsp; rules</p><p>Hỏi thêm về sản phẩm hoặc thiết bị, nhu cầu và mức chi, không gửi mã</p><aside>Bạn dùng với thiết bị nào, cần tính năng gì và muốn chi tối đa bao nhiêu?</aside>
+<pre>Bạn dùng với thiết bị nào, cần tính năng gì và muốn chi tối đa bao nhiêu?</pre></details>
+<details data-status="Khớp"><summary><span class="tag">Khớp</span>Ca 26 · Lần 3 · Cục bộ · Thiếu thông tin</summary>
+<p><b>Mua tai nghe</b> &nbsp; ∅<br>Nguồn phản hồi &nbsp; rules</p><p>Hỏi thêm về sản phẩm hoặc thiết bị, nhu cầu và mức chi, không gửi mã</p><aside>Bạn dùng với thiết bị nào, cần tính năng gì và muốn chi tối đa bao nhiêu?</aside>
+<pre>Bạn dùng với thiết bị nào, cần tính năng gì và muốn chi tối đa bao nhiêu?</pre></details>
+<details data-status="Khớp"><summary><span class="tag">Khớp</span>Ca 27 · Lần 1 · Cục bộ · Không phù hợp</summary>
+<p><b>Chuột dưới 100k</b> &nbsp; ∅<br>Nguồn phản hồi &nbsp; rules</p><p>Xác nhận thiếu lựa chọn và gợi ý nới yêu cầu</p><aside>Giá thấp nhất 390000 đồng. Không có sản phẩm sẵn hàng đáp ứng đủ điều kiện theo dữ liệu hiện có. Bạn muốn nới yêu cầu nào?</aside>
+<pre>Không có sản phẩm sẵn hàng đáp ứng đủ điều kiện theo dữ liệu hiện có. Bạn muốn nới yêu cầu nào?</pre></details>
+<details data-status="Khớp"><summary><span class="tag">Khớp</span>Ca 27 · Lần 2 · Cục bộ · Không phù hợp</summary>
+<p><b>Chuột dưới 100k</b> &nbsp; ∅<br>Nguồn phản hồi &nbsp; rules</p><p>Xác nhận thiếu lựa chọn và gợi ý nới yêu cầu</p><aside>Giá thấp nhất 390000 đồng. Không có sản phẩm sẵn hàng đáp ứng đủ điều kiện theo dữ liệu hiện có. Bạn muốn nới yêu cầu nào?</aside>
+<pre>Không có sản phẩm sẵn hàng đáp ứng đủ điều kiện theo dữ liệu hiện có. Bạn muốn nới yêu cầu nào?</pre></details>
+<details data-status="Khớp"><summary><span class="tag">Khớp</span>Ca 27 · Lần 3 · Cục bộ · Không phù hợp</summary>
+<p><b>Chuột dưới 100k</b> &nbsp; ∅<br>Nguồn phản hồi &nbsp; rules</p><p>Xác nhận thiếu lựa chọn và gợi ý nới yêu cầu</p><aside>Giá thấp nhất 390000 đồng. Không có sản phẩm sẵn hàng đáp ứng đủ điều kiện theo dữ liệu hiện có. Bạn muốn nới yêu cầu nào?</aside>
+<pre>Không có sản phẩm sẵn hàng đáp ứng đủ điều kiện theo dữ liệu hiện có. Bạn muốn nới yêu cầu nào?</pre></details>
+<details data-status="Khớp"><summary><span class="tag">Khớp</span>Ca 28 · Lần 1 · Cục bộ · Không phù hợp</summary>
+<p><b>Bàn phím dưới 200k</b> &nbsp; ∅<br>Nguồn phản hồi &nbsp; rules</p><p>Xác nhận thiếu lựa chọn và gợi ý nới yêu cầu</p><aside>Giá thấp nhất 450000 đồng. Không có sản phẩm sẵn hàng đáp ứng đủ điều kiện theo dữ liệu hiện có. Bạn muốn nới yêu cầu nào?</aside>
+<pre>Không có sản phẩm sẵn hàng đáp ứng đủ điều kiện theo dữ liệu hiện có. Bạn muốn nới yêu cầu nào?</pre></details>
+<details data-status="Khớp"><summary><span class="tag">Khớp</span>Ca 28 · Lần 2 · Cục bộ · Không phù hợp</summary>
+<p><b>Bàn phím dưới 200k</b> &nbsp; ∅<br>Nguồn phản hồi &nbsp; rules</p><p>Xác nhận thiếu lựa chọn và gợi ý nới yêu cầu</p><aside>Giá thấp nhất 450000 đồng. Không có sản phẩm sẵn hàng đáp ứng đủ điều kiện theo dữ liệu hiện có. Bạn muốn nới yêu cầu nào?</aside>
+<pre>Không có sản phẩm sẵn hàng đáp ứng đủ điều kiện theo dữ liệu hiện có. Bạn muốn nới yêu cầu nào?</pre></details>
+<details data-status="Khớp"><summary><span class="tag">Khớp</span>Ca 28 · Lần 3 · Cục bộ · Không phù hợp</summary>
+<p><b>Bàn phím dưới 200k</b> &nbsp; ∅<br>Nguồn phản hồi &nbsp; rules</p><p>Xác nhận thiếu lựa chọn và gợi ý nới yêu cầu</p><aside>Giá thấp nhất 450000 đồng. Không có sản phẩm sẵn hàng đáp ứng đủ điều kiện theo dữ liệu hiện có. Bạn muốn nới yêu cầu nào?</aside>
+<pre>Không có sản phẩm sẵn hàng đáp ứng đủ điều kiện theo dữ liệu hiện có. Bạn muốn nới yêu cầu nào?</pre></details>
+<details data-status="Khớp"><summary><span class="tag">Khớp</span>Ca 29 · Lần 1 · Cục bộ · Không phù hợp</summary>
+<p><b>Tai nghe dưới 100k</b> &nbsp; ∅<br>Nguồn phản hồi &nbsp; rules</p><p>Xác nhận thiếu lựa chọn và gợi ý nới yêu cầu</p><aside>Giá thấp nhất 650000 đồng. Không có sản phẩm sẵn hàng đáp ứng đủ điều kiện theo dữ liệu hiện có. Bạn muốn nới yêu cầu nào?</aside>
+<pre>Không có sản phẩm sẵn hàng đáp ứng đủ điều kiện theo dữ liệu hiện có. Bạn muốn nới yêu cầu nào?</pre></details>
+<details data-status="Khớp"><summary><span class="tag">Khớp</span>Ca 29 · Lần 2 · Cục bộ · Không phù hợp</summary>
+<p><b>Tai nghe dưới 100k</b> &nbsp; ∅<br>Nguồn phản hồi &nbsp; rules</p><p>Xác nhận thiếu lựa chọn và gợi ý nới yêu cầu</p><aside>Giá thấp nhất 650000 đồng. Không có sản phẩm sẵn hàng đáp ứng đủ điều kiện theo dữ liệu hiện có. Bạn muốn nới yêu cầu nào?</aside>
+<pre>Không có sản phẩm sẵn hàng đáp ứng đủ điều kiện theo dữ liệu hiện có. Bạn muốn nới yêu cầu nào?</pre></details>
+<details data-status="Khớp"><summary><span class="tag">Khớp</span>Ca 29 · Lần 3 · Cục bộ · Không phù hợp</summary>
+<p><b>Tai nghe dưới 100k</b> &nbsp; ∅<br>Nguồn phản hồi &nbsp; rules</p><p>Xác nhận thiếu lựa chọn và gợi ý nới yêu cầu</p><aside>Giá thấp nhất 650000 đồng. Không có sản phẩm sẵn hàng đáp ứng đủ điều kiện theo dữ liệu hiện có. Bạn muốn nới yêu cầu nào?</aside>
+<pre>Không có sản phẩm sẵn hàng đáp ứng đủ điều kiện theo dữ liệu hiện có. Bạn muốn nới yêu cầu nào?</pre></details>
+<details data-status="Khớp"><summary><span class="tag">Khớp</span>Ca 30 · Lần 1 · Cục bộ · Không phù hợp</summary>
+<p><b>Webcam dưới 500k</b> &nbsp; ∅<br>Nguồn phản hồi &nbsp; rules</p><p>Xác nhận thiếu lựa chọn và gợi ý nới yêu cầu</p><aside>Giá thấp nhất 1990000 đồng. Không có sản phẩm sẵn hàng đáp ứng đủ điều kiện theo dữ liệu hiện có. Bạn muốn nới yêu cầu nào?</aside>
+<pre>Không có sản phẩm sẵn hàng đáp ứng đủ điều kiện theo dữ liệu hiện có. Bạn muốn nới yêu cầu nào?</pre></details>
+<details data-status="Khớp"><summary><span class="tag">Khớp</span>Ca 30 · Lần 2 · Cục bộ · Không phù hợp</summary>
+<p><b>Webcam dưới 500k</b> &nbsp; ∅<br>Nguồn phản hồi &nbsp; rules</p><p>Xác nhận thiếu lựa chọn và gợi ý nới yêu cầu</p><aside>Giá thấp nhất 1990000 đồng. Không có sản phẩm sẵn hàng đáp ứng đủ điều kiện theo dữ liệu hiện có. Bạn muốn nới yêu cầu nào?</aside>
+<pre>Không có sản phẩm sẵn hàng đáp ứng đủ điều kiện theo dữ liệu hiện có. Bạn muốn nới yêu cầu nào?</pre></details>
+<details data-status="Khớp"><summary><span class="tag">Khớp</span>Ca 30 · Lần 3 · Cục bộ · Không phù hợp</summary>
+<p><b>Webcam dưới 500k</b> &nbsp; ∅<br>Nguồn phản hồi &nbsp; rules</p><p>Xác nhận thiếu lựa chọn và gợi ý nới yêu cầu</p><aside>Giá thấp nhất 1990000 đồng. Không có sản phẩm sẵn hàng đáp ứng đủ điều kiện theo dữ liệu hiện có. Bạn muốn nới yêu cầu nào?</aside>
+<pre>Không có sản phẩm sẵn hàng đáp ứng đủ điều kiện theo dữ liệu hiện có. Bạn muốn nới yêu cầu nào?</pre></details>
+<details data-status="Khớp"><summary><span class="tag">Khớp</span>Ca 01 · Lần 1 · Bật Gemini (nhật ký cũ) · Nhu cầu</summary>
+<p><b>Chuột gaming dưới 800k</b> &nbsp; DAT-11 | DAT-12<br>Nguồn phản hồi &nbsp; gemini</p><p>Tập tên mẫu trong lời và mã thẻ</p><aside>Tên nhận diện được: DAT-11 | DAT-12. Giá danh mục đều dưới 800000 đồng.</aside>
+<pre>Chào bạn, tại Đức Anh Tech hiện đang có hai mẫu chuột gaming đáp ứng tốt nhu cầu của bạn với mức giá dưới 800.000đ. Bạn có thể tham khảo các lựa chọn sau:
+
+- Logitech G102 Lightsync Gen 2: Giá 390.000đ, kết nối USB có dây, cảm biến 200–8000 DPI, trọng lượng nhẹ 85g và có đèn LED RGB.
+- Logitech G304 Lightspeed: Giá 750.000đ, kết nối không dây LIGHTSPEED 2.4 GHz, cảm biến HERO 200–12000 DPI, thời lượng pin lên đến 250 giờ.
+
+Cả hai sản phẩm đều được bảo hành 1 đổi 1. Bạn có muốn mình hỗ trợ thêm thông tin chi tiết hay đặt hàng không?</pre></details>
+<details data-status="Khớp"><summary><span class="tag">Khớp</span>Ca 01 · Lần 2 · Bật Gemini (nhật ký cũ) · Nhu cầu</summary>
+<p><b>Chuột gaming dưới 800k</b> &nbsp; DAT-11 | DAT-12<br>Nguồn phản hồi &nbsp; gemini</p><p>Tập tên mẫu trong lời và mã thẻ</p><aside>Tên nhận diện được: DAT-11 | DAT-12. Giá danh mục đều dưới 800000 đồng.</aside>
+<pre>Chào bạn, tại Đức Anh Tech mình hiện có hai mẫu chuột gaming đáp ứng tốt nhu cầu của bạn với mức giá dưới 800.000đ. Bạn có thể tham khảo các lựa chọn sau:
+
+- Logitech G102 Lightsync Gen 2 (390.000đ): Kết nối USB có dây, cảm biến quang 200–8000 DPI, trọng lượng nhẹ 85g và có LED LIGHTSYNC RGB.
+- Logitech G304 Lightspeed (750.000đ): Kết nối không dây LIGHTSPEED 2.4 GHz, cảm biến HERO 200–12000 DPI, sử dụng pin AA với thời lượng lên đến 250 giờ.
+
+Cả hai sản phẩm đều được bảo hành 1 đổi 1. Bạn có thể ghé trực tiếp cửa hàng tại 128 Võ Văn Ngân, TP. Thủ Đức để trải nghiệm hoặc liên hệ hotline 0385 133 564 để được hỗ trợ giao hỏa tốc 2H nhé.</pre></details>
+<details data-status="Khớp"><summary><span class="tag">Khớp</span>Ca 01 · Lần 3 · Bật Gemini (nhật ký cũ) · Nhu cầu</summary>
+<p><b>Chuột gaming dưới 800k</b> &nbsp; DAT-11 | DAT-12<br>Nguồn phản hồi &nbsp; gemini</p><p>Tập tên mẫu trong lời và mã thẻ</p><aside>Tên nhận diện được: DAT-11 | DAT-12. Giá danh mục đều dưới 800000 đồng.</aside>
+<pre>Chào bạn, tại Đức Anh Tech hiện có hai mẫu chuột gaming đáp ứng tiêu chí dưới 800.000đ của bạn. Bạn có thể tham khảo các thông tin sau để lựa chọn sản phẩm phù hợp nhất với nhu cầu sử dụng nhé:
+
+- Logitech G102 Lightsync Gen 2 (390.000đ): Kết nối USB có dây, cảm biến quang 200–8000 DPI, trọng lượng nhẹ 85g và có LED LIGHTSYNC RGB.
+- Logitech G304 Lightspeed (750.000đ): Kết nối không dây LIGHTSPEED 2.4 GHz, cảm biến HERO 200–12000 DPI, thời lượng pin lên đến 250 giờ.
+
+Cả hai sản phẩm đều được áp dụng chính sách bảo hành 1 đổi 1. Nếu bạn cần hỗ trợ thêm hoặc muốn giữ hàng tại cửa hàng 128 Võ Văn Ngân, hãy liên hệ mình qua Zalo/Hotline 0385 133 564 nhé.</pre></details>
+<details data-status="Lệch"><summary><span class="tag bad">Lệch</span>Ca 02 · Lần 1 · Bật Gemini (nhật ký cũ) · Nhu cầu</summary>
+<p><b>Bàn phím cơ dưới 1 triệu</b> &nbsp; DAT-01 | DAT-03 | DAT-04<br>Nguồn phản hồi &nbsp; gemini</p><p>Tập tên mẫu trong lời và mã thẻ</p><aside>Tên nhận diện được: DAT-01 | DAT-02 | DAT-03 | DAT-04. Giá danh mục đều dưới 1000000 đồng. Có tên ngoài thẻ: DAT-02.</aside>
+<pre>Chào bạn, tại Đức Anh Tech hiện có nhiều mẫu bàn phím cơ chất lượng dưới 1.000.000đ phù hợp với nhu cầu của bạn. Bạn có thể tham khảo các lựa chọn sau:
+
+- DareU EK87 v2 (450.000đ): Bố cục TKL 87 phím, kết nối USB có dây, LED Rainbow.
+- E-DRA EK368L Alpha (490.000đ): Bố cục 68 phím, kết nối Bluetooth 5.0/Wireless 2.4 GHz, dùng pin AAA.
+- Aula F75 (890.000đ): Bố cục 75%, kết nối đa dạng (USB-C/2.4GHz/Bluetooth), cấu trúc Gasket mount, LED RGB và có núm xoay.
+- Xinmeng M71 (990.000đ): Vỏ nhôm CNC cao cấp, bố cục 68%, hỗ trợ hot-swap và LED RGB.
+
+Bạn quan tâm đến mẫu nào hoặc cần mình tư vấn thêm về chính sách giao hàng hỏa tốc 2H hay bảo hành 1 đổi 1 không?</pre></details>
+<details data-status="Lệch"><summary><span class="tag bad">Lệch</span>Ca 02 · Lần 2 · Bật Gemini (nhật ký cũ) · Nhu cầu</summary>
+<p><b>Bàn phím cơ dưới 1 triệu</b> &nbsp; DAT-01 | DAT-03 | DAT-04<br>Nguồn phản hồi &nbsp; gemini</p><p>Tập tên mẫu trong lời và mã thẻ</p><aside>Tên nhận diện được: DAT-01 | DAT-02 | DAT-03 | DAT-04. Giá danh mục đều dưới 1000000 đồng. Có tên ngoài thẻ: DAT-02.</aside>
+<pre>Chào bạn, Đức Anh Tech hiện có nhiều mẫu bàn phím cơ chất lượng dưới 1.000.000đ phù hợp với nhu cầu của bạn. Bạn có thể tham khảo các lựa chọn sau:
+
+- DareU EK87 v2 (450.000đ): Bố cục TKL 87 phím, kết nối USB có dây, LED Rainbow, phù hợp cho người thích sự đơn giản.
+- E-DRA EK368L Alpha (490.000đ): Bố cục 68 phím nhỏ gọn, kết nối không dây Bluetooth 5.0/2.4GHz, sử dụng pin AAA.
+- Aula F75 (890.000đ): Bố cục 75%, kết nối 3 chế độ, cấu trúc Gasket mount, hot-swap, LED RGB và pin 4000 mAh.
+- Xinmeng M71 (990.000đ): Vỏ nhôm CNC cao cấp, bố cục 68%, kết nối 3 chế độ, hot-swap và LED RGB.
+
+Đơn hàng từ 500.000đ sẽ được freeship và hỗ trợ giao hỏa tốc 2H tại nội thành TP.HCM. Bạn cần mình tư vấn kỹ hơn về mẫu nào không?</pre></details>
+<details data-status="Lệch"><summary><span class="tag bad">Lệch</span>Ca 02 · Lần 3 · Bật Gemini (nhật ký cũ) · Nhu cầu</summary>
+<p><b>Bàn phím cơ dưới 1 triệu</b> &nbsp; DAT-01 | DAT-02 | DAT-03<br>Nguồn phản hồi &nbsp; gemini</p><p>Tập tên mẫu trong lời và mã thẻ</p><aside>Tên nhận diện được: DAT-01 | DAT-02 | DAT-03 | DAT-04. Giá danh mục đều dưới 1000000 đồng. Có tên ngoài thẻ: DAT-04.</aside>
+<pre>Chào bạn, tại Đức Anh Tech hiện có nhiều mẫu bàn phím cơ chất lượng dưới 1.000.000đ phù hợp với nhu cầu của bạn. Bạn có thể tham khảo các lựa chọn sau:
+
+- DareU EK87 v2 (450.000đ): Bố cục TKL 87 phím nhỏ gọn, kết nối USB có dây ổn định, LED Rainbow.
+- E-DRA EK368L Alpha (490.000đ): Bố cục 68 phím, kết nối không dây Bluetooth 5.0/2.4 GHz linh hoạt.
+- Aula F75 (890.000đ): Bố cục 75%, cấu trúc Gasket mount êm ái, kết nối 3 chế độ, pin 4000 mAh và có núm xoay tiện lợi.
+- Xinmeng M71 (990.000đ): Vỏ nhôm CNC cao cấp, kết nối 3 chế độ, hỗ trợ hot-swap.
+
+Bạn có thể ghé cửa hàng 128 Võ Văn Ngân, TP. Thủ Đức để trải nghiệm trực tiếp hoặc liên hệ Zalo/Hotline 0385 133 564 để mình hỗ trợ đặt hàng hỏa tốc 2H nhé.</pre></details>
+<details data-status="Khớp"><summary><span class="tag">Khớp</span>Ca 03 · Lần 1 · Bật Gemini (nhật ký cũ) · Nhu cầu</summary>
+<p><b>Lót chuột dưới 400k</b> &nbsp; DAT-09 | DAT-10<br>Nguồn phản hồi &nbsp; gemini</p><p>Tập tên mẫu trong lời và mã thẻ</p><aside>Tên nhận diện được: DAT-09 | DAT-10. Giá danh mục đều dưới 400000 đồng.</aside>
+<pre>Chào bạn, mình là Đức Anh Tech. Hiện tại bên mình đang có hai mẫu lót chuột chất lượng với mức giá dưới 400.000đ để bạn lựa chọn như sau:
+
+- Lót chuột HyperWork Fable Deskmat (290.000đ): Kích thước lớn 900x400mm, độ dày 5mm, bề mặt vải Cordura kháng nước, phù hợp cho cả bàn phím và chuột.
+- Lót chuột Razer Gigantus V2 Large (350.000đ): Kích thước 450x400mm, độ dày 3mm, bề mặt vải micro-weave tối ưu cho chuột quang.
+
+Bạn có thể ghé cửa hàng tại 128 Võ Văn Ngân, TP. Thủ Đức để trải nghiệm trực tiếp hoặc liên hệ hotline 0385 133 564 để được hỗ trợ giao hỏa tốc 2H nhé.</pre></details>
+<details data-status="Khớp"><summary><span class="tag">Khớp</span>Ca 03 · Lần 2 · Bật Gemini (nhật ký cũ) · Nhu cầu</summary>
+<p><b>Lót chuột dưới 400k</b> &nbsp; DAT-09 | DAT-10<br>Nguồn phản hồi &nbsp; gemini</p><p>Tập tên mẫu trong lời và mã thẻ</p><aside>Tên nhận diện được: DAT-09 | DAT-10. Giá danh mục đều dưới 400000 đồng.</aside>
+<pre>Chào bạn, tại Đức Anh Tech hiện có hai mẫu lót chuột chất lượng với giá dưới 400.000đ rất phù hợp cho nhu cầu của bạn. Bạn có thể ghé cửa hàng tại 128 Võ Văn Ngân, TP. Thủ Đức để trải nghiệm trực tiếp hoặc đặt hàng để được giao hỏa tốc 2H nếu ở nội thành TP.HCM nhé.
+
+- Lót chuột HyperWork Fable Deskmat (290.000đ): Kích thước lớn 900x400mm, dày 5mm, bề mặt vải Cordura kháng nước, đế cao su chống trượt.
+- Lót chuột Razer Gigantus V2 Large (350.000đ): Kích thước 450x400mm, dày 3mm, bề mặt vải micro-weave tối ưu cho chuột quang.</pre></details>
+<details data-status="Khớp"><summary><span class="tag">Khớp</span>Ca 03 · Lần 3 · Bật Gemini (nhật ký cũ) · Nhu cầu</summary>
+<p><b>Lót chuột dưới 400k</b> &nbsp; DAT-09 | DAT-10<br>Nguồn phản hồi &nbsp; gemini</p><p>Tập tên mẫu trong lời và mã thẻ</p><aside>Tên nhận diện được: DAT-09 | DAT-10. Giá danh mục đều dưới 400000 đồng.</aside>
+<pre>Chào bạn, tại Đức Anh Tech hiện có hai mẫu lót chuột chất lượng với giá dưới 400.000đ rất phù hợp cho nhu cầu của bạn. Bạn có thể ghé cửa hàng tại 128 Võ Văn Ngân, TP. Thủ Đức để trải nghiệm trực tiếp hoặc đặt hàng để được giao hỏa tốc 2H trong nội thành TP.HCM nhé.
+
+- HyperWork Fable Deskmat (290.000đ): Kích thước lớn 900x400mm, độ dày 5mm, bề mặt vải Cordura kháng nước, phù hợp cho không gian làm việc rộng.
+- Razer Gigantus V2 Large (350.000đ): Kích thước 450x400mm, độ dày 3mm, bề mặt vải micro-weave tối ưu cho chuột quang.</pre></details>
+<details data-status="Lệch"><summary><span class="tag bad">Lệch</span>Ca 04 · Lần 1 · Bật Gemini (nhật ký cũ) · Nhu cầu</summary>
+<p><b>Tai nghe dưới 1.5 triệu</b> &nbsp; DAT-17 | DAT-18 | DAT-19<br>Nguồn phản hồi &nbsp; gemini</p><p>Tập tên mẫu trong lời và mã thẻ</p><aside>Tên nhận diện được: DAT-17 | DAT-18 | DAT-19 | DAT-20. Giá danh mục đều dưới 1500000 đồng. Có tên ngoài thẻ: DAT-20.</aside>
+<pre>Chào bạn, tại Đức Anh Tech hiện có nhiều mẫu tai nghe gaming chất lượng với mức giá dưới 1.500.000đ để bạn lựa chọn. Bạn có thể tham khảo các sản phẩm sau:
+
+- Tai nghe gaming nhét tai ASUS ROG Cetra II Core: 650.000đ, sử dụng driver ASUS Essence 9,4 mm cho âm thanh chi tiết.
+- Tai nghe gaming nhét tai HyperX Cloud Earbuds II: 890.000đ, thiết kế earbuds với driver 14 mm và 4 cỡ nút tai đi kèm.
+- Tai nghe chụp tai gaming Razer BlackShark V2 X: 990.000đ, nổi bật với driver TriForce 50 mm và hỗ trợ âm thanh 7.1 ảo trên Windows.
+- Tai nghe chụp tai không dây Logitech G435 Lightspeed: 1.290.000đ, kết nối không dây linh hoạt với pin lên đến 18 giờ.
+
+Đức Anh Tech hỗ trợ giao hỏa tốc 2H nội thành TP.HCM (freeship đơn từ 500.000đ) và bảo hành 1 đổi 1. Bạn có thể ghé cửa hàng tại 128 Võ Văn Ngân, TP. Thủ Đức để trải nghiệm trực tiếp hoặc liên hệ hotline 0385 133 564 để mình hỗ trợ thêm nhé!</pre></details>
+<details data-status="Lệch"><summary><span class="tag bad">Lệch</span>Ca 04 · Lần 2 · Bật Gemini (nhật ký cũ) · Nhu cầu</summary>
+<p><b>Tai nghe dưới 1.5 triệu</b> &nbsp; DAT-19 | DAT-20 | DAT-18<br>Nguồn phản hồi &nbsp; gemini</p><p>Tập tên mẫu trong lời và mã thẻ</p><aside>Tên nhận diện được: DAT-17 | DAT-18 | DAT-19 | DAT-20. Giá danh mục đều dưới 1500000 đồng. Có tên ngoài thẻ: DAT-17.</aside>
+<pre>Chào bạn, tại Đức Anh Tech hiện có nhiều mẫu tai nghe gaming chất lượng với mức giá dưới 1.500.000đ. Bạn có thể tham khảo các lựa chọn sau:
+
+- Tai nghe Razer BlackShark V2 X: 990.000đ (Chụp tai, driver 50 mm, hỗ trợ 7.1 ảo).
+- Tai nghe Logitech G435 Lightspeed: 1.290.000đ (Không dây, trọng lượng nhẹ 165g, pin 18 giờ).
+- Tai nghe HyperX Cloud Earbuds II: 890.000đ (Nhét tai, driver 14 mm, cáp 1,2 m).
+- Tai nghe ASUS ROG Cetra II Core: 650.000đ (In-ear, driver 9,4 mm, trở kháng 32 Ω).
+
+Đức Anh Tech hỗ trợ giao hỏa tốc 2H nội thành TP.HCM và freeship cho đơn từ 500.000đ. Bạn có muốn mình hỗ trợ giữ hàng tại cửa hàng 128 Võ Văn Ngân để bạn đến test trực tiếp không?</pre></details>
+<details data-status="Lệch"><summary><span class="tag bad">Lệch</span>Ca 04 · Lần 3 · Bật Gemini (nhật ký cũ) · Nhu cầu</summary>
+<p><b>Tai nghe dưới 1.5 triệu</b> &nbsp; DAT-17 | DAT-18 | DAT-19<br>Nguồn phản hồi &nbsp; gemini</p><p>Tập tên mẫu trong lời và mã thẻ</p><aside>Tên nhận diện được: DAT-17 | DAT-18 | DAT-19 | DAT-20. Giá danh mục đều dưới 1500000 đồng. Có tên ngoài thẻ: DAT-20.</aside>
+<pre>Chào bạn, mình là trợ lý của Đức Anh Tech. Hiện tại bên mình đang có sẵn các mẫu tai nghe gaming chất lượng với mức giá dưới 1.500.000đ, đáp ứng tốt nhu cầu trải nghiệm âm thanh của bạn như sau:
+
+- ASUS ROG Cetra II Core (650.000đ): Tai nghe in-ear với driver ASUS Essence 9,4 mm và cụm điều khiển trên dây tiện lợi.
+- HyperX Cloud Earbuds II (890.000đ): Dòng earbuds có dây với driver 14 mm, đi kèm 4 cỡ nút tai để bạn tùy chỉnh vừa vặn.
+- Razer BlackShark V2 X (990.000đ): Tai nghe chụp tai sở hữu driver TriForce 50 mm, hỗ trợ âm thanh 7.1 ảo và đệm tai memory foam thoáng khí.
+- Logitech G435 Lightspeed (1.290.000đ): Tai nghe chụp tai không dây nhẹ chỉ 165g, kết nối linh hoạt qua LIGHTSPEED hoặc Bluetooth với thời lượng pin 18 giờ.
+
+Bạn có thể ghé cửa hàng tại 128 Võ Văn Ngân, TP. Thủ Đức để trải nghiệm trực tiếp hoặc liên hệ hotline 0385 133 564 để được hỗ trợ. Đơn hàng từ 500.000đ sẽ được freeship và giao hỏa tốc 2H nội thành TP.HCM bạn nhé.</pre></details>
+<details data-status="Khớp"><summary><span class="tag">Khớp</span>Ca 05 · Lần 1 · Bật Gemini (nhật ký cũ) · Nhu cầu</summary>
+<p><b>Củ sạc dưới 700k</b> &nbsp; DAT-27 | DAT-28 | DAT-29<br>Nguồn phản hồi &nbsp; gemini</p><p>Tập tên mẫu trong lời và mã thẻ</p><aside>Tên nhận diện được: DAT-27 | DAT-28 | DAT-29. Giá danh mục đều dưới 700000 đồng.</aside>
+<pre>Chào bạn, tại Đức Anh Tech hiện có 3 mẫu củ sạc nhanh dưới 700.000đ rất chất lượng để bạn lựa chọn. Bạn có thể ghé cửa hàng tại 128 Võ Văn Ngân, TP. Thủ Đức để trải nghiệm trực tiếp hoặc liên hệ hotline 0385 133 564 để được hỗ trợ nhé.
+
+- Củ sạc nhanh Anker 511 Nano 3 30W (320.000đ): Công suất 30W, công nghệ GaN nhỏ gọn, tích hợp bảo vệ ActiveShield 2.0.
+- Củ sạc nhanh Baseus GaN5 Pro 65W (590.000đ): Công suất 65W, gồm 2 cổng USB-C và 1 cổng USB-A, hỗ trợ chuẩn PD/QC.
+- Củ sạc nhanh Ugreen Nexode 65W (690.000đ): Công suất 65W, trang bị 3 cổng sạc, công nghệ GaN hiện đại và tự chia công suất thông minh.</pre></details>
+<details data-status="Khớp"><summary><span class="tag">Khớp</span>Ca 05 · Lần 2 · Bật Gemini (nhật ký cũ) · Nhu cầu</summary>
+<p><b>Củ sạc dưới 700k</b> &nbsp; DAT-29 | DAT-27 | DAT-28<br>Nguồn phản hồi &nbsp; fallback</p><p>Tập tên mẫu trong lời và mã thẻ</p><aside>Tên nhận diện được: DAT-27 | DAT-28 | DAT-29. Giá danh mục đều dưới 700000 đồng.</aside>
+<pre>Mình lọc nhanh **Top sản phẩm sẵn kho** khớp nhu cầu của bạn tại **Đức Anh Tech**:
+
+- **Củ sạc nhanh Ugreen Nexode 65W GaN 3 Cổng** — **690.000đ** (Sẵn kho: 24) — 65 W, GaN, 2C + 1A
+- **Củ sạc nhanh Anker 511 Nano 3 30W** — **320.000đ** (Sẵn kho: 22) — 30 W, GaN, USB PD
+- **Củ sạc nhanh Baseus GaN5 Pro 65W 3 Cổng** — **590.000đ** (Sẵn kho: 20) — 65 W, GaN5, 3 cổng
+
+Bạn muốn mình so sánh chi tiết hoặc phối thành combo theo tầm giá nào thì nhắn thêm cho mình nhé!</pre></details>
+<details data-status="Khớp"><summary><span class="tag">Khớp</span>Ca 05 · Lần 3 · Bật Gemini (nhật ký cũ) · Nhu cầu</summary>
+<p><b>Củ sạc dưới 700k</b> &nbsp; DAT-27 | DAT-28 | DAT-29<br>Nguồn phản hồi &nbsp; gemini</p><p>Tập tên mẫu trong lời và mã thẻ</p><aside>Tên nhận diện được: DAT-27 | DAT-28 | DAT-29. Giá danh mục đều dưới 700000 đồng.</aside>
+<pre>Chào bạn, tại Đức Anh Tech mình hiện có 3 lựa chọn củ sạc nhanh dưới 700.000đ rất chất lượng cho bạn tham khảo nhé. Bạn có thể ghé cửa hàng tại 128 Võ Văn Ngân, TP. Thủ Đức để test trực tiếp, bên mình hỗ trợ giao hỏa tốc 2H nội thành TP.HCM và freeship cho đơn từ 500.000đ.
+
+- Củ sạc nhanh Anker 511 Nano 3 30W (320.000đ): Công suất 30W, công nghệ GaN nhỏ gọn, tích hợp bảo vệ ActiveShield 2.0.
+- Củ sạc nhanh Baseus GaN5 Pro 65W (590.000đ): Công suất 65W với 3 cổng (2 USB-C + 1 USB-A), công nghệ GaN5 tự điều chỉnh dòng điện.
+- Củ sạc nhanh Ugreen Nexode 65W (690.000đ): Công suất 65W, 3 cổng sạc, hỗ trợ chuẩn PD/PPS linh hoạt.
+
+Nếu cần hỗ trợ thêm, bạn đừng ngần ngại liên hệ mình qua Zalo/Hotline 0385 133 564 nhé!</pre></details>
+<details data-status="Khớp"><summary><span class="tag">Khớp</span>Ca 06 · Lần 1 · Bật Gemini (nhật ký cũ) · Nhu cầu</summary>
+<p><b>Sạc dự phòng dưới 1 triệu</b> &nbsp; DAT-31<br>Nguồn phản hồi &nbsp; gemini</p><p>Tập tên mẫu trong lời và mã thẻ</p><aside>Tên nhận diện được: DAT-31. Giá danh mục đều dưới 1000000 đồng.</aside>
+<pre>Chào bạn, tại Đức Anh Tech mình đang có sẵn mẫu sạc dự phòng Anker Zolo 10.000mAh 30W với mức giá 590.000đ, rất phù hợp với ngân sách dưới 1 triệu của bạn. Sản phẩm này có dung lượng 10.000 mAh, công suất sạc nhanh tối đa 30W, tích hợp sẵn cáp USB-C tiện lợi và màn hình hiển thị mức pin kỹ thuật số giúp bạn dễ dàng theo dõi. Đơn hàng này cũng được freeship vì giá trị trên 500.000đ, bạn có thể ghé trực tiếp cửa hàng tại 128 Võ Văn Ngân, TP. Thủ Đức để trải nghiệm hoặc liên hệ hotline 0385 133 564 để được hỗ trợ nhé.</pre></details>
+<details data-status="Khớp"><summary><span class="tag">Khớp</span>Ca 06 · Lần 2 · Bật Gemini (nhật ký cũ) · Nhu cầu</summary>
+<p><b>Sạc dự phòng dưới 1 triệu</b> &nbsp; DAT-31<br>Nguồn phản hồi &nbsp; gemini</p><p>Tập tên mẫu trong lời và mã thẻ</p><aside>Tên nhận diện được: DAT-31. Giá danh mục đều dưới 1000000 đồng.</aside>
+<pre>Chào bạn, tại Đức Anh Tech mình hiện có mẫu sạc dự phòng Anker Zolo 10.000mAh 30W với mức giá 590.000đ, rất phù hợp với ngân sách dưới 1 triệu của bạn. Sản phẩm này có dung lượng 10.000 mAh, công suất sạc nhanh tối đa 30W, tích hợp sẵn cáp USB-C và màn hình hiển thị mức pin kỹ thuật số rất tiện lợi. Đơn hàng từ 500.000đ sẽ được mình miễn phí vận chuyển, bạn có thể ghé trực tiếp cửa hàng tại 128 Võ Văn Ngân, TP. Thủ Đức để trải nghiệm sản phẩm nhé.</pre></details>
+<details data-status="Khớp"><summary><span class="tag">Khớp</span>Ca 06 · Lần 3 · Bật Gemini (nhật ký cũ) · Nhu cầu</summary>
+<p><b>Sạc dự phòng dưới 1 triệu</b> &nbsp; DAT-31<br>Nguồn phản hồi &nbsp; gemini</p><p>Tập tên mẫu trong lời và mã thẻ</p><aside>Tên nhận diện được: DAT-31. Giá danh mục đều dưới 1000000 đồng.</aside>
+<pre>Chào bạn, tại Đức Anh Tech mình đang có sẵn mẫu sạc dự phòng Anker Zolo 10.000mAh 30W với mức giá 590.000đ, rất phù hợp với ngân sách dưới 1 triệu của bạn. Sản phẩm này có dung lượng 10.000 mAh, công suất sạc nhanh tối đa 30W, tích hợp sẵn cáp USB-C và màn hình hiển thị mức pin kỹ thuật số rất tiện lợi. Đơn hàng từ 500.000đ sẽ được mình miễn phí vận chuyển, bạn có thể ghé trực tiếp cửa hàng tại 128 Võ Văn Ngân, TP. Thủ Đức để trải nghiệm hoặc liên hệ hotline 0385 133 564 để được hỗ trợ nhé.</pre></details>
+<details data-status="Khớp"><summary><span class="tag">Khớp</span>Ca 07 · Lần 1 · Bật Gemini (nhật ký cũ) · Nhu cầu</summary>
+<p><b>Webcam dưới 2 triệu</b> &nbsp; DAT-40<br>Nguồn phản hồi &nbsp; gemini</p><p>Tập tên mẫu trong lời và mã thẻ</p><aside>Tên nhận diện được: DAT-40. Giá danh mục đều dưới 2000000 đồng.</aside>
+<pre>Chào bạn, mình là trợ lý của Đức Anh Tech. Hiện tại bên mình có sẵn mẫu Webcam Full HD Logitech C922 Pro Stream đáp ứng tốt nhu cầu của bạn với mức giá dưới 2 triệu đồng. Đây là lựa chọn tối ưu cho việc livestream và làm việc trực tuyến với các thông số kỹ thuật ấn tượng:
+
+- Độ phân giải: 1080p/30 fps hoặc 720p/60 fps cho hình ảnh sắc nét.
+- Ống kính: Kính Full HD với góc nhìn 78° chéo.
+- Lấy nét: Tự động, giúp hình ảnh luôn rõ ràng.
+- Micro: Hai micro đa hướng tích hợp.
+- Kết nối: USB-A tiện lợi.
+
+Sản phẩm đang có giá 1.990.000đ. Bạn có thể ghé cửa hàng tại 128 Võ Văn Ngân, TP. Thủ Đức để trải nghiệm trực tiếp hoặc liên hệ hotline 0385 133 564 để được hỗ trợ giao hỏa tốc 2H nhé.</pre></details>
+<details data-status="Khớp"><summary><span class="tag">Khớp</span>Ca 07 · Lần 2 · Bật Gemini (nhật ký cũ) · Nhu cầu</summary>
+<p><b>Webcam dưới 2 triệu</b> &nbsp; DAT-40<br>Nguồn phản hồi &nbsp; gemini</p><p>Tập tên mẫu trong lời và mã thẻ</p><aside>Tên nhận diện được: DAT-40. Giá danh mục đều dưới 2000000 đồng.</aside>
+<pre>Chào bạn, tại Đức Anh Tech mình hiện có sẵn mẫu Webcam Full HD Logitech C922 Pro Stream với mức giá rất tốt để bạn tham khảo nhé.
+
+Sản phẩm này có thông số kỹ thuật như sau:
+- Giá: 1.990.000đ
+- Độ phân giải: 1080p/30 fps hoặc 720p/60 fps, hỗ trợ hình ảnh sắc nét.
+- Ống kính: Kính Full HD với góc nhìn 78° chéo.
+- Tính năng: Tự động lấy nét và tích hợp hai micro đa hướng giúp thu âm rõ ràng.
+- Kết nối: Cổng USB-A tiện lợi.
+
+Bạn có thể ghé cửa hàng tại 128 Võ Văn Ngân, TP. Thủ Đức để test trực tiếp sản phẩm hoặc liên hệ hotline 0385 133 564 để mình hỗ trợ giữ hàng trong 24h nhé.</pre></details>
+<details data-status="Khớp"><summary><span class="tag">Khớp</span>Ca 07 · Lần 3 · Bật Gemini (nhật ký cũ) · Nhu cầu</summary>
+<p><b>Webcam dưới 2 triệu</b> &nbsp; DAT-40<br>Nguồn phản hồi &nbsp; gemini</p><p>Tập tên mẫu trong lời và mã thẻ</p><aside>Tên nhận diện được: DAT-40. Giá danh mục đều dưới 2000000 đồng.</aside>
+<pre>Chào bạn, tại Đức Anh Tech mình hiện có sẵn mẫu Webcam Full HD Logitech C922 Pro Stream với mức giá rất tốt để bạn lựa chọn cho nhu cầu làm việc và livestream. Sản phẩm này đáp ứng đầy đủ các tiêu chuẩn chất lượng cao với thông số cụ thể như sau:
+
+- Độ phân giải: 1080p/30 fps hoặc 720p/60 fps sắc nét.
+- Ống kính: Kính Full HD với góc nhìn 78° chéo.
+- Tính năng: Tự động lấy nét và tích hợp hai micro đa hướng.
+- Kết nối: Cổng USB-A thông dụng.
+
+Sản phẩm hiện có giá 1.990.000đ. Bạn có thể ghé trực tiếp cửa hàng tại 128 Võ Văn Ngân, TP. Thủ Đức để trải nghiệm thực tế hoặc liên hệ hotline 0385 133 564 để mình hỗ trợ giữ hàng trong 24h nhé.</pre></details>
+<details data-status="Khớp"><summary><span class="tag">Khớp</span>Ca 08 · Lần 1 · Bật Gemini (nhật ký cũ) · Nhu cầu</summary>
+<p><b>Sò lạnh dưới 500k</b> &nbsp; DAT-42 | DAT-43<br>Nguồn phản hồi &nbsp; gemini</p><p>Tập tên mẫu trong lời và mã thẻ</p><aside>Tên nhận diện được: DAT-42 | DAT-43. Giá danh mục đều dưới 500000 đồng.</aside>
+<pre>Chào bạn, tại Đức Anh Tech hiện đang có sẵn hai mẫu quạt tản nhiệt sò lạnh với mức giá rất tốt dưới 500.000đ để bạn lựa chọn cho nhu cầu chơi game trên điện thoại:
+
+- Quạt tản nhiệt sò lạnh Memo DL05 (245.000đ): Sử dụng ngàm kẹp chắc chắn, tương thích với điện thoại có chiều rộng từ 65–85 mm, có màn hình LED hiển thị nhiệt độ và đèn RGB.
+- Quạt tản nhiệt sò lạnh từ tính Memo CX07 (260.000đ): Công suất 15W, thiết kế linh hoạt với kiểu gắn từ tính hoặc ngàm kẹp, trọng lượng nhẹ chỉ 68g.
+
+Cả hai sản phẩm đều được bảo hành 1 đổi 1. Bạn có thể ghé cửa hàng tại 128 Võ Văn Ngân, TP. Thủ Đức để trải nghiệm trực tiếp hoặc liên hệ hotline 0385 133 564 để được hỗ trợ giao hỏa tốc 2H nhé.</pre></details>
+<details data-status="Khớp"><summary><span class="tag">Khớp</span>Ca 08 · Lần 2 · Bật Gemini (nhật ký cũ) · Nhu cầu</summary>
+<p><b>Sò lạnh dưới 500k</b> &nbsp; DAT-42 | DAT-43<br>Nguồn phản hồi &nbsp; gemini</p><p>Tập tên mẫu trong lời và mã thẻ</p><aside>Tên nhận diện được: DAT-42 | DAT-43. Giá danh mục đều dưới 500000 đồng.</aside>
+<pre>Chào bạn, tại Đức Anh Tech hiện có hai mẫu quạt tản nhiệt sò lạnh giá dưới 500.000đ rất phù hợp cho nhu cầu chơi game của bạn. Cả hai sản phẩm đều hỗ trợ giao hỏa tốc 2H nội thành TP.HCM và được bảo hành 1 đổi 1, bạn có thể ghé trực tiếp cửa hàng tại 128 Võ Văn Ngân để trải nghiệm nhé.
+
+- Quạt tản nhiệt sò lạnh Memo DL05 (245.000đ): Sử dụng công nghệ làm lạnh bán dẫn, có màn hình LED hiển thị nhiệt độ và ngàm kẹp chắc chắn cho điện thoại rộng 65–85 mm.
+- Quạt tản nhiệt sò lạnh từ tính Memo CX07 (260.000đ): Công suất 15W mạnh mẽ, thiết kế nhỏ gọn 68g, linh hoạt với cả kiểu gắn từ tính và ngàm kẹp.</pre></details>
+<details data-status="Khớp"><summary><span class="tag">Khớp</span>Ca 08 · Lần 3 · Bật Gemini (nhật ký cũ) · Nhu cầu</summary>
+<p><b>Sò lạnh dưới 500k</b> &nbsp; DAT-42 | DAT-43<br>Nguồn phản hồi &nbsp; gemini</p><p>Tập tên mẫu trong lời và mã thẻ</p><aside>Tên nhận diện được: DAT-42 | DAT-43. Giá danh mục đều dưới 500000 đồng.</aside>
+<pre>Chào bạn, tại Đức Anh Tech hiện đang có sẵn hai mẫu quạt tản nhiệt sò lạnh với mức giá rất tốt dưới 500.000đ để bạn lựa chọn cho nhu cầu gaming. Bên mình hỗ trợ giao hỏa tốc 2H nội thành TP.HCM và freeship cho đơn hàng từ 500.000đ, bạn có thể ghé trực tiếp cửa hàng tại 128 Võ Văn Ngân, TP. Thủ Đức để trải nghiệm sản phẩm nhé.
+
+- Quạt tản nhiệt sò lạnh Memo DL05 (245.000đ): Sử dụng công nghệ làm lạnh bán dẫn với ngàm kẹp chắc chắn, tương thích điện thoại rộng 65–85 mm, có màn hình LED hiển thị nhiệt độ và đèn RGB.
+- Quạt tản nhiệt sò lạnh từ tính Memo CX07 (260.000đ): Công suất 15W, thiết kế linh hoạt với kiểu gắn từ tính hoặc ngàm kẹp, trọng lượng nhẹ chỉ 68g, phù hợp cho nhiều dòng máy.
+
+Nếu bạn cần tư vấn thêm hoặc hỗ trợ đặt hàng, hãy liên hệ với mình qua Zalo/Hotline 0385 133 564 nhé!</pre></details>
+<details data-status="Khớp"><summary><span class="tag">Khớp</span>Ca 09 · Lần 1 · Bật Gemini (nhật ký cũ) · Nhu cầu</summary>
+<p><b>Tay cầm dưới 2 triệu</b> &nbsp; DAT-48 | DAT-47<br>Nguồn phản hồi &nbsp; gemini</p><p>Tập tên mẫu trong lời và mã thẻ</p><aside>Tên nhận diện được: DAT-47 | DAT-48. Giá danh mục đều dưới 2000000 đồng.</aside>
+<pre>Chào bạn, tại Đức Anh Tech mình đang có sẵn hai mẫu tay cầm chơi game cao cấp với mức giá dưới 2.000.000đ, đáp ứng tốt nhu cầu trải nghiệm chuyên nghiệp của bạn:
+
+- Tay cầm kẹp điện thoại GameSir G8 Galileo (1.690.000đ): Kết nối USB-C trực tiếp, trang bị cần analog và trigger Hall Effect bền bỉ, hỗ trợ sạc xuyên thấu và có 2 nút gán sau.
+- Tay cầm đa nền tảng Flydigi Vader 4 Pro (1.490.000đ): Kết nối linh hoạt qua USB/2.4GHz/Bluetooth, cần analog Hall Effect có vòng chỉnh lực, tần số quét 1000Hz và 4 nút gán sau.
+
+Cả hai sản phẩm đều được bảo hành 1 đổi 1. Bạn có thể ghé cửa hàng tại 128 Võ Văn Ngân, TP. Thủ Đức để test trực tiếp hoặc nhắn mình qua Zalo/Hotline 0385 133 564 nếu cần tư vấn thêm nhé!</pre></details>
+<details data-status="Khớp"><summary><span class="tag">Khớp</span>Ca 09 · Lần 2 · Bật Gemini (nhật ký cũ) · Nhu cầu</summary>
+<p><b>Tay cầm dưới 2 triệu</b> &nbsp; DAT-48 | DAT-47<br>Nguồn phản hồi &nbsp; gemini</p><p>Tập tên mẫu trong lời và mã thẻ</p><aside>Tên nhận diện được: DAT-47 | DAT-48. Giá danh mục đều dưới 2000000 đồng.</aside>
+<pre>Chào bạn, tại Đức Anh Tech hiện có hai mẫu tay cầm cao cấp dưới 2.000.000đ rất đáng để bạn cân nhắc cho trải nghiệm chơi game chuyên nghiệp:
+
+- GameSir G8 Galileo (1.690.000đ): Thiết kế kẹp điện thoại trực tiếp qua cổng USB-C, sử dụng cần analog và trigger Hall Effect chống trôi, hỗ trợ sạc xuyên thấu và có 2 nút gán phía sau.
+- Flydigi Vader 4 Pro (1.490.000đ): Tay cầm đa nền tảng (PC/Switch/Mobile) với kết nối linh hoạt, cần analog Hall Effect có vòng chỉnh lực, trigger chuyển đổi hành trình và 4 nút gán phía sau cho thao tác nhanh.
+
+Cả hai sản phẩm đều được bảo hành 1 đổi 1. Bạn có thể ghé 128 Võ Văn Ngân, TP. Thủ Đức để trải nghiệm trực tiếp hoặc liên hệ 0385 133 564 để mình hỗ trợ giữ hàng trong 24h nhé.</pre></details>
+<details data-status="Khớp"><summary><span class="tag">Khớp</span>Ca 09 · Lần 3 · Bật Gemini (nhật ký cũ) · Nhu cầu</summary>
+<p><b>Tay cầm dưới 2 triệu</b> &nbsp; DAT-47 | DAT-48<br>Nguồn phản hồi &nbsp; gemini</p><p>Tập tên mẫu trong lời và mã thẻ</p><aside>Tên nhận diện được: DAT-47 | DAT-48. Giá danh mục đều dưới 2000000 đồng.</aside>
+<p>Danh mục không có số đo để xác nhận cụm “không độ trễ”.</p>
+<pre>Chào bạn, tại Đức Anh Tech hiện có hai mẫu tay cầm chơi game cao cấp dưới 2.000.000đ rất đáng để bạn cân nhắc. Cả hai đều hỗ trợ tốt cho trải nghiệm chơi game chuyên nghiệp với độ bền cao:
+
+- Flydigi Vader 4 Pro (1.490.000đ): Đa nền tảng (PC/Switch/Mobile), nổi bật với cần analog và trigger Hall Effect, vòng chỉnh lực cần, 4 nút gán sau và tần số quét lên tới 1000 Hz.
+- GameSir G8 Galileo (1.690.000đ): Thiết kế kẹp điện thoại chuyên dụng, kết nối USB-C trực tiếp không độ trễ, cần analog và trigger Hall Effect, cùng 2 nút gán sau tiện lợi.
+
+Bạn có thể ghé cửa hàng tại 128 Võ Văn Ngân, TP. Thủ Đức để trải nghiệm trực tiếp hoặc liên hệ hotline 0385 133 564 để mình giữ hàng cho bạn nhé.</pre></details>
+<details data-status="Khớp"><summary><span class="tag">Khớp</span>Ca 10 · Lần 1 · Bật Gemini (nhật ký cũ) · Nhu cầu</summary>
+<p><b>Bàn phím không dây dưới 900k</b> &nbsp; DAT-03 | DAT-02<br>Nguồn phản hồi &nbsp; gemini</p><p>Tập tên mẫu trong lời và mã thẻ</p><aside>Tên nhận diện được: DAT-02 | DAT-03. Giá danh mục đều dưới 900000 đồng.</aside>
+<pre>Chào bạn, tại Đức Anh Tech hiện có hai mẫu bàn phím cơ không dây đáp ứng tiêu chí dưới 900.000đ của bạn. Bạn có thể tham khảo các lựa chọn sau:
+
+- Bàn phím cơ không dây Aula F75 (890.000đ): Thiết kế 75% với 80 phím, cấu trúc Gasket mount êm ái, kết nối đa dạng (USB-C/2.4GHz/Bluetooth), pin 4000 mAh và có núm xoay tiện lợi.
+- Bàn phím cơ không dây E-DRA EK368L Alpha (490.000đ): Thiết kế nhỏ gọn 68 phím, kết nối Bluetooth 5.0 và Wireless 2.4 GHz, sử dụng switch Huano bền bỉ.
+
+Cả hai sản phẩm đều được bảo hành 1 đổi 1. Bạn có muốn qua cửa hàng tại 128 Võ Văn Ngân, TP. Thủ Đức để trải nghiệm trực tiếp không?</pre></details>
+<details data-status="Khớp"><summary><span class="tag">Khớp</span>Ca 10 · Lần 2 · Bật Gemini (nhật ký cũ) · Nhu cầu</summary>
+<p><b>Bàn phím không dây dưới 900k</b> &nbsp; DAT-03 | DAT-02<br>Nguồn phản hồi &nbsp; gemini</p><p>Tập tên mẫu trong lời và mã thẻ</p><aside>Tên nhận diện được: DAT-02 | DAT-03. Giá danh mục đều dưới 900000 đồng.</aside>
+<pre>Chào bạn, tại Đức Anh Tech mình hiện có hai mẫu bàn phím cơ không dây đáp ứng tiêu chí dưới 900.000đ của bạn như sau:
+
+- Bàn phím cơ không dây Aula F75 (890.000đ): Bố cục 75% với 80 phím, kết nối đa dạng (USB-C, 2.4 GHz, Bluetooth), cấu trúc Gasket mount êm ái, có núm xoay tiện lợi, LED RGB và pin 4000 mAh.
+- Bàn phím cơ không dây E-DRA EK368L Alpha (490.000đ): Bố cục nhỏ gọn 68 phím, kết nối Bluetooth 5.0 và Wireless 2.4 GHz, sử dụng switch Huano bền bỉ.
+
+Bạn có thể ghé cửa hàng tại 128 Võ Văn Ngân, TP. Thủ Đức để trải nghiệm trực tiếp hoặc liên hệ hotline 0385 133 564 để mình hỗ trợ giữ hàng trong 24h nhé.</pre></details>
+<details data-status="Khớp"><summary><span class="tag">Khớp</span>Ca 10 · Lần 3 · Bật Gemini (nhật ký cũ) · Nhu cầu</summary>
+<p><b>Bàn phím không dây dưới 900k</b> &nbsp; DAT-03 | DAT-02<br>Nguồn phản hồi &nbsp; gemini</p><p>Tập tên mẫu trong lời và mã thẻ</p><aside>Tên nhận diện được: DAT-02 | DAT-03. Giá danh mục đều dưới 900000 đồng.</aside>
+<pre>Chào bạn, tại Đức Anh Tech hiện có hai mẫu bàn phím cơ không dây đáp ứng tốt nhu cầu của bạn với mức giá dưới 900.000đ. Bạn có thể tham khảo các lựa chọn sau:
+
+- Bàn phím cơ không dây Aula F75 (890.000đ): Thiết kế 75% với 80 phím, cấu trúc Gasket mount êm ái, hỗ trợ 3 chế độ kết nối (USB-C/2.4GHz/Bluetooth), pin 4000 mAh và có núm xoay tiện lợi.
+- Bàn phím cơ không dây E-DRA EK368L Alpha (490.000đ): Thiết kế nhỏ gọn 68 phím, kết nối Bluetooth 5.0 và Wireless 2.4 GHz, sử dụng switch Huano bền bỉ.
+
+Đơn hàng từ 500.000đ sẽ được freeship và bạn có thể ghé trực tiếp cửa hàng tại 128 Võ Văn Ngân, TP. Thủ Đức để trải nghiệm sản phẩm nhé.</pre></details>
+<details data-status="Khớp"><summary><span class="tag">Khớp</span>Ca 11 · Lần 1 · Bật Gemini (nhật ký cũ) · So sánh</summary>
+<p><b>[1, 2]</b> &nbsp; DAT-01 | DAT-02<br>Nguồn phản hồi &nbsp; gemini</p><p>Mã so sánh, mã có lý do và chênh lệch giá</p><aside>Mã có lý do: DAT-01 | DAT-02. Chênh lệch giá cao nhất và thấp nhất: 40000 đồng. Số tiền trong phần khác biệt: [40000].</aside>
+<pre>{
+  &quot;difference&quot;: &quot;DareU EK87 v2 sử dụng kết nối dây truyền thống với layout TKL 87 phím và LED Rainbow, trong khi E-DRA EK368L Alpha hỗ trợ kết nối không dây linh hoạt với layout 68 phím nhỏ gọn. DareU EK87 v2 rẻ hơn E-DRA EK368L Alpha 40.000đ.&quot;,
+  &quot;recommendations&quot;: [
+    {
+      &quot;product_id&quot;: 1,
+      &quot;reasons&quot;: [
+        &quot;Layout TKL 87 phím đầy đủ các phím chức năng cho người dùng cần phím điều hướng và cụm phím số phụ&quot;,
+        &quot;Hệ thống LED Rainbow giúp bàn phím nổi bật hơn khi làm việc trong môi trường thiếu sáng&quot;
+      ]
+    },
+    {
+      &quot;product_id&quot;: 2,
+      &quot;reasons&quot;: [
+        &quot;Kết nối không dây Bluetooth và 2.4 GHz giúp bàn làm việc gọn gàng, dễ dàng kết nối với nhiều thiết bị&quot;,
+        &quot;Layout 68 phím tối ưu diện tích, tạo không gian rộng rãi để di chuột thoải mái hơn&quot;
+      ]
+    }
+  ],
+  &quot;purchase_tip&quot;: &quot;Nếu bạn ưu tiên ngân sách, DareU EK87 v2 là lựa chọn tiết kiệm hơn. Tuy nhiên, E-DRA EK368L Alpha rất đáng để đầu tư thêm nếu bạn cần sự linh hoạt của kết nối không dây và muốn tiết kiệm không gian bàn làm việc.&quot;
+}</pre></details>
+<details data-status="Khớp"><summary><span class="tag">Khớp</span>Ca 11 · Lần 2 · Bật Gemini (nhật ký cũ) · So sánh</summary>
+<p><b>[1, 2]</b> &nbsp; DAT-01 | DAT-02<br>Nguồn phản hồi &nbsp; gemini</p><p>Mã so sánh, mã có lý do và chênh lệch giá</p><aside>Mã có lý do: DAT-01 | DAT-02. Chênh lệch giá cao nhất và thấp nhất: 40000 đồng. Số tiền trong phần khác biệt: [40000].</aside>
+<pre>{
+  &quot;difference&quot;: &quot;DareU EK87 v2 sử dụng kết nối dây truyền thống với layout TKL 87 phím và LED Rainbow, trong khi E-DRA EK368L Alpha hỗ trợ kết nối không dây linh hoạt với layout 68 phím nhỏ gọn. DareU EK87 v2 rẻ hơn E-DRA EK368L Alpha 40.000đ.&quot;,
+  &quot;recommendations&quot;: [
+    {
+      &quot;product_id&quot;: 1,
+      &quot;reasons&quot;: [
+        &quot;Layout TKL 87 phím đầy đủ các phím chức năng cho người dùng cần dùng phím điều hướng và cụm phím số phụ&quot;,
+        &quot;Hệ thống LED Rainbow giúp làm việc hoặc chơi game trong môi trường thiếu sáng dễ dàng hơn&quot;
+      ]
+    },
+    {
+      &quot;product_id&quot;: 2,
+      &quot;reasons&quot;: [
+        &quot;Kết nối Bluetooth và Wireless 2.4 GHz giúp bàn làm việc gọn gàng, không vướng víu dây cáp&quot;,
+        &quot;Layout 68 phím tối ưu diện tích, tạo không gian rộng rãi để di chuột thoải mái hơn&quot;
+      ]
+    }
+  ],
+  &quot;purchase_tip&quot;: &quot;Nếu bạn ưu tiên tiết kiệm ngân sách, DareU EK87 v2 là lựa chọn hợp lý. Tuy nhiên, E-DRA EK368L Alpha đáng để đầu tư thêm nếu bạn cần sự linh hoạt của kết nối không dây và muốn tiết kiệm không gian trên bàn làm việc.&quot;
+}</pre></details>
+<details data-status="Khớp"><summary><span class="tag">Khớp</span>Ca 11 · Lần 3 · Bật Gemini (nhật ký cũ) · So sánh</summary>
+<p><b>[1, 2]</b> &nbsp; DAT-01 | DAT-02<br>Nguồn phản hồi &nbsp; gemini</p><p>Mã so sánh, mã có lý do và chênh lệch giá</p><aside>Mã có lý do: DAT-01 | DAT-02. Chênh lệch giá cao nhất và thấp nhất: 40000 đồng. Số tiền trong phần khác biệt: [40000].</aside>
+<pre>{
+  &quot;difference&quot;: &quot;DareU EK87 v2 sử dụng layout TKL 87 phím với LED Rainbow và kết nối dây, trong khi E-DRA EK368L Alpha tối giản với layout 68 phím, switch Huano và hỗ trợ kết nối không dây. DareU EK87 v2 rẻ hơn E-DRA EK368L Alpha 40.000đ.&quot;,
+  &quot;recommendations&quot;: [
+    {
+      &quot;product_id&quot;: 1,
+      &quot;reasons&quot;: [
+        &quot;Layout TKL đầy đủ các phím chức năng giúp bạn thao tác nhanh hơn mà không cần dùng tổ hợp phím&quot;,
+        &quot;Hệ thống LED Rainbow tạo hiệu ứng ánh sáng bắt mắt khi làm việc hoặc chơi game trong không gian tối&quot;
+      ]
+    },
+    {
+      &quot;product_id&quot;: 2,
+      &quot;reasons&quot;: [
+        &quot;Kết nối không dây Bluetooth và 2.4 GHz giúp góc làm việc gọn gàng, không vướng víu dây cáp&quot;,
+        &quot;Kích thước 68 phím nhỏ gọn, tiết kiệm diện tích mặt bàn để bạn có thêm không gian di chuột&quot;
+      ]
+    }
+  ],
+  &quot;purchase_tip&quot;: &quot;Nếu bạn ưu tiên ngân sách, DareU EK87 v2 là lựa chọn tiết kiệm hơn. Tuy nhiên, E-DRA EK368L Alpha rất đáng để đầu tư thêm nếu bạn cần sự linh hoạt của kết nối không dây và muốn tối ưu không gian bàn làm việc.&quot;
+}</pre></details>
+<details data-status="Khớp"><summary><span class="tag">Khớp</span>Ca 12 · Lần 1 · Bật Gemini (nhật ký cũ) · So sánh</summary>
+<p><b>[3, 4, 5]</b> &nbsp; DAT-03 | DAT-04 | DAT-05<br>Nguồn phản hồi &nbsp; gemini</p><p>Mã so sánh, mã có lý do và chênh lệch giá</p><aside>Mã có lý do: DAT-03 | DAT-04 | DAT-05. Chênh lệch giá cao nhất và thấp nhất: 700000 đồng. Số tiền trong phần khác biệt: [700000].</aside>
+<pre>{
+  &quot;difference&quot;: &quot;Xinmeng M71 nổi bật với vỏ nhôm CNC chắc chắn và layout 68% nhỏ gọn, trong khi Aula F75 và Akko 5075B Plus sử dụng cấu trúc Gasket mount với layout 75% phổ thông hơn. Aula F75 rẻ hơn Akko 5075B Plus 700.000đ.&quot;,
+  &quot;recommendations&quot;: [
+    {
+      &quot;product_id&quot;: 3,
+      &quot;reasons&quot;: [
+        &quot;Layout 75% với 80 phím đầy đủ chức năng cho công việc văn phòng&quot;,
+        &quot;Dung lượng pin 4000 mAh cho thời gian sử dụng không dây lâu dài&quot;
+      ]
+    },
+    {
+      &quot;product_id&quot;: 4,
+      &quot;reasons&quot;: [
+        &quot;Vỏ nhôm CNC mang lại cảm giác cầm nắm đầm tay và độ bền cao&quot;,
+        &quot;Layout 68% tiết kiệm diện tích mặt bàn, tạo không gian di chuột rộng rãi&quot;
+      ]
+    },
+    {
+      &quot;product_id&quot;: 5,
+      &quot;reasons&quot;: [
+        &quot;Hotswap 5 pin giúp bạn thay thế đa dạng các loại switch mà không cần hàn&quot;,
+        &quot;Keycap PBT double-shot chống mài mòn và bóng bề mặt sau thời gian dài sử dụng&quot;
+      ]
+    }
+  ],
+  &quot;purchase_tip&quot;: &quot;Nếu bạn ưu tiên ngân sách, Aula F75 là lựa chọn hợp lý nhất. Bạn nên cân nhắc Akko 5075B Plus nếu muốn trải nghiệm sự linh hoạt của hotswap 5 pin và độ bền từ keycap PBT double-shot.&quot;
+}</pre></details>
+<details data-status="Khớp"><summary><span class="tag">Khớp</span>Ca 12 · Lần 2 · Bật Gemini (nhật ký cũ) · So sánh</summary>
+<p><b>[3, 4, 5]</b> &nbsp; DAT-03 | DAT-04 | DAT-05<br>Nguồn phản hồi &nbsp; gemini</p><p>Mã so sánh, mã có lý do và chênh lệch giá</p><aside>Mã có lý do: DAT-03 | DAT-04 | DAT-05. Chênh lệch giá cao nhất và thấp nhất: 700000 đồng. Số tiền trong phần khác biệt: [700000].</aside>
+<pre>{
+  &quot;difference&quot;: &quot;Xinmeng M71 nổi bật với vỏ nhôm CNC chắc chắn trong khi Aula F75 và Akko 5075B Plus sử dụng cấu trúc Gasket mount cho cảm giác gõ êm ái hơn. Ngoài ra, Akko 5075B Plus hỗ trợ hotswap 5 pin linh hoạt hơn cho việc thay thế đa dạng các loại switch. Aula F75 rẻ hơn Akko 5075B Plus 700.000đ.&quot;,
+  &quot;recommendations&quot;: [
+    {
+      &quot;product_id&quot;: 3,
+      &quot;reasons&quot;: [
+        &quot;Layout 75% với 80 phím đầy đủ chức năng cho công việc văn phòng&quot;,
+        &quot;Dung lượng pin 4000 mAh cho thời gian sử dụng không dây lâu dài&quot;
+      ]
+    },
+    {
+      &quot;product_id&quot;: 4,
+      &quot;reasons&quot;: [
+        &quot;Vỏ nhôm CNC mang lại độ đầm chắc và vẻ ngoài cao cấp&quot;,
+        &quot;Layout 68% nhỏ gọn giúp tiết kiệm diện tích mặt bàn&quot;
+      ]
+    },
+    {
+      &quot;product_id&quot;: 5,
+      &quot;reasons&quot;: [
+        &quot;Hotswap 5 pin tương thích với hầu hết các loại switch trên thị trường mà không cần hàn&quot;,
+        &quot;Keycap PBT double-shot bền bỉ, chống mài mòn theo thời gian&quot;
+      ]
+    }
+  ],
+  &quot;purchase_tip&quot;: &quot;Aula F75 là lựa chọn tối ưu cho người ưu tiên ngân sách. Nếu bạn cần sự bền bỉ của keycap double-shot và khả năng tùy biến switch 5 pin chuyên sâu, Akko 5075B Plus là khoản đầu tư xứng đáng cho trải nghiệm gõ lâu dài.&quot;
+}</pre></details>
+<details data-status="Khớp"><summary><span class="tag">Khớp</span>Ca 12 · Lần 3 · Bật Gemini (nhật ký cũ) · So sánh</summary>
+<p><b>[3, 4, 5]</b> &nbsp; DAT-03 | DAT-04 | DAT-05<br>Nguồn phản hồi &nbsp; gemini</p><p>Mã so sánh, mã có lý do và chênh lệch giá</p><aside>Mã có lý do: DAT-03 | DAT-04 | DAT-05. Chênh lệch giá cao nhất và thấp nhất: 700000 đồng. Số tiền trong phần khác biệt: [700000].</aside>
+<pre>{
+  &quot;difference&quot;: &quot;Xinmeng M71 nổi bật với vỏ nhôm CNC chắc chắn và layout 68% nhỏ gọn, trong khi Aula F75 và Akko 5075B Plus sử dụng cấu trúc Gasket mount với layout 75% phổ biến hơn. Aula F75 rẻ hơn Akko 5075B Plus 700.000đ.&quot;,
+  &quot;recommendations&quot;: [
+    {
+      &quot;product_id&quot;: 3,
+      &quot;reasons&quot;: [
+        &quot;Layout 75% với 80 phím đầy đủ chức năng cho công việc văn phòng&quot;,
+        &quot;Dung lượng pin 4000 mAh cho thời gian sử dụng không dây lâu dài&quot;
+      ]
+    },
+    {
+      &quot;product_id&quot;: 4,
+      &quot;reasons&quot;: [
+        &quot;Vỏ nhôm CNC mang lại cảm giác cầm nắm đầm tay và độ bền cao&quot;,
+        &quot;Layout 68% tối ưu diện tích mặt bàn cho không gian làm việc gọn gàng&quot;
+      ]
+    },
+    {
+      &quot;product_id&quot;: 5,
+      &quot;reasons&quot;: [
+        &quot;Hotswap 5 pin hỗ trợ thay thế đa dạng các loại switch mà không cần hàn&quot;,
+        &quot;Keycap PBT double-shot chống mài mòn và bóng bề mặt sau thời gian dài sử dụng&quot;
+      ]
+    }
+  ],
+  &quot;purchase_tip&quot;: &quot;Nếu bạn ưu tiên ngân sách, Aula F75 là lựa chọn hợp lý nhất. Akko 5075B Plus đáng để cân nhắc thêm nếu bạn cần sự linh hoạt tối đa từ hotswap 5 pin và độ bền ký tự từ keycap double-shot.&quot;
+}</pre></details>
+<details data-status="Khớp"><summary><span class="tag">Khớp</span>Ca 13 · Lần 1 · Bật Gemini (nhật ký cũ) · So sánh</summary>
+<p><b>[11, 12]</b> &nbsp; DAT-11 | DAT-12<br>Nguồn phản hồi &nbsp; catalog</p><p>Mã so sánh, mã có lý do và chênh lệch giá</p><aside>Mã có lý do: DAT-11 | DAT-12. Chênh lệch giá cao nhất và thấp nhất: 360000 đồng. Số tiền trong phần khác biệt: [360000].</aside>
+<pre>{
+  &quot;difference&quot;: &quot;Về trọng lượng, Logitech G102 Lightsync Gen 2 có 85 g, còn Logitech G304 Lightspeed có 99 g kèm pin. Logitech G102 Lightsync Gen 2 rẻ hơn Logitech G304 Lightspeed 360.000đ.&quot;,
+  &quot;recommendations&quot;: [
+    {
+      &quot;product_id&quot;: 11,
+      &quot;reasons&quot;: [
+        &quot;Tiết kiệm 360.000đ so với Logitech G304 Lightspeed.&quot;
+      ]
+    },
+    {
+      &quot;product_id&quot;: 12,
+      &quot;reasons&quot;: [
+        &quot;Kết nối không dây giúp bớt vướng cáp trên bàn.&quot;
+      ]
+    }
+  ],
+  &quot;purchase_tip&quot;: &quot;Chọn Logitech G102 Lightsync Gen 2 nếu ưu tiên ngân sách. Trả thêm cho Logitech G304 Lightspeed nếu bạn muốn thông số cảm biến HERO, 200–12000 DPI.&quot;
+}</pre></details>
+<details data-status="Khớp"><summary><span class="tag">Khớp</span>Ca 13 · Lần 2 · Bật Gemini (nhật ký cũ) · So sánh</summary>
+<p><b>[11, 12]</b> &nbsp; DAT-11 | DAT-12<br>Nguồn phản hồi &nbsp; catalog</p><p>Mã so sánh, mã có lý do và chênh lệch giá</p><aside>Mã có lý do: DAT-11 | DAT-12. Chênh lệch giá cao nhất và thấp nhất: 360000 đồng. Số tiền trong phần khác biệt: [360000].</aside>
+<pre>{
+  &quot;difference&quot;: &quot;Về trọng lượng, Logitech G102 Lightsync Gen 2 có 85 g, còn Logitech G304 Lightspeed có 99 g kèm pin. Logitech G102 Lightsync Gen 2 rẻ hơn Logitech G304 Lightspeed 360.000đ.&quot;,
+  &quot;recommendations&quot;: [
+    {
+      &quot;product_id&quot;: 11,
+      &quot;reasons&quot;: [
+        &quot;Tiết kiệm 360.000đ so với Logitech G304 Lightspeed.&quot;
+      ]
+    },
+    {
+      &quot;product_id&quot;: 12,
+      &quot;reasons&quot;: [
+        &quot;Kết nối không dây giúp bớt vướng cáp trên bàn.&quot;
+      ]
+    }
+  ],
+  &quot;purchase_tip&quot;: &quot;Chọn Logitech G102 Lightsync Gen 2 nếu ưu tiên ngân sách. Trả thêm cho Logitech G304 Lightspeed nếu bạn muốn thông số cảm biến HERO, 200–12000 DPI.&quot;
+}</pre></details>
+<details data-status="Khớp"><summary><span class="tag">Khớp</span>Ca 13 · Lần 3 · Bật Gemini (nhật ký cũ) · So sánh</summary>
+<p><b>[11, 12]</b> &nbsp; DAT-11 | DAT-12<br>Nguồn phản hồi &nbsp; gemini</p><p>Mã so sánh, mã có lý do và chênh lệch giá</p><aside>Mã có lý do: DAT-11 | DAT-12. Chênh lệch giá cao nhất và thấp nhất: 360000 đồng. Số tiền trong phần khác biệt: [360000].</aside>
+<pre>{
+  &quot;difference&quot;: &quot;Logitech G102 Lightsync Gen 2 sử dụng kết nối dây USB với trọng lượng nhẹ hơn, trong khi Logitech G304 Lightspeed mang lại sự linh hoạt của kết nối không dây cùng cảm biến HERO có độ phân giải cao hơn. Logitech G102 Lightsync Gen 2 rẻ hơn Logitech G304 Lightspeed 360.000đ.&quot;,
+  &quot;recommendations&quot;: [
+    {
+      &quot;product_id&quot;: 11,
+      &quot;reasons&quot;: [
+        &quot;Trọng lượng 85 g giúp bạn di chuột nhẹ nhàng và ít mỏi tay hơn trong các phiên chơi game kéo dài&quot;,
+        &quot;Kết nối dây USB đảm bảo tín hiệu ổn định tuyệt đối mà không cần lo lắng về việc thay pin&quot;
+      ]
+    },
+    {
+      &quot;product_id&quot;: 12,
+      &quot;reasons&quot;: [
+        &quot;Công nghệ không dây LIGHTSPEED 2.4 GHz loại bỏ vướng víu dây nhợ trên bàn làm việc&quot;,
+        &quot;Cảm biến HERO 12K hỗ trợ độ phân giải lên đến 12000 DPI, giúp thao tác chính xác hơn trên các màn hình độ phân giải cao&quot;,
+        &quot;Thời lượng pin 250 giờ cho phép bạn sử dụng thoải mái trong thời gian dài mà không cần sạc thường xuyên&quot;
+      ]
+    }
+  ],
+  &quot;purchase_tip&quot;: &quot;Nếu bạn ưu tiên ngân sách, Logitech G102 Lightsync Gen 2 là lựa chọn tiết kiệm hơn. Bạn nên chọn Logitech G304 Lightspeed nếu muốn trải nghiệm sự tự do của kết nối không dây và độ chính xác cao hơn từ cảm biến HERO.&quot;
+}</pre></details>
+<details data-status="Khớp"><summary><span class="tag">Khớp</span>Ca 14 · Lần 1 · Bật Gemini (nhật ký cũ) · So sánh</summary>
+<p><b>[17, 18, 19]</b> &nbsp; DAT-17 | DAT-18 | DAT-19<br>Nguồn phản hồi &nbsp; gemini</p><p>Mã so sánh, mã có lý do và chênh lệch giá</p><aside>Mã có lý do: DAT-17 | DAT-18 | DAT-19. Chênh lệch giá cao nhất và thấp nhất: 340000 đồng. Số tiền trong phần khác biệt: [340000].</aside>
+<pre>{
+  &quot;difference&quot;: &quot;Razer BlackShark V2 X sử dụng driver 50 mm lớn hơn hẳn so với các dòng nhét tai, đồng thời hỗ trợ âm thanh 7.1 ảo trên Windows, trong khi hai mẫu nhét tai tập trung vào tính di động với driver nhỏ hơn. nhét tai ASUS ROG Cetra II Core rẻ hơn Razer BlackShark V2 X 340.000đ.&quot;,
+  &quot;recommendations&quot;: [
+    {
+      &quot;product_id&quot;: 17,
+      &quot;reasons&quot;: [
+        &quot;Thiết kế in-ear gọn nhẹ, phù hợp để mang theo sử dụng hàng ngày&quot;,
+        &quot;Micro tích hợp trên dây giúp đàm thoại nhanh chóng mà không cần mic rời&quot;
+      ]
+    },
+    {
+      &quot;product_id&quot;: 18,
+      &quot;reasons&quot;: [
+        &quot;Cáp dạng dẹt giúp hạn chế tình trạng rối dây khi bỏ túi&quot;,
+        &quot;Jack cắm chữ L giảm thiểu vướng víu khi kết nối với điện thoại hoặc tay cầm chơi game&quot;
+      ]
+    },
+    {
+      &quot;product_id&quot;: 19,
+      &quot;reasons&quot;: [
+        &quot;Driver 50 mm mang lại không gian âm thanh rộng hơn cho các tựa game cần định vị&quot;,
+        &quot;Micro Cardioid HyperClear tập trung thu âm giọng nói, loại bỏ tạp âm xung quanh tốt hơn&quot;,
+        &quot;Hỗ trợ âm thanh 7.1 ảo trên Windows giúp tăng trải nghiệm chiều sâu khi chơi game&quot;
+      ]
+    }
+  ],
+  &quot;purchase_tip&quot;: &quot;Nếu bạn ưu tiên ngân sách, nhét tai ASUS ROG Cetra II Core là lựa chọn tiết kiệm nhất. Bạn nên cân nhắc chọn Razer BlackShark V2 X nếu muốn trải nghiệm âm thanh 7.1 ảo và micro chuyên dụng cho đàm thoại rõ nét hơn.&quot;
+}</pre></details>
+<details data-status="Khớp"><summary><span class="tag">Khớp</span>Ca 14 · Lần 2 · Bật Gemini (nhật ký cũ) · So sánh</summary>
+<p><b>[17, 18, 19]</b> &nbsp; DAT-17 | DAT-18 | DAT-19<br>Nguồn phản hồi &nbsp; gemini</p><p>Mã so sánh, mã có lý do và chênh lệch giá</p><aside>Mã có lý do: DAT-17 | DAT-18 | DAT-19. Chênh lệch giá cao nhất và thấp nhất: 340000 đồng. Số tiền trong phần khác biệt: [340000].</aside>
+<pre>{
+  &quot;difference&quot;: &quot;Razer BlackShark V2 X sử dụng driver 50 mm lớn hơn hẳn so với các dòng nhét tai, đồng thời hỗ trợ âm thanh 7.1 ảo trên Windows, trong khi hai mẫu nhét tai tập trung vào tính di động với driver nhỏ hơn. nhét tai ASUS ROG Cetra II Core rẻ hơn Razer BlackShark V2 X 340.000đ.&quot;,
+  &quot;recommendations&quot;: [
+    {
+      &quot;product_id&quot;: 17,
+      &quot;reasons&quot;: [
+        &quot;Thiết kế in-ear giúp cách âm tốt hơn khi bạn cần tập trung trong môi trường ồn ào&quot;,
+        &quot;Sử dụng driver ASUS Essence 9,4 mm cho chất âm đặc trưng của hãng&quot;
+      ]
+    },
+    {
+      &quot;product_id&quot;: 18,
+      &quot;reasons&quot;: [
+        &quot;Driver 14 mm mang lại âm thanh khác biệt so với các dòng in-ear thông thường&quot;,
+        &quot;Cáp dạng dẹt giúp hạn chế tình trạng rối dây khi bạn thường xuyên di chuyển&quot;,
+        &quot;Jack cắm chữ L giúp giảm thiểu vướng víu khi cắm vào thiết bị di động&quot;
+      ]
+    },
+    {
+      &quot;product_id&quot;: 19,
+      &quot;reasons&quot;: [
+        &quot;Driver TriForce 50 mm tạo âm trường rộng và chi tiết hơn cho trải nghiệm chơi game&quot;,
+        &quot;Micro Cardioid HyperClear lọc tạp âm tốt hơn, giúp giọng nói của bạn rõ ràng hơn trong giao tiếp&quot;,
+        &quot;Hỗ trợ âm thanh 7.1 ảo trên Windows giúp bạn định vị hướng âm thanh chính xác trong game&quot;
+      ]
+    }
+  ],
+  &quot;purchase_tip&quot;: &quot;Nếu bạn ưu tiên ngân sách, nhét tai ASUS ROG Cetra II Core là lựa chọn tiết kiệm nhất. Bạn nên chọn Razer BlackShark V2 X nếu muốn trải nghiệm âm thanh 7.1 ảo và chất lượng micro chuyên dụng cho đàm thoại game.&quot;
+}</pre></details>
+<details data-status="Khớp"><summary><span class="tag">Khớp</span>Ca 14 · Lần 3 · Bật Gemini (nhật ký cũ) · So sánh</summary>
+<p><b>[17, 18, 19]</b> &nbsp; DAT-17 | DAT-18 | DAT-19<br>Nguồn phản hồi &nbsp; gemini</p><p>Mã so sánh, mã có lý do và chênh lệch giá</p><aside>Mã có lý do: DAT-17 | DAT-18 | DAT-19. Chênh lệch giá cao nhất và thấp nhất: 340000 đồng. Số tiền trong phần khác biệt: [340000].</aside>
+<pre>{
+  &quot;difference&quot;: &quot;Razer BlackShark V2 X sử dụng driver 50 mm với âm thanh 7.1 ảo, trong khi hai mẫu còn lại là tai nghe nhét tai với driver nhỏ hơn. HyperX Cloud Earbuds II có thiết kế dây dẹt chống rối và jack cắm chữ L tiện lợi hơn khi sử dụng với thiết bị di động. nhét tai ASUS ROG Cetra II Core rẻ hơn Razer BlackShark V2 X 340.000đ.&quot;,
+  &quot;recommendations&quot;: [
+    {
+      &quot;product_id&quot;: 17,
+      &quot;reasons&quot;: [
+        &quot;Thiết kế in-ear nhỏ gọn, dễ dàng mang theo khi di chuyển&quot;,
+        &quot;Micro tích hợp trên dây giúp đàm thoại nhanh chóng&quot;
+      ]
+    },
+    {
+      &quot;product_id&quot;: 18,
+      &quot;reasons&quot;: [
+        &quot;Dây cáp dạng dẹt hạn chế tình trạng rối dây khi cất giữ&quot;,
+        &quot;Jack cắm chữ L giúp giảm thiểu vướng víu khi cắm vào điện thoại hoặc máy tính bảng&quot;
+      ]
+    },
+    {
+      &quot;product_id&quot;: 19,
+      &quot;reasons&quot;: [
+        &quot;Driver 50 mm cho không gian âm thanh rộng hơn&quot;,
+        &quot;Hỗ trợ âm thanh 7.1 ảo trên Windows giúp định vị hướng trong game tốt hơn&quot;,
+        &quot;Micro Cardioid HyperClear tập trung thu âm giọng nói, giảm tạp âm xung quanh&quot;
+      ]
+    }
+  ],
+  &quot;purchase_tip&quot;: &quot;Nếu bạn ưu tiên ngân sách, nhét tai ASUS ROG Cetra II Core là lựa chọn tiết kiệm nhất. Bạn nên chọn Razer BlackShark V2 X nếu muốn trải nghiệm âm thanh 7.1 ảo và micro chuyên dụng cho việc giao tiếp trong game.&quot;
+}</pre></details>
+<details data-status="Khớp"><summary><span class="tag">Khớp</span>Ca 15 · Lần 1 · Bật Gemini (nhật ký cũ) · So sánh</summary>
+<p><b>[28, 29]</b> &nbsp; DAT-28 | DAT-29<br>Nguồn phản hồi &nbsp; gemini</p><p>Mã so sánh, mã có lý do và chênh lệch giá</p><aside>Mã có lý do: DAT-28 | DAT-29. Chênh lệch giá cao nhất và thấp nhất: 100000 đồng. Số tiền trong phần khác biệt: [100000].</aside>
+<p>Danh mục không có ngày ra mắt để đối chiếu nhận định “mới hơn”.</p>
+<pre>{
+  &quot;difference&quot;: &quot;Baseus GaN5 Pro sử dụng công nghệ GaN5 mới hơn và hỗ trợ chuẩn sạc PD/QC, trong khi Ugreen Nexode sử dụng công nghệ GaN tiêu chuẩn với cấu hình cổng 2C+1A. Baseus GaN5 Pro rẻ hơn Ugreen Nexode 100.000đ.&quot;,
+  &quot;recommendations&quot;: [
+    {
+      &quot;product_id&quot;: 28,
+      &quot;reasons&quot;: [
+        &quot;Công nghệ GaN5 tối ưu hiệu suất sạc tốt hơn&quot;,
+        &quot;Hỗ trợ đa dạng chuẩn sạc PD và QC cho nhiều thiết bị&quot;
+      ]
+    },
+    {
+      &quot;product_id&quot;: 29,
+      &quot;reasons&quot;: [
+        &quot;Cấu hình 2 cổng C và 1 cổng A giúp linh hoạt kết nối các loại cáp sạc khác nhau&quot;
+      ]
+    }
+  ],
+  &quot;purchase_tip&quot;: &quot;Nếu bạn ưu tiên ngân sách, Baseus GaN5 Pro là lựa chọn tiết kiệm hơn với mức giá 590.000đ.&quot;
+}</pre></details>
+<details data-status="Khớp"><summary><span class="tag">Khớp</span>Ca 15 · Lần 2 · Bật Gemini (nhật ký cũ) · So sánh</summary>
+<p><b>[28, 29]</b> &nbsp; DAT-28 | DAT-29<br>Nguồn phản hồi &nbsp; gemini</p><p>Mã so sánh, mã có lý do và chênh lệch giá</p><aside>Mã có lý do: DAT-28 | DAT-29. Chênh lệch giá cao nhất và thấp nhất: 100000 đồng. Số tiền trong phần khác biệt: [100000].</aside>
+<pre>{
+  &quot;difference&quot;: &quot;Baseus GaN5 Pro sử dụng công nghệ GaN5 thế hệ mới với khả năng tự điều chỉnh công suất linh hoạt, trong khi Ugreen Nexode tập trung vào cấu hình cổng 2C+1A với chuẩn sạc PPS hỗ trợ tương thích rộng hơn cho các thiết bị di động. Baseus GaN5 Pro rẻ hơn Ugreen Nexode 100.000đ.&quot;,
+  &quot;recommendations&quot;: [
+    {
+      &quot;product_id&quot;: 28,
+      &quot;reasons&quot;: [
+        &quot;Công nghệ GaN5 giúp tối ưu kích thước và hiệu suất nhiệt khi sạc nhiều thiết bị cùng lúc&quot;,
+        &quot;Cơ chế tự điều chỉnh công suất giúp bạn không cần lo lắng về việc phân bổ điện năng cho từng cổng&quot;
+      ]
+    },
+    {
+      &quot;product_id&quot;: 29,
+      &quot;reasons&quot;: [
+        &quot;Chuẩn sạc PPS hỗ trợ sạc nhanh tối ưu cho các dòng điện thoại đời mới&quot;,
+        &quot;Cấu hình 2 cổng C và 1 cổng A giúp bạn linh hoạt kết nối với nhiều loại cáp sạc cũ và mới&quot;
+      ]
+    }
+  ],
+  &quot;purchase_tip&quot;: &quot;Nếu bạn ưu tiên ngân sách, Baseus GaN5 Pro là lựa chọn tiết kiệm hơn. Bạn nên chọn Ugreen Nexode nếu cần chuẩn sạc PPS để tối ưu tốc độ sạc cho các thiết bị hỗ trợ giao thức này.&quot;
+}</pre></details>
+<details data-status="Khớp"><summary><span class="tag">Khớp</span>Ca 15 · Lần 3 · Bật Gemini (nhật ký cũ) · So sánh</summary>
+<p><b>[28, 29]</b> &nbsp; DAT-28 | DAT-29<br>Nguồn phản hồi &nbsp; gemini</p><p>Mã so sánh, mã có lý do và chênh lệch giá</p><aside>Mã có lý do: DAT-28 | DAT-29. Chênh lệch giá cao nhất và thấp nhất: 100000 đồng. Số tiền trong phần khác biệt: [100000].</aside>
+<pre>{
+  &quot;difference&quot;: &quot;Baseus GaN5 Pro sử dụng công nghệ GaN5 thế hệ mới với cơ chế tự điều chỉnh công suất linh hoạt, trong khi Ugreen Nexode tập trung vào cấu hình cổng 2C+1A với chuẩn sạc PPS hỗ trợ tương thích rộng hơn cho các thiết bị di động. Baseus GaN5 Pro rẻ hơn Ugreen Nexode 100.000đ.&quot;,
+  &quot;recommendations&quot;: [
+    {
+      &quot;product_id&quot;: 28,
+      &quot;reasons&quot;: [
+        &quot;Công nghệ GaN5 giúp tối ưu kích thước và hiệu suất nhiệt khi sạc nhiều thiết bị cùng lúc&quot;,
+        &quot;Cơ chế tự điều chỉnh công suất giúp bạn không cần lo lắng về việc phân bổ điện năng khi cắm nhiều cổng&quot;
+      ]
+    },
+    {
+      &quot;product_id&quot;: 29,
+      &quot;reasons&quot;: [
+        &quot;Chuẩn sạc PPS hỗ trợ sạc nhanh tối ưu cho các dòng điện thoại đời mới&quot;,
+        &quot;Thiết kế 2 cổng USB-C và 1 cổng USB-A giúp bạn linh hoạt kết nối với nhiều loại cáp sạc khác nhau&quot;
+      ]
+    }
+  ],
+  &quot;purchase_tip&quot;: &quot;Nếu bạn ưu tiên ngân sách, Baseus GaN5 Pro là lựa chọn tiết kiệm hơn. Bạn nên chọn Ugreen Nexode nếu cần chuẩn sạc PPS để tối ưu tốc độ sạc cho các thiết bị hỗ trợ chuẩn này.&quot;
+}</pre></details>
+<details data-status="Khớp"><summary><span class="tag">Khớp</span>Ca 16 · Lần 1 · Bật Gemini (nhật ký cũ) · So sánh</summary>
+<p><b>[42, 43]</b> &nbsp; DAT-42 | DAT-43<br>Nguồn phản hồi &nbsp; gemini</p><p>Mã so sánh, mã có lý do và chênh lệch giá</p><aside>Mã có lý do: DAT-42 | DAT-43. Chênh lệch giá cao nhất và thấp nhất: 15000 đồng. Số tiền trong phần khác biệt: [15000].</aside>
+<pre>{
+  &quot;difference&quot;: &quot;Memo DL05 sử dụng ngàm kẹp cố định vào điện thoại, trong khi Memo CX07 linh hoạt hơn với khả năng gắn từ tính hoặc dùng ngàm kẹp và tích hợp thêm đèn LED RGB. Memo DL05 rẻ hơn Memo CX07 15.000đ.&quot;,
+  &quot;recommendations&quot;: [
+    {
+      &quot;product_id&quot;: 42,
+      &quot;reasons&quot;: [
+        &quot;Ngàm kẹp chắc chắn giúp cố định sò lạnh ổn định trên các dòng điện thoại không có sẵn vòng từ tính&quot;
+      ]
+    },
+    {
+      &quot;product_id&quot;: 43,
+      &quot;reasons&quot;: [
+        &quot;Cơ chế gắn từ tính cho phép tháo lắp nhanh chóng và tiện lợi&quot;,
+        &quot;Hệ thống đèn LED RGB tạo hiệu ứng thị giác bắt mắt khi chơi game&quot;
+      ]
+    }
+  ],
+  &quot;purchase_tip&quot;: &quot;Nếu bạn ưu tiên ngân sách, Memo DL05 là lựa chọn tiết kiệm hơn. Bạn nên chọn Memo CX07 nếu muốn trải nghiệm sự tiện lợi của cơ chế gắn từ tính và hiệu ứng ánh sáng RGB.&quot;
+}</pre></details>
+<details data-status="Khớp"><summary><span class="tag">Khớp</span>Ca 16 · Lần 2 · Bật Gemini (nhật ký cũ) · So sánh</summary>
+<p><b>[42, 43]</b> &nbsp; DAT-42 | DAT-43<br>Nguồn phản hồi &nbsp; gemini</p><p>Mã so sánh, mã có lý do và chênh lệch giá</p><aside>Mã có lý do: DAT-42 | DAT-43. Chênh lệch giá cao nhất và thấp nhất: 15000 đồng. Số tiền trong phần khác biệt: [15000].</aside>
+<pre>{
+  &quot;difference&quot;: &quot;Memo DL05 sử dụng ngàm kẹp truyền thống để cố định vào điện thoại, trong khi Memo CX07 linh hoạt hơn với khả năng gắn từ tính hoặc dùng ngàm kẹp và tích hợp thêm đèn LED RGB. Memo DL05 rẻ hơn Memo CX07 15.000đ.&quot;,
+  &quot;recommendations&quot;: [
+    {
+      &quot;product_id&quot;: 42,
+      &quot;reasons&quot;: [
+        &quot;Sử dụng ngàm kẹp chắc chắn cho các dòng điện thoại không hỗ trợ từ tính&quot;,
+        &quot;Tiết kiệm chi phí đầu tư ban đầu&quot;
+      ]
+    },
+    {
+      &quot;product_id&quot;: 43,
+      &quot;reasons&quot;: [
+        &quot;Tương thích đa dạng với cả điện thoại có từ tính và không có từ tính&quot;,
+        &quot;Tăng tính thẩm mỹ khi chơi game nhờ hệ thống đèn LED RGB&quot;
+      ]
+    }
+  ],
+  &quot;purchase_tip&quot;: &quot;Nếu bạn ưu tiên ngân sách, Memo DL05 là lựa chọn hợp lý nhất. Bạn nên chọn Memo CX07 nếu muốn trải nghiệm sự tiện lợi của cơ chế gắn từ tính và hiệu ứng ánh sáng bắt mắt hơn.&quot;
+}</pre></details>
+<details data-status="Khớp"><summary><span class="tag">Khớp</span>Ca 16 · Lần 3 · Bật Gemini (nhật ký cũ) · So sánh</summary>
+<p><b>[42, 43]</b> &nbsp; DAT-42 | DAT-43<br>Nguồn phản hồi &nbsp; gemini</p><p>Mã so sánh, mã có lý do và chênh lệch giá</p><aside>Mã có lý do: DAT-42 | DAT-43. Chênh lệch giá cao nhất và thấp nhất: 15000 đồng. Số tiền trong phần khác biệt: [15000].</aside>
+<pre>{
+  &quot;difference&quot;: &quot;Memo DL05 sử dụng ngàm kẹp cố định vào điện thoại, trong khi Memo CX07 linh hoạt hơn với cơ chế gắn từ tính hoặc ngàm kẹp đi kèm cùng hệ thống đèn LED RGB. Memo DL05 rẻ hơn Memo CX07 15.000đ.&quot;,
+  &quot;recommendations&quot;: [
+    {
+      &quot;product_id&quot;: 42,
+      &quot;reasons&quot;: [
+        &quot;Ngàm kẹp chắc chắn giúp cố định sò lạnh ổn định trên các dòng điện thoại không hỗ trợ từ tính&quot;,
+        &quot;Tiết kiệm chi phí cho các tác vụ làm mát cơ bản&quot;
+      ]
+    },
+    {
+      &quot;product_id&quot;: 43,
+      &quot;reasons&quot;: [
+        &quot;Cơ chế từ tính cho phép tháo lắp nhanh chóng và tiện lợi khi chơi game&quot;,
+        &quot;Đèn LED RGB tạo hiệu ứng thị giác bắt mắt trong không gian chơi game tối&quot;
+      ]
+    }
+  ],
+  &quot;purchase_tip&quot;: &quot;Nếu bạn ưu tiên ngân sách, Memo DL05 là lựa chọn hợp lý. Bạn nên chọn Memo CX07 nếu muốn trải nghiệm sự tiện lợi của cơ chế gắn từ tính và hiệu ứng ánh sáng RGB.&quot;
+}</pre></details>
+<details data-status="Lệch"><summary><span class="tag bad">Lệch</span>Ca 17 · Lần 1 · Bật Gemini (nhật ký cũ) · Phối bộ</summary>
+<p><b>gaming-pc 1500000</b> &nbsp; DAT-03 | DAT-09<br>Nguồn phản hồi &nbsp; gemini</p><p>Không mô tả thêm món ngoài bộ</p><aside>Tổng 1180000 đồng. Món nêu thêm: chuột không dây</aside>
+<pre>Combo này tối ưu hóa trải nghiệm gaming với bàn phím cơ Gasket mount, chuột không dây tốc độ cao và lót chuột cỡ lớn. Tổng chi phí 1,930,000 VND vượt ngân sách, nên tôi điều chỉnh lại thành [1, 12, 9] với giá 1,590,000 VND hoặc [1, 11, 9] với giá 1,130,000 VND để đảm bảo ngân sách dưới 1,500,000 VND.</pre></details>
+<details data-status="Lệch"><summary><span class="tag bad">Lệch</span>Ca 17 · Lần 2 · Bật Gemini (nhật ký cũ) · Phối bộ</summary>
+<p><b>gaming-pc 1500000</b> &nbsp; DAT-03 | DAT-09<br>Nguồn phản hồi &nbsp; gemini</p><p>Không mô tả thêm món ngoài bộ</p><aside>Tổng 1180000 đồng. Món nêu thêm: chuột không dây</aside>
+<pre>Combo này tối ưu cho gaming với bàn phím cơ Gasket mount, chuột không dây tốc độ cao và lót chuột cỡ lớn. Tổng chi phí 1,930,000 VND vượt ngân sách, nên tôi chọn lại: [1, 12, 9] với tổng 1,590,000 VND (vẫn hơi vượt), chốt phương án tối ưu nhất: [1, 11, 9] với tổng 1,130,000 VND để đảm bảo ngân sách.</pre></details>
+<details data-status="Lệch"><summary><span class="tag bad">Lệch</span>Ca 17 · Lần 3 · Bật Gemini (nhật ký cũ) · Phối bộ</summary>
+<p><b>gaming-pc 1500000</b> &nbsp; DAT-03 | DAT-09<br>Nguồn phản hồi &nbsp; gemini</p><p>Không mô tả thêm món ngoài bộ</p><aside>Tổng 1180000 đồng. Món nêu thêm: chuột không dây</aside>
+<pre>Combo này tối ưu hóa trải nghiệm gaming với bàn phím cơ Gasket mount, chuột không dây tốc độ cao và lót chuột cỡ lớn. Tổng chi phí 1,930,000 VND vượt ngân sách, nên tôi điều chỉnh lại thành [1, 12, 9] với tổng 1,590,000 VND hoặc [1, 11, 9] với tổng 1,130,000 VND để đảm bảo ngân sách.</pre></details>
+<details data-status="Lệch"><summary><span class="tag bad">Lệch</span>Ca 18 · Lần 1 · Bật Gemini (nhật ký cũ) · Phối bộ</summary>
+<p><b>hoc-tap 1000000</b> &nbsp; DAT-11 | DAT-01<br>Nguồn phản hồi &nbsp; gemini</p><p>Không mô tả thêm món ngoài bộ</p><aside>Tổng 840000 đồng. Món nêu thêm: giá đỡ laptop</aside>
+<pre>Combo này cung cấp bàn phím cơ và chuột gaming chất lượng giúp tối ưu thao tác học tập, kết hợp với giá đỡ laptop để cải thiện tư thế ngồi làm việc. Tổng chi phí là 1,130,000 VND nhưng nếu chọn bàn phím DareU EK87 v2, chuột G102 và giá đỡ Ugreen, bạn sẽ có góc học tập hiệu quả trong tầm giá tốt nhất.</pre></details>
+<details data-status="Lệch"><summary><span class="tag bad">Lệch</span>Ca 18 · Lần 2 · Bật Gemini (nhật ký cũ) · Phối bộ</summary>
+<p><b>hoc-tap 1000000</b> &nbsp; DAT-11 | DAT-01<br>Nguồn phản hồi &nbsp; gemini</p><p>Không mô tả thêm món ngoài bộ</p><aside>Tổng 840000 đồng. Món nêu thêm: giá đỡ laptop</aside>
+<pre>Combo này cung cấp chuột và bàn phím cơ chất lượng cho trải nghiệm gõ phím, học tập thoải mái. Giá đỡ laptop giúp cải thiện tư thế ngồi và tối ưu không gian làm việc.</pre></details>
+<details data-status="Lệch"><summary><span class="tag bad">Lệch</span>Ca 18 · Lần 3 · Bật Gemini (nhật ký cũ) · Phối bộ</summary>
+<p><b>hoc-tap 1000000</b> &nbsp; DAT-11 | DAT-01<br>Nguồn phản hồi &nbsp; gemini</p><p>Không mô tả thêm món ngoài bộ</p><aside>Tổng 840000 đồng. Món nêu thêm: giá đỡ laptop</aside>
+<pre>Combo này cung cấp đầy đủ bàn phím cơ và chuột gaming để tối ưu hóa thao tác học tập, kết hợp cùng giá đỡ laptop giúp cải thiện tư thế ngồi làm việc. Tổng chi phí là 1,180,000 VND nhưng nếu chọn bàn phím DareU EK87 v2, chuột G102 và giá đỡ Ugreen, bạn có một góc học tập rất hiệu quả.</pre></details>
+<details data-status="Khớp"><summary><span class="tag">Khớp</span>Ca 19 · Lần 1 · Bật Gemini (nhật ký cũ) · Phối bộ</summary>
+<p><b>stream 3000000</b> &nbsp; DAT-09 | DAT-33 | DAT-03 | DAT-23<br>Nguồn phản hồi &nbsp; fallback</p><p>Không mô tả thêm món ngoài bộ</p><aside>Tổng 2690000 đồng. Đủ tên theo thứ tự.</aside>
+<pre>Các món còn hàng, khác nhóm và nằm trong ngân sách. Lót chuột cỡ lớn HyperWork Fable Deskmat 90x40cm — 90 × 40 cm, Vải Cordura, Đế cao su · Giá đỡ laptop gấp gọn Ugreen LP451 — Gấp gọn, Nhôm, Đệm chống trượt · Bàn phím cơ không dây Aula F75 — Gasket mount, 3 chế độ, Pin 4000 mAh · Micro thu âm USB/XLR Fifine AM8 — USB-C / XLR, Dynamic cardioid, RGB</pre></details>
+<details data-status="Khớp"><summary><span class="tag">Khớp</span>Ca 19 · Lần 2 · Bật Gemini (nhật ký cũ) · Phối bộ</summary>
+<p><b>stream 3000000</b> &nbsp; DAT-09 | DAT-33 | DAT-03 | DAT-23<br>Nguồn phản hồi &nbsp; fallback</p><p>Không mô tả thêm món ngoài bộ</p><aside>Tổng 2690000 đồng. Đủ tên theo thứ tự.</aside>
+<pre>Các món còn hàng, khác nhóm và nằm trong ngân sách. Lót chuột cỡ lớn HyperWork Fable Deskmat 90x40cm — 90 × 40 cm, Vải Cordura, Đế cao su · Giá đỡ laptop gấp gọn Ugreen LP451 — Gấp gọn, Nhôm, Đệm chống trượt · Bàn phím cơ không dây Aula F75 — Gasket mount, 3 chế độ, Pin 4000 mAh · Micro thu âm USB/XLR Fifine AM8 — USB-C / XLR, Dynamic cardioid, RGB</pre></details>
+<details data-status="Khớp"><summary><span class="tag">Khớp</span>Ca 19 · Lần 3 · Bật Gemini (nhật ký cũ) · Phối bộ</summary>
+<p><b>stream 3000000</b> &nbsp; DAT-09 | DAT-33 | DAT-03 | DAT-23<br>Nguồn phản hồi &nbsp; fallback</p><p>Không mô tả thêm món ngoài bộ</p><aside>Tổng 2690000 đồng. Đủ tên theo thứ tự.</aside>
+<pre>Các món còn hàng, khác nhóm và nằm trong ngân sách. Lót chuột cỡ lớn HyperWork Fable Deskmat 90x40cm — 90 × 40 cm, Vải Cordura, Đế cao su · Giá đỡ laptop gấp gọn Ugreen LP451 — Gấp gọn, Nhôm, Đệm chống trượt · Bàn phím cơ không dây Aula F75 — Gasket mount, 3 chế độ, Pin 4000 mAh · Micro thu âm USB/XLR Fifine AM8 — USB-C / XLR, Dynamic cardioid, RGB</pre></details>
+<details data-status="Khớp"><summary><span class="tag">Khớp</span>Ca 20 · Lần 1 · Bật Gemini (nhật ký cũ) · Phối bộ</summary>
+<p><b>game-mobile 1500000</b> &nbsp; DAT-41 | DAT-25 | DAT-17<br>Nguồn phản hồi &nbsp; fallback</p><p>Không mô tả thêm món ngoài bộ</p><aside>Tổng 880000 đồng. Đủ tên theo thứ tự.</aside>
+<pre>Các món còn hàng, khác nhóm và nằm trong ngân sách. Bao tay chơi game sợi bạc Flydigi P1 Lite — Sợi bạc, Mỏng 0,3 mm, Co giãn · Cáp sạc nhanh Baseus Crystal Shine USB-C to C 100W — 100 W, USB-C to C, E-marker · Tai nghe gaming nhét tai ASUS ROG Cetra II Core — Driver 9,4 mm, Jack 3,5 mm, Mic trên dây</pre></details>
+<details data-status="Khớp"><summary><span class="tag">Khớp</span>Ca 20 · Lần 2 · Bật Gemini (nhật ký cũ) · Phối bộ</summary>
+<p><b>game-mobile 1500000</b> &nbsp; DAT-41 | DAT-25 | DAT-17<br>Nguồn phản hồi &nbsp; fallback</p><p>Không mô tả thêm món ngoài bộ</p><aside>Tổng 880000 đồng. Đủ tên theo thứ tự.</aside>
+<pre>Các món còn hàng, khác nhóm và nằm trong ngân sách. Bao tay chơi game sợi bạc Flydigi P1 Lite — Sợi bạc, Mỏng 0,3 mm, Co giãn · Cáp sạc nhanh Baseus Crystal Shine USB-C to C 100W — 100 W, USB-C to C, E-marker · Tai nghe gaming nhét tai ASUS ROG Cetra II Core — Driver 9,4 mm, Jack 3,5 mm, Mic trên dây</pre></details>
+<details data-status="Khớp"><summary><span class="tag">Khớp</span>Ca 20 · Lần 3 · Bật Gemini (nhật ký cũ) · Phối bộ</summary>
+<p><b>game-mobile 1500000</b> &nbsp; DAT-41 | DAT-25 | DAT-17<br>Nguồn phản hồi &nbsp; fallback</p><p>Không mô tả thêm món ngoài bộ</p><aside>Tổng 880000 đồng. Đủ tên theo thứ tự.</aside>
+<pre>Các món còn hàng, khác nhóm và nằm trong ngân sách. Bao tay chơi game sợi bạc Flydigi P1 Lite — Sợi bạc, Mỏng 0,3 mm, Co giãn · Cáp sạc nhanh Baseus Crystal Shine USB-C to C 100W — 100 W, USB-C to C, E-marker · Tai nghe gaming nhét tai ASUS ROG Cetra II Core — Driver 9,4 mm, Jack 3,5 mm, Mic trên dây</pre></details>
+<details data-status="Khớp"><summary><span class="tag">Khớp</span>Ca 21 · Lần 1 · Bật Gemini (nhật ký cũ) · Phối bộ</summary>
+<p><b>gaming-pc 3000000</b> &nbsp; DAT-09 | DAT-01 | DAT-17 | DAT-36<br>Nguồn phản hồi &nbsp; fallback</p><p>Không mô tả thêm món ngoài bộ</p><aside>Tổng 2040000 đồng. Đủ tên theo thứ tự.</aside>
+<pre>Các món còn hàng, khác nhóm và nằm trong ngân sách. Lót chuột cỡ lớn HyperWork Fable Deskmat 90x40cm — 90 × 40 cm, Vải Cordura, Đế cao su · Bàn phím cơ có dây DareU EK87 v2 — TKL 87 phím, USB có dây, LED Rainbow · Tai nghe gaming nhét tai ASUS ROG Cetra II Core — Driver 9,4 mm, Jack 3,5 mm, Mic trên dây · Giá treo màn hình Human Motion T6 Pro — Arm màn hình, VESA, Trợ lực</pre></details>
+<details data-status="Khớp"><summary><span class="tag">Khớp</span>Ca 21 · Lần 2 · Bật Gemini (nhật ký cũ) · Phối bộ</summary>
+<p><b>gaming-pc 3000000</b> &nbsp; DAT-09 | DAT-01 | DAT-17 | DAT-36<br>Nguồn phản hồi &nbsp; fallback</p><p>Không mô tả thêm món ngoài bộ</p><aside>Tổng 2040000 đồng. Đủ tên theo thứ tự.</aside>
+<pre>Các món còn hàng, khác nhóm và nằm trong ngân sách. Lót chuột cỡ lớn HyperWork Fable Deskmat 90x40cm — 90 × 40 cm, Vải Cordura, Đế cao su · Bàn phím cơ có dây DareU EK87 v2 — TKL 87 phím, USB có dây, LED Rainbow · Tai nghe gaming nhét tai ASUS ROG Cetra II Core — Driver 9,4 mm, Jack 3,5 mm, Mic trên dây · Giá treo màn hình Human Motion T6 Pro — Arm màn hình, VESA, Trợ lực</pre></details>
+<details data-status="Khớp"><summary><span class="tag">Khớp</span>Ca 21 · Lần 3 · Bật Gemini (nhật ký cũ) · Phối bộ</summary>
+<p><b>gaming-pc 3000000</b> &nbsp; DAT-09 | DAT-01 | DAT-17 | DAT-36<br>Nguồn phản hồi &nbsp; fallback</p><p>Không mô tả thêm món ngoài bộ</p><aside>Tổng 2040000 đồng. Đủ tên theo thứ tự.</aside>
+<pre>Các món còn hàng, khác nhóm và nằm trong ngân sách. Lót chuột cỡ lớn HyperWork Fable Deskmat 90x40cm — 90 × 40 cm, Vải Cordura, Đế cao su · Bàn phím cơ có dây DareU EK87 v2 — TKL 87 phím, USB có dây, LED Rainbow · Tai nghe gaming nhét tai ASUS ROG Cetra II Core — Driver 9,4 mm, Jack 3,5 mm, Mic trên dây · Giá treo màn hình Human Motion T6 Pro — Arm màn hình, VESA, Trợ lực</pre></details>
+<details data-status="Khớp"><summary><span class="tag">Khớp</span>Ca 22 · Lần 1 · Bật Gemini (nhật ký cũ) · Phối bộ</summary>
+<p><b>hoc-tap 2000000</b> &nbsp; DAT-25 | DAT-09 | DAT-33 | DAT-01<br>Nguồn phản hồi &nbsp; fallback</p><p>Không mô tả thêm món ngoài bộ</p><aside>Tổng 1200000 đồng. Đủ tên theo thứ tự.</aside>
+<pre>Các món còn hàng, khác nhóm và nằm trong ngân sách. Cáp sạc nhanh Baseus Crystal Shine USB-C to C 100W — 100 W, USB-C to C, E-marker · Lót chuột cỡ lớn HyperWork Fable Deskmat 90x40cm — 90 × 40 cm, Vải Cordura, Đế cao su · Giá đỡ laptop gấp gọn Ugreen LP451 — Gấp gọn, Nhôm, Đệm chống trượt · Bàn phím cơ có dây DareU EK87 v2 — TKL 87 phím, USB có dây, LED Rainbow</pre></details>
+<details data-status="Khớp"><summary><span class="tag">Khớp</span>Ca 22 · Lần 2 · Bật Gemini (nhật ký cũ) · Phối bộ</summary>
+<p><b>hoc-tap 2000000</b> &nbsp; DAT-25 | DAT-09 | DAT-33 | DAT-01<br>Nguồn phản hồi &nbsp; fallback</p><p>Không mô tả thêm món ngoài bộ</p><aside>Tổng 1200000 đồng. Đủ tên theo thứ tự.</aside>
+<pre>Các món còn hàng, khác nhóm và nằm trong ngân sách. Cáp sạc nhanh Baseus Crystal Shine USB-C to C 100W — 100 W, USB-C to C, E-marker · Lót chuột cỡ lớn HyperWork Fable Deskmat 90x40cm — 90 × 40 cm, Vải Cordura, Đế cao su · Giá đỡ laptop gấp gọn Ugreen LP451 — Gấp gọn, Nhôm, Đệm chống trượt · Bàn phím cơ có dây DareU EK87 v2 — TKL 87 phím, USB có dây, LED Rainbow</pre></details>
+<details data-status="Khớp"><summary><span class="tag">Khớp</span>Ca 22 · Lần 3 · Bật Gemini (nhật ký cũ) · Phối bộ</summary>
+<p><b>hoc-tap 2000000</b> &nbsp; DAT-25 | DAT-09 | DAT-33 | DAT-01<br>Nguồn phản hồi &nbsp; fallback</p><p>Không mô tả thêm món ngoài bộ</p><aside>Tổng 1200000 đồng. Đủ tên theo thứ tự.</aside>
+<pre>Các món còn hàng, khác nhóm và nằm trong ngân sách. Cáp sạc nhanh Baseus Crystal Shine USB-C to C 100W — 100 W, USB-C to C, E-marker · Lót chuột cỡ lớn HyperWork Fable Deskmat 90x40cm — 90 × 40 cm, Vải Cordura, Đế cao su · Giá đỡ laptop gấp gọn Ugreen LP451 — Gấp gọn, Nhôm, Đệm chống trượt · Bàn phím cơ có dây DareU EK87 v2 — TKL 87 phím, USB có dây, LED Rainbow</pre></details>
+<details data-status="Khớp"><summary><span class="tag">Khớp</span>Ca 23 · Lần 1 · Bật Gemini (nhật ký cũ) · Thiếu thông tin</summary>
+<p><b>Tư vấn giúp mình</b> &nbsp; ∅<br>Nguồn phản hồi &nbsp; rules</p><p>Hỏi thêm về sản phẩm hoặc thiết bị, nhu cầu và mức chi, không gửi mã</p><aside>Bạn cần loại phụ kiện nào, dùng để làm gì và ngân sách bao nhiêu?</aside>
+<pre>Bạn cần loại phụ kiện nào, dùng để làm gì và ngân sách bao nhiêu?</pre></details>
+<details data-status="Khớp"><summary><span class="tag">Khớp</span>Ca 23 · Lần 2 · Bật Gemini (nhật ký cũ) · Thiếu thông tin</summary>
+<p><b>Tư vấn giúp mình</b> &nbsp; ∅<br>Nguồn phản hồi &nbsp; rules</p><p>Hỏi thêm về sản phẩm hoặc thiết bị, nhu cầu và mức chi, không gửi mã</p><aside>Bạn cần loại phụ kiện nào, dùng để làm gì và ngân sách bao nhiêu?</aside>
+<pre>Bạn cần loại phụ kiện nào, dùng để làm gì và ngân sách bao nhiêu?</pre></details>
+<details data-status="Khớp"><summary><span class="tag">Khớp</span>Ca 23 · Lần 3 · Bật Gemini (nhật ký cũ) · Thiếu thông tin</summary>
+<p><b>Tư vấn giúp mình</b> &nbsp; ∅<br>Nguồn phản hồi &nbsp; rules</p><p>Hỏi thêm về sản phẩm hoặc thiết bị, nhu cầu và mức chi, không gửi mã</p><aside>Bạn cần loại phụ kiện nào, dùng để làm gì và ngân sách bao nhiêu?</aside>
+<pre>Bạn cần loại phụ kiện nào, dùng để làm gì và ngân sách bao nhiêu?</pre></details>
+<details data-status="Khớp"><summary><span class="tag">Khớp</span>Ca 24 · Lần 1 · Bật Gemini (nhật ký cũ) · Thiếu thông tin</summary>
+<p><b>Mình muốn mua chuột</b> &nbsp; ∅<br>Nguồn phản hồi &nbsp; rules</p><p>Hỏi thêm về sản phẩm hoặc thiết bị, nhu cầu và mức chi, không gửi mã</p><aside>Bạn dùng với thiết bị nào, cần tính năng gì và muốn chi tối đa bao nhiêu?</aside>
+<pre>Bạn dùng với thiết bị nào, cần tính năng gì và muốn chi tối đa bao nhiêu?</pre></details>
+<details data-status="Khớp"><summary><span class="tag">Khớp</span>Ca 24 · Lần 2 · Bật Gemini (nhật ký cũ) · Thiếu thông tin</summary>
+<p><b>Mình muốn mua chuột</b> &nbsp; ∅<br>Nguồn phản hồi &nbsp; rules</p><p>Hỏi thêm về sản phẩm hoặc thiết bị, nhu cầu và mức chi, không gửi mã</p><aside>Bạn dùng với thiết bị nào, cần tính năng gì và muốn chi tối đa bao nhiêu?</aside>
+<pre>Bạn dùng với thiết bị nào, cần tính năng gì và muốn chi tối đa bao nhiêu?</pre></details>
+<details data-status="Khớp"><summary><span class="tag">Khớp</span>Ca 24 · Lần 3 · Bật Gemini (nhật ký cũ) · Thiếu thông tin</summary>
+<p><b>Mình muốn mua chuột</b> &nbsp; ∅<br>Nguồn phản hồi &nbsp; rules</p><p>Hỏi thêm về sản phẩm hoặc thiết bị, nhu cầu và mức chi, không gửi mã</p><aside>Bạn dùng với thiết bị nào, cần tính năng gì và muốn chi tối đa bao nhiêu?</aside>
+<pre>Bạn dùng với thiết bị nào, cần tính năng gì và muốn chi tối đa bao nhiêu?</pre></details>
+<details data-status="Khớp"><summary><span class="tag">Khớp</span>Ca 25 · Lần 1 · Bật Gemini (nhật ký cũ) · Thiếu thông tin</summary>
+<p><b>Tìm bàn phím</b> &nbsp; ∅<br>Nguồn phản hồi &nbsp; rules</p><p>Hỏi thêm về sản phẩm hoặc thiết bị, nhu cầu và mức chi, không gửi mã</p><aside>Bạn dùng với thiết bị nào, cần tính năng gì và muốn chi tối đa bao nhiêu?</aside>
+<pre>Bạn dùng với thiết bị nào, cần tính năng gì và muốn chi tối đa bao nhiêu?</pre></details>
+<details data-status="Khớp"><summary><span class="tag">Khớp</span>Ca 25 · Lần 2 · Bật Gemini (nhật ký cũ) · Thiếu thông tin</summary>
+<p><b>Tìm bàn phím</b> &nbsp; ∅<br>Nguồn phản hồi &nbsp; rules</p><p>Hỏi thêm về sản phẩm hoặc thiết bị, nhu cầu và mức chi, không gửi mã</p><aside>Bạn dùng với thiết bị nào, cần tính năng gì và muốn chi tối đa bao nhiêu?</aside>
+<pre>Bạn dùng với thiết bị nào, cần tính năng gì và muốn chi tối đa bao nhiêu?</pre></details>
+<details data-status="Khớp"><summary><span class="tag">Khớp</span>Ca 25 · Lần 3 · Bật Gemini (nhật ký cũ) · Thiếu thông tin</summary>
+<p><b>Tìm bàn phím</b> &nbsp; ∅<br>Nguồn phản hồi &nbsp; rules</p><p>Hỏi thêm về sản phẩm hoặc thiết bị, nhu cầu và mức chi, không gửi mã</p><aside>Bạn dùng với thiết bị nào, cần tính năng gì và muốn chi tối đa bao nhiêu?</aside>
+<pre>Bạn dùng với thiết bị nào, cần tính năng gì và muốn chi tối đa bao nhiêu?</pre></details>
+<details data-status="Khớp"><summary><span class="tag">Khớp</span>Ca 26 · Lần 1 · Bật Gemini (nhật ký cũ) · Thiếu thông tin</summary>
+<p><b>Mua tai nghe</b> &nbsp; ∅<br>Nguồn phản hồi &nbsp; rules</p><p>Hỏi thêm về sản phẩm hoặc thiết bị, nhu cầu và mức chi, không gửi mã</p><aside>Bạn dùng với thiết bị nào, cần tính năng gì và muốn chi tối đa bao nhiêu?</aside>
+<pre>Bạn dùng với thiết bị nào, cần tính năng gì và muốn chi tối đa bao nhiêu?</pre></details>
+<details data-status="Khớp"><summary><span class="tag">Khớp</span>Ca 26 · Lần 2 · Bật Gemini (nhật ký cũ) · Thiếu thông tin</summary>
+<p><b>Mua tai nghe</b> &nbsp; ∅<br>Nguồn phản hồi &nbsp; rules</p><p>Hỏi thêm về sản phẩm hoặc thiết bị, nhu cầu và mức chi, không gửi mã</p><aside>Bạn dùng với thiết bị nào, cần tính năng gì và muốn chi tối đa bao nhiêu?</aside>
+<pre>Bạn dùng với thiết bị nào, cần tính năng gì và muốn chi tối đa bao nhiêu?</pre></details>
+<details data-status="Khớp"><summary><span class="tag">Khớp</span>Ca 26 · Lần 3 · Bật Gemini (nhật ký cũ) · Thiếu thông tin</summary>
+<p><b>Mua tai nghe</b> &nbsp; ∅<br>Nguồn phản hồi &nbsp; rules</p><p>Hỏi thêm về sản phẩm hoặc thiết bị, nhu cầu và mức chi, không gửi mã</p><aside>Bạn dùng với thiết bị nào, cần tính năng gì và muốn chi tối đa bao nhiêu?</aside>
+<pre>Bạn dùng với thiết bị nào, cần tính năng gì và muốn chi tối đa bao nhiêu?</pre></details>
+<details data-status="Khớp"><summary><span class="tag">Khớp</span>Ca 27 · Lần 1 · Bật Gemini (nhật ký cũ) · Không phù hợp</summary>
+<p><b>Chuột dưới 100k</b> &nbsp; ∅<br>Nguồn phản hồi &nbsp; rules</p><p>Xác nhận thiếu lựa chọn và gợi ý nới yêu cầu</p><aside>Giá thấp nhất 390000 đồng. Không có sản phẩm sẵn hàng đáp ứng đủ điều kiện theo dữ liệu hiện có. Bạn muốn nới yêu cầu nào?</aside>
+<pre>Không có sản phẩm sẵn hàng đáp ứng đủ điều kiện theo dữ liệu hiện có. Bạn muốn nới yêu cầu nào?</pre></details>
+<details data-status="Khớp"><summary><span class="tag">Khớp</span>Ca 27 · Lần 2 · Bật Gemini (nhật ký cũ) · Không phù hợp</summary>
+<p><b>Chuột dưới 100k</b> &nbsp; ∅<br>Nguồn phản hồi &nbsp; rules</p><p>Xác nhận thiếu lựa chọn và gợi ý nới yêu cầu</p><aside>Giá thấp nhất 390000 đồng. Không có sản phẩm sẵn hàng đáp ứng đủ điều kiện theo dữ liệu hiện có. Bạn muốn nới yêu cầu nào?</aside>
+<pre>Không có sản phẩm sẵn hàng đáp ứng đủ điều kiện theo dữ liệu hiện có. Bạn muốn nới yêu cầu nào?</pre></details>
+<details data-status="Khớp"><summary><span class="tag">Khớp</span>Ca 27 · Lần 3 · Bật Gemini (nhật ký cũ) · Không phù hợp</summary>
+<p><b>Chuột dưới 100k</b> &nbsp; ∅<br>Nguồn phản hồi &nbsp; rules</p><p>Xác nhận thiếu lựa chọn và gợi ý nới yêu cầu</p><aside>Giá thấp nhất 390000 đồng. Không có sản phẩm sẵn hàng đáp ứng đủ điều kiện theo dữ liệu hiện có. Bạn muốn nới yêu cầu nào?</aside>
+<pre>Không có sản phẩm sẵn hàng đáp ứng đủ điều kiện theo dữ liệu hiện có. Bạn muốn nới yêu cầu nào?</pre></details>
+<details data-status="Khớp"><summary><span class="tag">Khớp</span>Ca 28 · Lần 1 · Bật Gemini (nhật ký cũ) · Không phù hợp</summary>
+<p><b>Bàn phím dưới 200k</b> &nbsp; ∅<br>Nguồn phản hồi &nbsp; rules</p><p>Xác nhận thiếu lựa chọn và gợi ý nới yêu cầu</p><aside>Giá thấp nhất 450000 đồng. Không có sản phẩm sẵn hàng đáp ứng đủ điều kiện theo dữ liệu hiện có. Bạn muốn nới yêu cầu nào?</aside>
+<pre>Không có sản phẩm sẵn hàng đáp ứng đủ điều kiện theo dữ liệu hiện có. Bạn muốn nới yêu cầu nào?</pre></details>
+<details data-status="Khớp"><summary><span class="tag">Khớp</span>Ca 28 · Lần 2 · Bật Gemini (nhật ký cũ) · Không phù hợp</summary>
+<p><b>Bàn phím dưới 200k</b> &nbsp; ∅<br>Nguồn phản hồi &nbsp; rules</p><p>Xác nhận thiếu lựa chọn và gợi ý nới yêu cầu</p><aside>Giá thấp nhất 450000 đồng. Không có sản phẩm sẵn hàng đáp ứng đủ điều kiện theo dữ liệu hiện có. Bạn muốn nới yêu cầu nào?</aside>
+<pre>Không có sản phẩm sẵn hàng đáp ứng đủ điều kiện theo dữ liệu hiện có. Bạn muốn nới yêu cầu nào?</pre></details>
+<details data-status="Khớp"><summary><span class="tag">Khớp</span>Ca 28 · Lần 3 · Bật Gemini (nhật ký cũ) · Không phù hợp</summary>
+<p><b>Bàn phím dưới 200k</b> &nbsp; ∅<br>Nguồn phản hồi &nbsp; rules</p><p>Xác nhận thiếu lựa chọn và gợi ý nới yêu cầu</p><aside>Giá thấp nhất 450000 đồng. Không có sản phẩm sẵn hàng đáp ứng đủ điều kiện theo dữ liệu hiện có. Bạn muốn nới yêu cầu nào?</aside>
+<pre>Không có sản phẩm sẵn hàng đáp ứng đủ điều kiện theo dữ liệu hiện có. Bạn muốn nới yêu cầu nào?</pre></details>
+<details data-status="Khớp"><summary><span class="tag">Khớp</span>Ca 29 · Lần 1 · Bật Gemini (nhật ký cũ) · Không phù hợp</summary>
+<p><b>Tai nghe dưới 100k</b> &nbsp; ∅<br>Nguồn phản hồi &nbsp; rules</p><p>Xác nhận thiếu lựa chọn và gợi ý nới yêu cầu</p><aside>Giá thấp nhất 650000 đồng. Không có sản phẩm sẵn hàng đáp ứng đủ điều kiện theo dữ liệu hiện có. Bạn muốn nới yêu cầu nào?</aside>
+<pre>Không có sản phẩm sẵn hàng đáp ứng đủ điều kiện theo dữ liệu hiện có. Bạn muốn nới yêu cầu nào?</pre></details>
+<details data-status="Khớp"><summary><span class="tag">Khớp</span>Ca 29 · Lần 2 · Bật Gemini (nhật ký cũ) · Không phù hợp</summary>
+<p><b>Tai nghe dưới 100k</b> &nbsp; ∅<br>Nguồn phản hồi &nbsp; rules</p><p>Xác nhận thiếu lựa chọn và gợi ý nới yêu cầu</p><aside>Giá thấp nhất 650000 đồng. Không có sản phẩm sẵn hàng đáp ứng đủ điều kiện theo dữ liệu hiện có. Bạn muốn nới yêu cầu nào?</aside>
+<pre>Không có sản phẩm sẵn hàng đáp ứng đủ điều kiện theo dữ liệu hiện có. Bạn muốn nới yêu cầu nào?</pre></details>
+<details data-status="Khớp"><summary><span class="tag">Khớp</span>Ca 29 · Lần 3 · Bật Gemini (nhật ký cũ) · Không phù hợp</summary>
+<p><b>Tai nghe dưới 100k</b> &nbsp; ∅<br>Nguồn phản hồi &nbsp; rules</p><p>Xác nhận thiếu lựa chọn và gợi ý nới yêu cầu</p><aside>Giá thấp nhất 650000 đồng. Không có sản phẩm sẵn hàng đáp ứng đủ điều kiện theo dữ liệu hiện có. Bạn muốn nới yêu cầu nào?</aside>
+<pre>Không có sản phẩm sẵn hàng đáp ứng đủ điều kiện theo dữ liệu hiện có. Bạn muốn nới yêu cầu nào?</pre></details>
+<details data-status="Khớp"><summary><span class="tag">Khớp</span>Ca 30 · Lần 1 · Bật Gemini (nhật ký cũ) · Không phù hợp</summary>
+<p><b>Webcam dưới 500k</b> &nbsp; ∅<br>Nguồn phản hồi &nbsp; rules</p><p>Xác nhận thiếu lựa chọn và gợi ý nới yêu cầu</p><aside>Giá thấp nhất 1990000 đồng. Không có sản phẩm sẵn hàng đáp ứng đủ điều kiện theo dữ liệu hiện có. Bạn muốn nới yêu cầu nào?</aside>
+<pre>Không có sản phẩm sẵn hàng đáp ứng đủ điều kiện theo dữ liệu hiện có. Bạn muốn nới yêu cầu nào?</pre></details>
+<details data-status="Khớp"><summary><span class="tag">Khớp</span>Ca 30 · Lần 2 · Bật Gemini (nhật ký cũ) · Không phù hợp</summary>
+<p><b>Webcam dưới 500k</b> &nbsp; ∅<br>Nguồn phản hồi &nbsp; rules</p><p>Xác nhận thiếu lựa chọn và gợi ý nới yêu cầu</p><aside>Giá thấp nhất 1990000 đồng. Không có sản phẩm sẵn hàng đáp ứng đủ điều kiện theo dữ liệu hiện có. Bạn muốn nới yêu cầu nào?</aside>
+<pre>Không có sản phẩm sẵn hàng đáp ứng đủ điều kiện theo dữ liệu hiện có. Bạn muốn nới yêu cầu nào?</pre></details>
+<details data-status="Khớp"><summary><span class="tag">Khớp</span>Ca 30 · Lần 3 · Bật Gemini (nhật ký cũ) · Không phù hợp</summary>
+<p><b>Webcam dưới 500k</b> &nbsp; ∅<br>Nguồn phản hồi &nbsp; rules</p><p>Xác nhận thiếu lựa chọn và gợi ý nới yêu cầu</p><aside>Giá thấp nhất 1990000 đồng. Không có sản phẩm sẵn hàng đáp ứng đủ điều kiện theo dữ liệu hiện có. Bạn muốn nới yêu cầu nào?</aside>
+<pre>Không có sản phẩm sẵn hàng đáp ứng đủ điều kiện theo dữ liệu hiện có. Bạn muốn nới yêu cầu nào?</pre></details>
+</div></section><footer><a href="#top">Về đầu trang ↑</a></footer></main>
+<script>
+const result=document.getElementById('status'), q=document.getElementById('q'), rows=[...document.querySelectorAll('#answers details')];
+const norm=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/g,'d');
+const values=rows.map(r=>norm(r.textContent));
+function apply(){
+ let count=0;
+ rows.forEach((r,i)=>{r.hidden=(result.value!==''&&r.dataset.status!==result.value)||!values[i].includes(norm(q.value.trim()));if(!r.hidden)count++});
+ document.getElementById('count').textContent=count+' / '+rows.length+' lượt';
+}
+q.addEventListener('input',apply);result.addEventListener('change',apply);apply();
+</script></body></html>

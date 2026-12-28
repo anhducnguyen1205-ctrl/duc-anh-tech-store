@@ -1,0 +1,20 @@
+# Environment & secrets
+backend/.env
+.env
+
+# Python & virtual environments
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Logs & temporary image workflow files
+debug.log
+scripts/image_candidates/
+scripts/catalog_image_archive/
+scripts/__pycache__/
+scripts/.image_revision
+
+# Báo cáo / đề cương tiểu luận ở thư mục gốc
+/*.docx
+/*.pdf

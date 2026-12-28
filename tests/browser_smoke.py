@@ -1,0 +1,553 @@
+"""Local HTML + stubbed network, isolated headless Chrome profile."""
+import re
+import subprocess
+import tempfile
+from pathlib import Path
+import shutil
+import os
+
+ROOT = Path("frontend")
+BROWSER = shutil.which("google-chrome") or os.environ.get("CHROME_PATH",r"C:\Program Files\Google\Chrome\Application\chrome.exe")
+STUB = """
+window.errors = [];
+window.onerror = m => errors.push(String(m));
+window.onunhandledrejection = e => errors.push(String(e.reason));
+const profile = {id:7,role:"admin",email:"test@example.test",full_name:"Demo"};
+localStorage.setItem("dat_user", JSON.stringify(profile));
+localStorage.setItem("dat_token","demo");
+const demo = {id:1,sku:"DAT-01",warranty_months:24,warranty:"24 tháng",video_id:"abcdefghijk",images:["test.jpg","second.jpg","third.jpg"],name:"Keyboard Demo",description:"Bàn phím thử nghiệm.",price:400000,stock:3,category:"ban-phim-co",specs:[],reviews:[],use_cases:["hoc-tap"]};
+const eventId="e93c01ef-6442-4311-a68a-bd9fb1f47aca";
+const interactions=[];
+const eveningQuote={available:false,in_zone:true,fast_type:"express_morning",fast_label:"Giao nhanh sáng mai",
+ delivery_by:"2026-12-29T11:00:00+07:00",standard_from:"2026-12-30",standard_to:"2027-01-01"};
+const chatStats={chats:8,suggested:4,clicked:3,viewed:2,added:2,converted:1,orders:1,completed:1,conversion_rate:25};
+const fixtures = {
+ "/api/auth/me":profile, "/api/categories":[{name:"Bàn phím",code:"ban-phim-co"}],
+ "/api/delivery/express":{available:false,in_zone:false,reason:"Ngoài vùng giao nhanh"},
+ "/api/admin/videos/search":{videos:[{id:"ABCDEFGHIJK",title:"Demo",channel:"Test",views:500}]},
+ "/api/ai/compatibility":{source:"local",answer:"Demo USB-C",specs:"USB-C"},
+ "/api/products":[demo,{...demo,id:2,name:"Mouse Demo"}], "/api/products/1":demo,
+ "/api/admin/receipts":[{ref:"PN-001",supplier:"Đức Anh",full_name:"Demo",created_at:"2026-12-01T02:00:00Z",quantity:2,total:200000,items:[{product_id:1,product_name:demo.name,cost:100000,quantity:2}]}],
+ "/api/admin/combo-costs":[{sku:"DAT-49",name:"Combo",price:990000,cost:785000}],
+ "/api/admin/stock-profit":{covered:1,missing:1,revenue:750000,cost:500000},
+ "/api/admin/dashboard":{"profit":{covered:1,missing:0,revenue:750000,cost:500000},kpi:{pending_revenue:50000,total_revenue:100000}},
+ "/api/admin/operations":{sales:[{name:"Mouse",stock:2,sold:1}],requests:[],soon:[],actions:[],stock:[],chat:{total:5,fallback:2}},
+ "/api/admin/orders":[{id:1,delivery_method:"pickup",status:"completed",payment_method:"cod",items:[]},
+   {id:2,order_code:"DA1002",delivery_method:"pickup",status:"cancelled",payment_method:"vietqr",
+    payment_status:"pending_verification",total_amount:400000,items:[]},
+   {id:3,delivery_method:"delivery",status:"pending",payment_method:"cod",shipping_type:"express_morning",
+    fast_label:"Giao nhanh buổi sáng · Dự kiến trước 11:00 ngày 29/12/2026",total_amount:400000,items:[]}],
+ "/api/orders/my-orders":[{id:1,order_code:"DA1001",delivery_method:"pickup",status:"pending",payment_method:"vietqr",
+    payment_status:"unpaid",total_amount:400000,items:[],vietqr_url:"test.jpg",pickup_expires_at:"2027-02-01T13:00:00Z"}],
+ "/api/orders/1/payment-status":{order_id:1,status:"pending",payment_status:"unpaid"},
+ "/api/admin/reservations":[{id:1,product_name:"Mouse",status:"Hết hạn"}],
+ "/api/chat":{reply:"Test reply",event_id:eventId,recommended_products:[demo]},
+ "/api/admin/chat-conversion":{window_days:7,summary:chatStats,sources:[{...chatStats,source:"fallback"}],
+   products:[{...chatStats,product_id:1,product_name:"Keyboard Demo <Test>"}]}
+};
+window.fetch = async (url, options={}) => {
+ const key = new URL(url,location.href).pathname;
+ if(key==="/api/chat" && innerWidth>768){
+    const lines=[{type:"delta",text:"Test reply"},{type:"done",...fixtures[key]}].map(x=>JSON.stringify(x)).join("\\n");
+    return new Response(lines,{headers:{"Content-Type":"application/x-ndjson"}});
+ }
+ if(key==="/api/chat/"+eventId+"/interaction"){
+    interactions.push(JSON.parse(options.body));
+    return new Response("{}");
+ }
+ if(key==="/api/admin/chat-conversion"){
+    window.reportPeriod=new URL(url,location.href).searchParams.get("period");
+    if(window.reportPeriod==="7d")return new Response(JSON.stringify({window_days:7,summary:{...chatStats,suggested:0}}));
+ }
+ if(key==="/api/ai/setup-builder"){
+    window.setupRequest=JSON.parse(options.body);
+    return new Response(JSON.stringify({...window.setupRequest,products:[],total_price:0}));
+ }
+ if(key==="/api/orders" && options.method==="POST"){
+    window.placedOrder=JSON.parse(options.body);
+    if(placedOrder.shipping_type==="express_morning") return new Response(JSON.stringify({
+      order_id:6,order_code:"DA1006",payment_method:"cod",delivery_method:"delivery",shipping_type:"express_morning",
+      fast_label:"Giao nhanh buổi sáng · Dự kiến trước 11:00 ngày 29/12/2026",total_amount:425000}));
+    return new Response(JSON.stringify({order_id:5,order_code:"DA1005",payment_method:"cod",total_amount:400000,
+      delivery_method:"pickup",pickup_expires_at:"2027-02-01T13:00:00Z"}));
+ }
+ if(key==="/api/admin/orders/2/reconcile-transfer" && options.method==="PATCH"){
+    window.reconciled=JSON.parse(options.body);
+    return new Response(JSON.stringify({status:"cancelled",payment_status:window.reconciled.received?"paid":"unpaid"}));
+ }
+ if(key.startsWith("/api/admin/products/") && options.method==="PUT"){
+    window.productUpdate=JSON.parse(options.body);
+    return new Response(JSON.stringify({product:{...demo,...window.productUpdate}}));
+ }
+ if(key==="/api/admin/receipts" && options.method==="POST"){
+   window.savedReceipt=JSON.parse(options.body);
+   return new Response(JSON.stringify({id:2}));
+ }
+ return new Response(JSON.stringify(fixtures[key] ?? []),{headers:{"Content-Type":"application/json"}});
+};
+window.lucide = {createIcons(){}};
+"""
+CHECKS = """
+window.addEventListener("load",async ()=>{
+ const wait = () => new Promise(resolve=>setTimeout(resolve,150));
+ const elem = q=>document.querySelector(q);
+ const waitForOpen = async selector=>{
+   for(let i=0;i<20 && !elem(selector);i++) await new Promise(resolve=>setTimeout(resolve,50));
+   if(!elem(selector)) throw Error("Opening "+selector+" at "+location.hash+" cart="+localStorage.getItem("dat_cart"));
+ };
+ const assert = (test,label)=>{if(!test) throw Error(label)};
+ const result = document.createElement("output");
+ result.id="test-output";
+ try{
+   await wait();
+   for (const theme of ["light","dark"]) {
+     if (document.documentElement.dataset.theme !== theme) elem("#themeToggleBtn").click();
+     await wait();
+     assert(document.documentElement.dataset.theme === theme, "theme switch");
+     const input = elem("#operationsBtn") ? elem("#productSearchInput") : elem("#loginIdentifier");
+     const style = getComputedStyle(input);
+     assert(getComputedStyle(input,"::placeholder").color !== style.backgroundColor,"placeholder");
+     for (const button of document.querySelectorAll(".hero-slide button, .budget-feature button, .bento-o2o button")) {
+       const bounds = button.getBoundingClientRect();
+       const card = button.closest(".hero-slide,.budget-feature,.bento-o2o").getBoundingClientRect();
+       assert(button.scrollWidth <= button.clientWidth + 1 && button.scrollHeight <= button.clientHeight + 1
+         && bounds.top >= card.top - 1 && bounds.left >= card.left - 1
+         && bounds.bottom <= card.bottom + 1 && bounds.right <= card.right + 1,"banner "+button.textContent);
+     }
+   }
+   if(elem("#operationsBtn")){
+     if(profile.role!=="admin"){
+       const warehouse=profile.role==="warehouse";
+       assert(elem(".tab-panel.active").id===(warehouse?"tab-retail":"tab-orders"),"staff tab");
+       assert(!elem("#stockProfit") && Boolean(elem("#receiptForm"))===warehouse,"staff permissions");
+       assert(elem("[data-tab=customers]").style.display==="none","restricted navigation");
+       assert(!elem("[data-reconcile]"),"staff cannot reconcile");
+       assert(elem("[data-tab=advice]").style.display==="none" && !window.reportPeriod,"staff report hidden");
+     }else{
+     elem("[data-tab=advice]").click();
+     await wait();
+     assert(window.reportPeriod==="30d" && elem("#adviceRate")?.textContent==="25%","conversion rate");
+     assert(elem("#adviceReport").textContent.includes("Keyboard Demo <Test>") && !elem("#adviceReport test"),"escaped product");
+     assert(elem("#adviceReport").scrollWidth<=elem("#adviceReport").clientWidth+1,"report width");
+     elem('[data-period="7d"]').click();
+     await wait();
+     assert(elem(".advice-empty") && !elem("#adviceRate"),"empty period");
+     elem('[data-period="all"]').click();
+     await wait();
+     assert(window.reportPeriod==="all" && elem("#adviceRate"),"all periods");
+     elem("[data-tab=retail]").click();
+     await wait();
+     assert(elem("#receiptForm") && !elem("#dealForm") && elem("#pageTitle").textContent==="Nhập kho","retail admin");
+     assert(elem("#dashboardProfit").textContent.includes("33,33%"),"profit margin");
+     assert(elem("#comboCosts").textContent.includes("205.000"),"combo profit");
+     assert(elem("#profitNumbers").textContent.includes("250.000"),"gross profit");
+     const setValue=(input,value)=>{ input.value=value; input.dispatchEvent(new Event("input",{bubbles:true})); };
+     setValue(elem("#findReceipt"),"duc anh");
+     assert(elem(".stock-entry summary").textContent.includes("PN-001"),"supplier filter");
+     setValue(elem("#receiptForm [name=supplier]"),"Demo");
+     elem("#addStockLine").click();
+     const lines=document.querySelectorAll(".stock-line");
+     assert(lines.length===2,"add stock line");
+     lines.forEach((line,i)=>{
+       setValue(line.querySelector(".stock-name"),elem("#stockProducts").options[i].value);
+       setValue(line.querySelector(".stock-cost"),"100000");
+       setValue(line.querySelector(".stock-qty"),String(i+1));
+     });
+     assert(elem("#stockAmount").textContent.includes("300.000"),"stock total");
+     assert(elem("#receiptForm").scrollWidth<=elem("#receiptForm").clientWidth+1,"receipt width");
+     elem("#receiptForm").requestSubmit();
+     assert(elem("#confirmModalMessage").textContent.includes("300.000"),"confirm receipt");
+     elem("#confirmCancelBtn").click();
+     await wait();
+     lines[1].querySelector(".stock-remove").click();
+     assert(elem("#stockAmount").textContent.includes("100.000"),"remove line");
+     assert(!window.savedReceipt,"cancel must not write");
+     elem("#addStockLine").click();
+     const second=document.querySelectorAll(".stock-line")[1];
+     setValue(second.querySelector(".stock-name"),elem("#stockProducts").options[1].value);
+     setValue(second.querySelector(".stock-cost"),"200000");
+     elem("#receiptForm").requestSubmit();
+     elem("#confirmOkBtn").click();
+     await wait();
+     assert(window.savedReceipt?.items.length===2 && window.savedReceipt.items[1].cost===200000,"save multiple lines");
+     elem("[data-tab=products]").click();
+     elem(".js-edit-product").click();
+     assert(elem("#prodVideo").value.endsWith("abcdefghijk"),"video edit");
+     assert(elem("#prodWarrantyDuration").value==="24" && elem("#prodWarrantyType").value==="months","warranty editor");
+     elem("#findVideo").click();
+     await wait();
+     assert(elem("#videoPreview iframe")?.src.endsWith("ABCDEFGHIJK?rel=0"),"video preview");
+     elem("#clearVideo").click();
+     assert(!elem("#videoPreview iframe") && !elem("#prodVideo").value,"video clear");
+     elem("#prodDescription").value="New description";
+     elem("#productForm").requestSubmit();
+     await wait();
+     assert(window.productUpdate && !("stock" in productUpdate),"description edit preserves stock");
+     assert(!("warranty_months" in productUpdate) && !("warranty_test_days" in productUpdate),"edit preserves warranty");
+     elem(".js-edit-product").click();
+     const initialStock=Number(elem("#prodStock").value);
+     elem("#prodStock").value=String(initialStock+1);
+     setValue(elem("#prodWarrantyType"),"days");
+     elem("#prodWarrantyDuration").value="7";
+     elem("#productForm").requestSubmit();
+     await wait();
+     assert(productUpdate.stock===initialStock+1 && productUpdate.expected_stock===initialStock,"stock edit includes original");
+     assert(productUpdate.warranty_months===null && productUpdate.warranty_test_days===7,"test days replace months");
+     elem("[data-tab=orders]").click();
+     await wait();
+     assert(elem('#ordersTableBody [data-order-id="3"]').textContent.includes("11:00 ngày 29/12/2026"),"morning handoff visible to staff");
+     elem("[data-reconcile=received]").click();
+     assert(elem("#confirmModalMessage").textContent.includes("hoàn tiền"),"check cancelled transfer");
+     elem("#confirmOkBtn").click();
+     await wait();
+     assert(window.reconciled?.received && !elem("[data-reconcile]"),"admin reconciliation");
+     assert(elem('#ordersTableBody [data-order-id="2"] .badge-pay-refund')?.textContent.includes("Cần hoàn tiền"),"refund badge");
+     elem("#operationsBtn").click();
+     await wait();
+     assert(elem("#opsDialog").getBoundingClientRect().width <= innerWidth,"operations width");
+     assert(elem("#opsContent").innerText.includes("5 lượt"),"metrics");
+     assert(elem("#pendingRevenue").textContent.includes("50.000"),"pending");
+     assert(elem(".js-order-status").disabled,"terminal order");
+     assert(elem(".js-reservation-status").disabled,"expired");
+     }
+   }else{
+     assert(!elem("#offers"),"no promotion bar");
+     const tabs = [...document.querySelectorAll("[data-hero-tab]")];
+     const slides = [...document.querySelectorAll(".hero-slide")];
+     assert(slides.length===4 && tabs.length===slides.length,"featured collections");
+     const checkSlide = index=>{
+       assert(slides.every((slide,i)=>slide.inert===(i!==index)
+         && slide.classList.contains("is-active")===(i===index)
+         && tabs[i].getAttribute("aria-controls")===slide.id
+         && tabs[i].getAttribute("aria-pressed")===String(i===index)), "active slide "+index);
+       assert(getComputedStyle(elem(".hero-controls")).color===getComputedStyle(slides[index]).color,
+         "controls follow slide text color "+index);
+       assert(slides[index].querySelector(".hero-slide-content").getBoundingClientRect().bottom
+         <=elem(".hero-controls").getBoundingClientRect().top,"banner overlap "+index);
+     };
+     tabs.forEach((tab,index)=>{tab.click();checkSlide(index)});
+     const carousel = elem("#heroMainSlider");
+     assert(carousel.querySelectorAll(".hero-nav button").length===2,"two carousel arrows");
+     carousel.dispatchEvent(new PointerEvent("pointerenter",{pointerType:"mouse"}));
+     elem("#heroMainNext").click();
+     checkSlide(0);
+     elem("#heroMainPrev").click();
+     checkSlide(3);
+     await new Promise(resolve=>setTimeout(resolve,7100));
+     checkSlide(3);
+     carousel.dispatchEvent(new PointerEvent("pointerleave",{pointerType:"mouse"}));
+     await new Promise(resolve=>setTimeout(resolve,7100));
+     checkSlide(0);
+     tabs[3].dispatchEvent(new KeyboardEvent("keydown",{key:"ArrowRight"}));
+     checkSlide(0);
+     assert(document.activeElement===tabs[0],"keyboard slide focus");
+     elem("#heroBuildSetup").click();
+     assert(elem("#aiComboModal.open") && !window.setupRequest,"custom budget");
+     elem("#aiComboModal .modal-close").click();
+     for(const [budget,need] of [[2000000,"hoc-tap"],[3500000,"gaming-pc"]]){
+       elem('[data-budget="'+budget+'"]').click();
+       await wait();
+       assert(elem("#aiComboModal.open") && Number(elem("#aiBudgetSlider").value)===budget
+         && elem("#aiUseCaseChips .ai-chip.active")?.dataset.usecase===need
+         && window.setupRequest?.budget===budget && window.setupRequest.use_case===need,"preset "+need);
+       elem("#aiComboModal .modal-close").click();
+     }
+     const search = elem("#globalSearchInput");
+     search.focus();
+     assert(elem("#smartSearchDropdown.open"),"text search");
+     search.dispatchEvent(new KeyboardEvent("keydown",{key:"Escape"}));
+     assert(!elem("#smartSearchDropdown.open"),"close text search");
+     assert(elem("#holdProduct").options.length===3,"product picker");
+     elem("#datChatToggleBtn").click();
+     elem("#datChatInput").value="xin chào";
+     elem("#datChatForm").requestSubmit();
+     await wait();
+     assert(localStorage.getItem("dat_chat_7")?.includes("Test reply"),"chat history");
+     elem(".chat-vote button").click();
+     await wait();
+     assert(elem(".chat-vote").innerText.includes("Cảm ơn"),"rating");
+     elem(".dat-rec-btn.primary").click();
+     assert(interactions.length===1 && interactions[0].action==="cart","direct chat add");
+     assert(JSON.parse(localStorage.getItem("dat_cart"))[0].chatEventId===eventId,"direct cart link");
+     localStorage.removeItem("dat_cart");
+     elem(".dat-rec-btn:not(.primary)").click();
+     await wait();
+     assert(interactions[1]?.action==="view" && interactions[1].product_id===1,"chat detail view");
+     assert(elem("[data-shop-policy]").textContent==="Bảo hành 24 tháng","term near price");
+     elem("[data-shop-policy]").click();
+     assert(elem("#footerPolicyDialog").open && elem("#productPolicyCard").innerText.includes("Bảo hành 24 tháng"),"specific policy");
+     elem("#footerPolicyDialog").close();
+     elem("#deviceForm [name=device]").value="Laptop USB-C";
+     elem("#deviceForm").requestSubmit();
+     await wait();
+     assert(elem("#deviceForm output").textContent.includes("Demo USB-C"),"compatibility");
+     const thumbs = elem("#detailGalleryThumbs").getBoundingClientRect();
+     const firstThumb = elem("[data-gallery-idx]").getBoundingClientRect();
+     const reviewThumb = elem("#reviewToggle").getBoundingClientRect();
+     assert(Math.abs(firstThumb.width - firstThumb.height) < 2 && Math.abs(reviewThumb.height - firstThumb.height) < 2, "square thumbnails");
+     assert(firstThumb.left >= thumbs.left - 1 && reviewThumb.right <= thumbs.right + 1
+       && Math.abs(firstThumb.left - thumbs.left - (thumbs.right - reviewThumb.right)) < 2, "centered thumbnails");
+     const commitments = elem(".detail-commitments").getBoundingClientRect();
+     assert(elem("#insightTitle").innerText.trim()==="Tóm tắt sản phẩm", "fallback label");
+     assert(elem(".product-insight").innerText.includes("Học tập"),"usage label");
+     assert(elem(".product-insight").getBoundingClientRect().top >= commitments.bottom,"summary position");
+     if (innerWidth <= 768) {
+       assert(commitments.top > elem("#detailBuyNowBtn").getBoundingClientRect().bottom, "mobile commitments below purchase");
+       assert(elem(".detail-price-box").getBoundingClientRect().top < innerHeight, "mobile price visible");
+     } else {
+       assert(commitments.top - thumbs.bottom <= 16, "commitments spacing");
+     }
+     assert(!!elem(".detail-page-tools #floatingActions") === (innerWidth <= 1350), "support placement");
+     assert(!elem(".reviews-score-big") && !elem(".reviews-stars-display"),"no rating until first review");
+     assert(elem(".detail-promo-vouchers-block").hidden && !elem("[data-copy-voucher]"),"no mock promotion");
+     assert(elem("#detailHoldBtn") && !elem("#productDetailBody").innerText.includes("Có máy mẫu"),"hold available");
+     const deliveryBox = elem("#detailDelivery").getBoundingClientRect();
+     assert(!elem(".detail-left").textContent.includes("2H") && document.querySelectorAll(".detail-commit-card").length===3
+       && elem("#detailExpress").textContent.includes("Hỏa tốc 2H"), "one express offer below price");
+     assert(deliveryBox.top >= elem(".detail-price-box").getBoundingClientRect().bottom
+       && deliveryBox.bottom <= elem(".detail-actions-wrap").getBoundingClientRect().top
+       && elem(".assist").getBoundingClientRect().top >= elem("#detailBuyNowBtn").getBoundingClientRect().bottom,
+       "delivery before quantity and compatibility after purchase buttons");
+     assert(elem("#detailAreaBtn").offsetHeight>=44 && elem("#detailHoldBtn").offsetHeight>=44
+       && elem("#detailDelivery").clientWidth===elem("#detailDelivery").scrollWidth, "delivery controls fit");
+     const standardFee = elem("#detailStandardTime").parentElement.nextElementSibling;
+     assert(elem("#detailAreaAction").innerText === "Chọn khu vực"
+       && elem("#detailExpress .delivery-fee").hidden && standardFee.innerText === "25.000₫","delivery before area selection");
+     elem("#detailQtyInc").click();
+     assert(standardFee.innerText === "Miễn phí","shipping threshold on product");
+     elem("#detailQtyDec").click();
+     assert(standardFee.innerText === "25.000₫","shipping fee restored");
+     elem("#datChatToggleBtn").click();
+     assert(document.body.classList.contains("dat-chat-open"), "open chat from detail");
+     elem("#datChatMinimizeBtn").click();
+     assert(!elem("#reviewPlayer iframe"),"lazy video");
+     elem("#reviewToggle").click();
+     assert(elem("#reviewPlayer iframe")?.src.endsWith("abcdefghijk?autoplay=1&rel=0"),"video player");
+     const dialog = elem("#reviewPlayer");
+     const size = elem("#reviewPlayer iframe").getBoundingClientRect();
+     assert(dialog.open && size.width >= Math.min(innerWidth * .94, 1199)
+       && Math.abs(size.height - size.width * 9/16) < 1 && dialog.offsetHeight <= innerHeight,"video size "+size.width+"x"+size.height);
+     assert(elem("#detailImgBox").offsetWidth && elem("#reviewToggle img"),"gallery remains");
+     elem("#reviewPlayer button").click();
+     await wait();
+     assert(!dialog.open && !elem("#reviewPlayer iframe"),"video stop");
+     elem("#reviewToggle").click();
+     dialog.click();
+     assert(!dialog.open,"backdrop close");
+     elem("[data-gallery-idx]").click();
+     assert(elem("[data-list-action]").offsetWidth>0,"favorites visible");
+     elem("[data-list-action]").click();
+     assert(localStorage.getItem("dat_likes_7")==="[1]","like");
+     assert(localStorage.getItem("dat_recent_7")==="[1]","recent");
+     elem("[data-shop-policy]").click();
+     assert(elem("#footerPolicyDialog").open,"policy");
+     elem("#footerPolicyDialog").close();
+     elem("#detailAddCartBtn").click();
+     assert(interactions[2]?.action==="cart","detail cart link");
+     elem("#detailBackBtn").click();
+     await waitForOpen("#productDetailPage:not(.open)");
+     assert(!elem("#productDetailPage.open") && elem("body > #floatingActions"), "restore support on home");
+     demo.stock=0;
+     window.openCartDrawer();
+     await wait();
+     assert(elem("[data-cart-action=increase]").disabled && elem("#proceedCheckoutBtn").disabled,"empty stock");
+     assert(elem(".cart-stock-warning").innerText.includes("hết hàng"),"stock warning");
+     elem("#closeCartBtn").click();
+     demo.stock=3;
+     window.openCartDrawer();
+     await wait();
+     assert(!elem("#proceedCheckoutBtn").disabled,"stock replenished");
+     elem("[data-cart-action=increase]").click();
+     demo.stock=1;
+     localStorage.setItem("dat_user",JSON.stringify({...profile,address:"Phường Thủ Đức, TP.HCM"}));
+     elem("#proceedCheckoutBtn").click();
+     await wait();
+     assert(elem("#confirmOrderBtn").disabled && !elem("#editCartStockBtn").hidden,"shortage in checkout");
+     assert(elem("#coShipExpressItem input").disabled && elem("#coShipStandardItem input").checked
+        && elem("#expressHint").textContent==="Ngoài vùng giao nhanh","no express when unavailable");
+     fixtures["/api/delivery/express"]={available:true};
+     elem("#editCartStockBtn").click();
+     await wait();
+     elem("[data-cart-action=decrease]").click();
+     assert(!elem("#proceedCheckoutBtn").disabled,"correct quantity");
+     elem("#proceedCheckoutBtn").click();
+     await wait();
+     assert(!elem("#coShipExpressItem input").disabled && elem("#coShipExpressItem input").checked
+        && elem("#expressHint").hidden,"express when available");
+     elem("#coPhone").value="0900000000";
+     elem('[name=coDeliveryMethod][value=pickup]').click();
+     elem("#checkoutFormView").requestSubmit();
+     await wait();
+     assert(window.placedOrder?.items[0].chat_event_id===eventId,"referral at checkout");
+     assert(elem("#checkoutDeliveryNotice").textContent.includes("20:00"),"pickup expiry in Vietnam");
+     elem("#continueShopBtn").click();
+     window.addToCart(demo,1);
+     assert(!JSON.parse(localStorage.getItem("dat_cart"))[0].chatEventId && interactions.length===3,"ordinary add");
+     window.openTrackOrderModal();
+     await wait();
+     elem("[data-rescan-vietqr]").click();
+     await wait();
+     assert(elem("#checkoutSuccessView .vietqr-card") && elem("#confirmTransferBtn"),"unpaid QR");
+     fixtures["/api/orders/1/payment-status"].status="cancelled";
+     await new Promise(resolve=>setTimeout(resolve,3100));
+     assert(elem("#viewCancelledOrder") && !elem(".vietqr-card") && !elem("#confirmTransferBtn"),"cancelled QR removed");
+     elem("#viewCancelledOrder").click();
+     await wait();
+     elem("[data-rescan-vietqr]").click();
+     await wait();
+     assert(!elem("[data-rescan-vietqr]") && !elem(".vietqr-card"),"stale QR blocked before reopening");
+     fixtures["/api/orders/1/payment-status"].status="pending";
+     fixtures["/api/orders/1/confirm-transfer"]={payment_status:"pending_verification"};
+     window.openTrackOrderModal();
+     await wait();
+     elem("[data-rescan-vietqr]").click();
+     await wait();
+     elem("#confirmTransferBtn").click();
+     await wait();
+     assert(!elem(".vietqr-card") && !elem("#confirmTransferBtn") && elem("#vietqrStatusSection").textContent.includes("Đã báo"),"reported payment hides QR");
+     assert(!elem("#checkoutDeliveryNotice").textContent.includes("tự hủy"),"reported transfer suspends expiry");
+     elem('#checkoutModal [data-close-modal="checkoutModal"]').click();
+     await wait();
+     demo.stock=0;
+     window.openProductDetail(1);
+     await wait();
+     assert(!elem("#detailDelivery") && !elem("#detailHoldBtn") && elem(".detail-commitments").textContent.includes("Đăng ký báo hàng") && elem("[data-list-action=alerts]") && elem("#detailBuyNowBtn").disabled,"out of stock has alerts only");
+     demo.stock=3;
+     demo.highlights=["USB-C","Bluetooth","Pin 250 giờ"];
+     fixtures["/api/vouchers/public"]=[{code:"PUBLIC",discount_value:50000,min_order_value:500000},
+       {code:"PRIVATE",discount_value:100000,allowed_email:"buyer@example.test"}];
+     window.openProductDetail(1);
+     await wait();
+     assert(elem("[data-copy-voucher=PUBLIC]") && !elem("[data-copy-voucher=PRIVATE]")
+       && elem("#detailPromoVouchers").textContent.includes("Còn thiếu 100.000"),"minimum spend and private codes");
+     elem("#detailQtyInc").click();
+     assert(elem("#detailPromoVouchers").textContent.includes("Đủ giá trị tối thiểu"),"voucher updates with quantity");
+     const pickArea = async name => {
+       [...document.querySelectorAll("#addrGridList .addr-grid-item")].find(button=>button.textContent.includes(name)).click();
+       await wait();
+     };
+     const highlights = elem(".detail-spec-grid").getBoundingClientRect();
+     assert(elem("#detailDelivery").getBoundingClientRect().bottom <= highlights.top
+       && highlights.bottom <= elem(".detail-actions-wrap").getBoundingClientRect().top,
+       "highlights between delivery estimate and quantity");
+     const previousProfile = localStorage.getItem("dat_user");
+     fixtures["/api/delivery/express"]={available:true, in_zone:true, express_by:"2026-12-28T12:00:00+07:00",
+       standard_from:"2026-12-30",standard_to:"2027-01-01"};
+     elem("#detailAreaBtn").click();
+     await pickArea("Hồ Chí Minh");
+     await pickArea("Phường Thủ Đức");
+     assert(!elem("#addressDrawer.open") && elem("#productDetailPage.open") && !elem("#productDetailPage").inert
+       && elem("#detailExpressTime").textContent.includes("12:00 hôm nay")
+       && elem("#detailStandardTime").textContent.includes("30/12 – 01/01"), "select ward to see both delivery estimates");
+     fixtures["/api/delivery/express"]=eveningQuote;
+     elem("#detailAreaBtn").click();
+     await wait();
+     await pickArea("Phường Thủ Đức");
+     assert(elem("#detailExpress strong").textContent==="Giao nhanh sáng mai"
+       && elem("#detailExpressTime").textContent.includes("11:00 ngày 29/12")
+       && !elem("#detailExpress .delivery-fee").hidden,"evening product forecast");
+     fixtures["/api/delivery/express"]={available:false,in_zone:false};
+     elem("#detailAreaBtn").click();
+     await wait();
+     await pickArea("Phường Dĩ An");
+     assert(elem("#detailExpressTime").textContent.includes("Ngoài khu vực") && elem("#detailExpress .delivery-fee").hidden
+       && localStorage.getItem("dat_user") === previousProfile,"area change without overwriting profile");
+     elem("#detailHoldBtn").click();
+     await waitForOpen("#showroomModal.open");
+     assert(elem("#showroomModal.open") && elem("#holdProduct").value==="1","reserve the current product");
+     elem('#showroomModal [data-close-modal="showroomModal"]').click();
+     const kit={...demo,id:3,name:"Combo",component_ids:[1,2],stock:3,category:"combo-setup"};
+     fixtures["/api/products"].push(kit);
+     window.addToCart(kit,3);
+     window.openCartDrawer();
+     await wait();
+     assert(elem("#proceedCheckoutBtn").disabled && elem(".cart-stock-warning")?.textContent.includes("cho cả giỏ"),"shared component shortage");
+     elem("#closeCartBtn").click();
+     localStorage.clear();
+     window.dispatchEvent(new Event("dat-account"));
+     for(let attempt=0;attempt<2;attempt++){
+       window.openProductDetail(1);
+       await wait();
+       if(!attempt){
+         assert(elem("#detailAreaAction").textContent==="Chọn khu vực","no previous account area");
+         elem("#detailAreaBtn").click();
+         await pickArea("Hồ Chí Minh");
+         await pickArea("Phường Thủ Đức");
+       }
+       elem("#detailBuyNowBtn").click();
+       await waitForOpen("#authModal.open");
+       assert(elem("#authModal.open") && JSON.parse(localStorage.getItem("dat_cart"))[0].quantity===1,"retry buy now "+attempt);
+       if(!attempt) elem("#authModal .auth-clean-close").click();
+       else elem("#guestCheckoutBtn").click();
+       await wait();
+     }
+     await waitForOpen("#checkoutModal.open");
+     assert(elem("#coAddressTrigger").textContent.includes("Phường Thủ Đức") && !elem("#coShipSpeedList").offsetWidth
+       && elem("#coShipNeedAddrText").textContent.includes("Bổ sung số nhà"),"guest area needs a street before shipping");
+     elem("#coAddressTrigger").click();
+     assert(elem("#addrStreetInput").offsetWidth && !elem("#addrStreetInput").value,"guest completes address");
+     elem("#addrStreetInput").value="12 Đường A";
+     elem("#addrStreetInput").dispatchEvent(new Event("input",{bubbles:true}));
+     fixtures["/api/delivery/express"]={...eveningQuote,refresh_after_ms:350};
+     elem("#addrConfirmBtn").click();
+     await wait();
+     assert(elem("#coShipSpeedList").offsetWidth && elem("#coAddressTrigger").textContent.includes("12 Đường A"),"shipping after street");
+     const fastInput=elem("#coShipExpressItem input");
+     assert(fastInput.checked && fastInput.value==="express_morning" && elem("#coShipExpressItem").textContent.includes("11:00 ngày 29/12")
+       && elem("#coExpressFeeLabel").textContent===elem("#coStandardFeeLabel").textContent,"guest morning delivery selected with normal delivery fee");
+     elem("#coShipStandardItem input").click();
+     fixtures["/api/delivery/express"]={...eveningQuote,fast_label:"Giao nhanh sáng nay",refresh_after_ms:350};
+     await wait(); await wait();
+     assert(elem("#coShipExpressItem strong").textContent==="Giao nhanh sáng nay"
+       && elem("#coShipStandardItem input").checked,"midnight preserves standard selection");
+     fastInput.click();
+     fixtures["/api/delivery/express"]={available:true,fast_type:"express_2h",fast_label:"Hỏa tốc 2H",delivery_by:"2026-12-29T10:00:00+07:00"};
+     await wait(); await wait();
+     assert(fastInput.value==="express_2h" && fastInput.checked && elem("#coShipExpressItem").classList.contains("active"),
+       "automatic return to 2h at opening");
+     elem('#checkoutModal [data-close-modal="checkoutModal"]').click();
+     localStorage.setItem("dat_token","demo");
+     localStorage.setItem("dat_user",JSON.stringify({...profile,address:"128 Võ Văn Ngân, TP. Thủ Đức, TP.HCM"}));
+     window.dispatchEvent(new Event("dat-account"));
+     fixtures["/api/delivery/express"]=eveningQuote;
+     window.openCheckoutModal();
+     await wait();
+     elem("#coPhone").value="0900000000";
+     elem("#checkoutFormView").requestSubmit();
+     await wait();
+     assert(placedOrder.shipping_type==="express_morning" && placedOrder.expected_delivery_date==="2026-12-29"
+       && elem("#checkoutDeliveryNotice").textContent.includes("11:00 ngày 29/12/2026"),"morning deadline at submit and confirmation");
+   }
+ }catch(e){errors.push(e.stack)}
+ result.textContent=errors.length ? errors.join(" | ") : "PASS";
+ document.body.append(result);
+});
+"""
+
+
+def run(name,width,role="admin"):
+    html = (ROOT/name).read_text("utf8")
+    html = re.sub(r"<link\b[^>]*>|<script src=\"https[^>]*></script>", "", html)
+    css = (ROOT/("styles.css" if name=="index.html" else "admin.css")).read_text("utf8")
+    html = html.replace("</head>","<style>"+css+"</style></head>")
+    html = html.replace("<head>",'<head><meta charset="utf-8"><script>'+STUB.replace('role:"admin"',f'role:"{role}"')+'</script>',1)
+    html = re.sub(r'<script src="([^"]+)"[^>]*></script>',
+                  lambda m:'<script>'+ (ROOT/m[1]).read_text("utf8")+'</script>',html)
+    html = html.replace("</body>","<script>"+CHECKS+"</script></body>")
+    with tempfile.TemporaryDirectory() as tmp:
+        page = Path(tmp)/name
+        page.write_text(html,"utf8")
+        result = subprocess.run([BROWSER,"--headless","--disable-gpu","--disable-background-networking",
+            "--no-first-run","--user-data-dir="+tmp+"/profile","--window-size="+str(width)+",900",
+            "--virtual-time-budget=34000","--dump-dom",page.as_uri()],capture_output=True,
+            encoding="utf8",errors="replace",timeout=35)
+        found = re.search(r'<output id="test-output">(.*?)</output>',result.stdout,re.S)
+        msg = found[1] if found else result.stderr[-500:]
+        print(name,width,role,msg[:650])
+        return msg=="PASS"
+
+
+if __name__ == "__main__":
+    checks = [run(page,width) for page in ("index.html","admin.html") for width in (390,1440)]
+    checks.extend(run("admin.html",390,role) for role in ("sales","warehouse"))
+    raise SystemExit(0 if all(checks) else 1)

@@ -1,0 +1,1956 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Đức Anh Tech — Phụ Kiện Công Nghệ, Gear Gaming & Setup AI Thủ Đức</title>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <meta name="description" content="Đức Anh Tech — Bàn phím cơ, chuột gaming, âm thanh, sạc nhanh GaN, phụ kiện setup tối giản. Giao 2H tùy khu vực TP.HCM & trải nghiệm trực tiếp tại Cửa hàng Thủ Đức." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <script>
+    (function () {
+      const savedTheme = localStorage.getItem("dat_theme") || "light";
+      document.documentElement.setAttribute("data-theme", savedTheme);
+    })();
+  </script>
+</head>
+<body>
+  <!-- =====================================================================
+       0. TOP ANNOUNCEMENT BAR (SEAMLESS CSS MARQUEE)
+       ===================================================================== -->
+  <div class="top-announcement-bar" role="region" aria-label="Thông báo ưu đãi Đức Anh Tech">
+    <div class="top-bar">
+      <div class="marquee-track">
+        <div class="marquee-group">
+          <span class="marquee-item">Giao 2H tùy khu vực TP.HCM · Miễn phí giao từ 500.000đ</span>
+          <span class="marquee-dot" aria-hidden="true"></span>
+          <span class="marquee-item">Bảo hành từng sản phẩm · Đổi trả tại Thủ Đức</span>
+          <span class="marquee-dot" aria-hidden="true"></span>
+          <span class="marquee-item">Trải nghiệm thực tế tại Cửa hàng Thủ Đức (8:00 – 21:00)</span>
+          <span class="marquee-dot" aria-hidden="true"></span>
+          <span class="marquee-item">Chọn phụ kiện theo ngân sách với AI</span>
+          <span class="marquee-dot" aria-hidden="true"></span>
+        </div>
+        <div class="marquee-group" aria-hidden="true">
+          <span class="marquee-item">Giao 2H tùy khu vực TP.HCM · Miễn phí giao từ 500.000đ</span>
+          <span class="marquee-dot" aria-hidden="true"></span>
+          <span class="marquee-item">Bảo hành từng sản phẩm · Đổi trả tại Thủ Đức</span>
+          <span class="marquee-dot" aria-hidden="true"></span>
+          <span class="marquee-item">Trải nghiệm thực tế tại Cửa hàng Thủ Đức (8:00 – 21:00)</span>
+          <span class="marquee-dot" aria-hidden="true"></span>
+          <span class="marquee-item">Chọn phụ kiện theo ngân sách với AI</span>
+          <span class="marquee-dot" aria-hidden="true"></span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       1. FULL-WIDTH STICKY HEADER
+       ===================================================================== -->
+  <div class="site-header-wrap" id="siteHeaderWrap">
+    <header class="site-header" role="banner">
+      <a href="#top" id="brandHomeBtn" class="brand-logo" aria-label="Đức Anh Tech Trang chủ" style="display:inline-flex;align-items:center;gap:7px;text-decoration:none;">
+        <svg width="28" height="28" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <g id="storeBrandMark">
+            <path fill-rule="evenodd" clip-rule="evenodd" d="M4 6H17L23 12V24L17 30H4V6ZM9.5 11.5V24.5H14.8L17.5 21.8V14.2L14.8 11.5H9.5Z" fill="currentColor"/>
+            <path d="M20.5 6H26.5L32.5 12V24L26.5 30H20.5L26.5 24V12L20.5 6Z" fill="#E11D48"/>
+          </g>
+        </svg>
+        <span style="display:inline-block;font-size:19px;font-weight:800;line-height:1;letter-spacing:-0.02em;white-space:nowrap;">ĐỨC ANH <span style="color:var(--accent);">TECH</span></span>
+      </a>
+
+      <div class="header-search" id="headerSearchWrap" role="search">
+        <span class="search-icon" aria-hidden="true">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+        </span>
+        <input
+          type="text"
+          id="globalSearchInput"
+          placeholder="Tìm bàn phím cơ, chuột PAW3395, sạc GaN, sò lạnh..."
+          autocomplete="off"
+          aria-expanded="false"
+          aria-controls="smartSearchDropdown"
+          aria-autocomplete="list"
+        />
+        <button type="button" id="searchClearBtn" class="search-clear" title="Xóa tìm kiếm" aria-label="Xóa tìm kiếm">&times;</button>
+        <!-- Smart Search Dropdown -->
+        <div
+          id="smartSearchDropdown"
+          class="smart-search-dropdown"
+          role="region"
+          aria-label="Đề xuất tìm kiếm thông minh"
+          aria-hidden="true"
+        >
+          <!-- Khu vực 1: Sản phẩm nổi bật / Kết quả trực tiếp -->
+          <div class="ssd-section" id="ssdProductsSection">
+            <div class="ssd-section-head">
+              <h3 class="ssd-section-title" id="ssdProductsTitle">Sản phẩm nổi bật</h3>
+            </div>
+            <div class="ssd-product-list" id="ssdProductList"></div>
+            <button type="button" class="ssd-view-all-btn" id="ssdViewAllBtn" hidden></button>
+          </div>
+
+          <!-- Khu vực 2: Tìm kiếm gần đây -->
+          <div class="ssd-section ssd-divider" id="ssdRecentSection" hidden>
+            <div class="ssd-section-head">
+              <h3 class="ssd-section-title">Tìm kiếm gần đây</h3>
+              <button type="button" class="ssd-clear-all-btn" id="ssdClearRecentBtn">Xoá tất cả</button>
+            </div>
+            <div class="ssd-recent-list" id="ssdRecentList"></div>
+          </div>
+
+          <!-- Khu vực 3: Xu hướng tìm kiếm -->
+          <div class="ssd-section ssd-divider" id="ssdTrendingSection">
+            <div class="ssd-section-head">
+              <h3 class="ssd-section-title">Xu hướng tìm kiếm</h3>
+            </div>
+            <div class="ssd-trending-chips" id="ssdTrendingChips"></div>
+          </div>
+
+          <!-- Khu vực 4: Gợi ý cho bạn -->
+          <div class="ssd-section ssd-divider" id="ssdShortcutsSection">
+            <div class="ssd-section-head">
+              <h3 class="ssd-section-title">Gợi ý cho bạn</h3>
+            </div>
+            <div class="ssd-shortcuts-grid" id="ssdShortcutsGrid"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <button type="button" id="trackOrderBtn" class="hdr-btn hdr-btn-ghost" title="Tra cứu đơn hàng">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path>
+            <polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline>
+            <line x1="12" y1="22.08" x2="12" y2="12"></line>
+          </svg>
+          <span class="btn-label-desktop">Tra cứu đơn</span>
+        </button>
+
+        <button type="button" id="openCartBtn" class="hdr-btn hdr-btn-ghost cart-btn" title="Giỏ hàng">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="9" cy="21" r="1"></circle>
+            <circle cx="20" cy="21" r="1"></circle>
+            <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+          </svg>
+          <span class="btn-label-desktop">Giỏ hàng</span>
+          <span id="cartBadge" class="cart-badge">0</span>
+        </button>
+
+        <button type="button" id="themeToggleBtn" class="hdr-btn hdr-btn-ghost hdr-btn-icon" title="Chuyển chế độ Sáng / Tối" aria-label="Chuyển chế độ Sáng Tối">
+          <span id="themeToggleIcon" class="hdr-icon-slot" aria-hidden="true">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+            </svg>
+          </span>
+        </button>
+
+        <span class="header-divider" aria-hidden="true"></span>
+
+        <div id="authHeaderArea" class="user-menu-wrap">
+          <button type="button" id="loginHeaderBtn" class="hdr-btn hdr-btn-primary">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+              <circle cx="12" cy="7" r="4"></circle>
+            </svg>
+            <span class="btn-label-desktop">Đăng nhập</span>
+          </button>
+        </div>
+      </div>
+    </header>
+  </div>
+
+  <!-- =====================================================================
+       2. Bộ sưu tập, gợi ý theo ngân sách và dịch vụ
+       ===================================================================== -->
+  <main id="top">
+    <section class="hero-section" aria-label="Sản phẩm và dịch vụ nổi bật">
+      <div class="container">
+        <h1 class="sr-only">Đức Anh Tech · Phụ kiện công nghệ và gaming</h1>
+        <div class="bento-grid">
+          <div class="hero-slider-card" id="heroMainSlider" role="region" aria-roledescription="trình chiếu" aria-label="Bộ sưu tập nổi bật">
+            <div class="hero-slides-stage" id="heroSlidesStage">
+              <div class="hero-slide hero-slide--light is-active" id="heroSlide0" role="group" aria-label="1 trên 4">
+                <img class="hero-slide-bg" src="./images/banner-phim-co.jpg" alt="" width="1774" height="887" fetchpriority="high" />
+                <div class="hero-slide-content">
+                  <span class="hero-kicker">Aula F75 &amp; Rainy 75</span>
+                  <h2 class="hero-slide-title">Phím cơ 75%</h2>
+                  <p class="hero-slide-desc">Gọn trên bàn, vẫn đủ hàng phím F và cụm phím mũi tên.</p>
+                  <button type="button" class="hero-cta-btn" data-hero-action="category" data-category="ban-phim-co">
+                    Xem bàn phím <svg width="17" height="17" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-6-6 6 6-6 6"/></svg>
+                  </button>
+                </div>
+              </div>
+              <div class="hero-slide hero-slide--mouse" id="heroSlide1" role="group" aria-label="2 trên 4" inert>
+                <img class="hero-slide-bg" src="./images/banner-chuot.jpg" alt="" width="1774" height="887" fetchpriority="low" />
+                <div class="hero-slide-content">
+                  <span class="hero-kicker">Không dây · PAW3395</span>
+                  <h2 class="hero-slide-title">Chuột gaming</h2>
+                  <p class="hero-slide-desc">Rê chuột thoải mái khi ngắm bắn, không vướng dây trên bàn.</p>
+                  <button type="button" class="hero-cta-btn" data-hero-action="category" data-category="chuot-lot-chuot">
+                    Xem chuột <svg width="17" height="17" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-6-6 6 6-6 6"/></svg>
+                  </button>
+                </div>
+              </div>
+              <div class="hero-slide hero-slide--light hero-slide--workspace" id="heroSlide2" role="group" aria-label="3 trên 4" inert>
+                <img class="hero-slide-bg" src="./images/banner-goc-lam-viec.jpg" alt="" width="1774" height="887" fetchpriority="low" />
+                <div class="hero-slide-content">
+                  <span class="hero-kicker">Chọn từng món</span>
+                  <h2 class="hero-slide-title">Góc làm việc</h2>
+                  <div class="hero-setup-products">
+                    <button type="button" data-setup-name="Aula F75">Bàn phím Aula F75 <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button>
+                    <button type="button" data-setup-name="Xiaomi Mi Computer Monitor Light Bar"><span>Đèn Xiaomi<span class="product-extra"> Light Bar</span></span> <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button>
+                    <button type="button" data-setup-name="Human Motion T6 Pro"><span>Giá treo<span class="product-extra"> màn hình</span> T6 Pro</span> <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button>
+                  </div>
+                </div>
+              </div>
+              <div class="hero-slide hero-slide--gamepad" id="heroSlide3" role="group" aria-label="4 trên 4" inert>
+                <img class="hero-slide-bg" src="./images/banner-di-dong.jpg" alt="" width="1774" height="887" fetchpriority="low" />
+                <div class="hero-slide-content">
+                  <span class="hero-kicker">Mobile gaming</span>
+                  <h2 class="hero-slide-title">Tay cầm &amp; sò lạnh</h2>
+                  <p class="hero-slide-desc">Chọn tay cầm và bộ tản nhiệt cho điện thoại của bạn.</p>
+                  <button type="button" class="hero-cta-btn" data-hero-action="category" data-category="mobile-gaming">
+                    Xem phụ kiện <svg width="17" height="17" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-6-6 6 6-6 6"/></svg>
+                  </button>
+                </div>
+              </div>
+            </div>
+            <div class="hero-controls">
+              <div class="hero-tabs-bar" id="heroMainTabs" role="group" aria-label="Chọn bộ sưu tập">
+                <button type="button" data-hero-tab="0" aria-pressed="true" aria-controls="heroSlide0">Bàn phím</button>
+                <button type="button" data-hero-tab="1" aria-pressed="false" aria-controls="heroSlide1">Chuột</button>
+                <button type="button" data-hero-tab="2" aria-pressed="false" aria-controls="heroSlide2">Góc mẫu</button>
+                <button type="button" data-hero-tab="3" aria-pressed="false" aria-controls="heroSlide3">Di động</button>
+              </div>
+              <div class="hero-nav">
+                <button type="button" id="heroMainPrev" aria-label="Banner trước"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button>
+                <button type="button" id="heroMainNext" aria-label="Banner tiếp theo"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button>
+              </div>
+            </div>
+          </div>
+
+          <section class="budget-feature" aria-labelledby="budgetFeatureTitle">
+            <img src="./images/banner-budget.jpg" alt="" width="1536" height="1024" />
+            <div class="budget-feature-copy">
+              <span class="hero-kicker">Gợi ý từ AI</span>
+              <h2 id="budgetFeatureTitle">Phối góc máy<br>theo ngân sách</h2>
+              <div class="budget-presets">
+                <button type="button" data-budget="2000000" data-need="hoc-tap" aria-haspopup="dialog">
+                  Học tập <strong>2 triệu</strong><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg>
+                </button>
+                <button type="button" data-budget="3500000" data-need="gaming-pc" aria-haspopup="dialog">
+                  Gaming PC <strong>3,5 triệu</strong><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg>
+                </button>
+              </div>
+              <button type="button" class="hero-cta-btn" id="heroBuildSetup" aria-haspopup="dialog" aria-controls="aiComboModal">
+                Tự chọn ngân sách <svg width="17" height="17" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-6-6 6 6-6 6"/></svg>
+              </button>
+            </div>
+          </section>
+
+          <div class="bento-o2o">
+            <button type="button" id="openFastDeliveryModalBtn" aria-haspopup="dialog" aria-controls="fastDeliveryModal">
+              <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M4 17H2V5.5h12V17H8.5M14 8.5h4.3L22 13v4h-1.5M14 17h2M14 13h8"/>
+                <circle cx="6.25" cy="17.5" r="2.25"/><circle cx="18.25" cy="17.5" r="2.25"/>
+              </svg>
+              <span><strong>Hỏa tốc 2 giờ</strong>Khu vực &amp; giờ giao</span>
+            </button>
+            <button type="button" id="openShowroomModalBtn" aria-haspopup="dialog" aria-controls="showroomModal">
+              <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M19.5 10c0 4.6-5.1 9.2-7.5 11.5C9.6 19.2 4.5 14.6 4.5 10a7.5 7.5 0 1 1 15 0Z"/>
+                <circle cx="12" cy="10" r="2.5"/>
+              </svg>
+              <span><strong>Cửa hàng Thủ Đức</strong>Giữ hàng 24 giờ</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         3. THANH 7 DANH MỤC, SPLIT FILTER BAR & LƯỚI 4 CỘT
+         ===================================================================== -->
+    <section class="catalog-section" id="catalog">
+      <div class="container">
+        <!-- 7 Categories Strip -->
+        <nav class="category-bar" id="categoryBar" aria-label="Danh mục sản phẩm">
+          <!-- Render động từ GET /api/categories -->
+        </nav>
+
+        <!-- Split Filter Bar (Tách 2 mép) -->
+        <div class="split-filter-bar">
+          <div class="filter-left" id="useCaseFilterBar">
+            <span class="filter-label">Nhu cầu:</span>
+            <button type="button" class="usecase-chip active" data-filter-uc="">Tất cả</button>
+            <button type="button" class="usecase-chip" data-filter-uc="hoc-tap">Học tập</button>
+            <button type="button" class="usecase-chip" data-filter-uc="gaming-pc">Gaming PC</button>
+            <button type="button" class="usecase-chip" data-filter-uc="game-mobile">Mobile Gaming</button>
+            <button type="button" class="usecase-chip" data-filter-uc="stream">Stream</button>
+          </div>
+
+          <div class="filter-right">
+            <button type="button" class="stock-filter-toggle" id="inStockToggleBtn" aria-pressed="false">
+              <span class="stock-dot" aria-hidden="true"></span>
+              <span>Còn hàng</span>
+            </button>
+            <div class="custom-dropdown" id="priceRangeDropdown" data-value="">
+              <button type="button" class="cd-trigger" aria-haspopup="listbox" aria-expanded="false" aria-label="Lọc theo khoảng giá">
+                <span class="cd-label">Khoảng giá: Tất cả</span>
+                <svg class="cd-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polyline points="6 9 12 15 18 9"></polyline>
+                </svg>
+              </button>
+              <ul class="cd-menu" role="listbox" aria-label="Lọc theo khoảng giá">
+                <li role="option" class="cd-option selected" data-value="" aria-selected="true">
+                  <span class="cd-option-text">Khoảng giá: Tất cả</span>
+                  <svg class="cd-check" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                </li>
+                <li role="option" class="cd-option" data-value="0-500000" aria-selected="false">
+                  <span class="cd-option-text">Dưới 500k</span>
+                  <svg class="cd-check" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                </li>
+                <li role="option" class="cd-option" data-value="500000-1000000" aria-selected="false">
+                  <span class="cd-option-text">500k – 1Tr</span>
+                  <svg class="cd-check" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                </li>
+                <li role="option" class="cd-option" data-value="1000000-" aria-selected="false">
+                  <span class="cd-option-text">Trên 1Tr</span>
+                  <svg class="cd-check" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                </li>
+              </ul>
+            </div>
+
+            <div class="custom-dropdown" id="sortDropdown" data-value="">
+              <button type="button" class="cd-trigger" aria-haspopup="listbox" aria-expanded="false" aria-label="Sắp xếp sản phẩm">
+                <span class="cd-label">Sắp xếp: Nổi bật</span>
+                <svg class="cd-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polyline points="6 9 12 15 18 9"></polyline>
+                </svg>
+              </button>
+              <ul class="cd-menu" role="listbox" aria-label="Sắp xếp sản phẩm">
+                <li role="option" class="cd-option selected" data-value="" aria-selected="true">
+                  <span class="cd-option-text">Sắp xếp: Nổi bật</span>
+                  <svg class="cd-check" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                </li>
+                <li role="option" class="cd-option" data-value="price_asc" aria-selected="false">
+                  <span class="cd-option-text">Giá tăng dần</span>
+                  <svg class="cd-check" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                </li>
+                <li role="option" class="cd-option" data-value="price_desc" aria-selected="false">
+                  <span class="cd-option-text">Giá giảm dần</span>
+                  <svg class="cd-check" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                </li>
+                <li role="option" class="cd-option" data-value="rating" aria-selected="false">
+                  <span class="cd-option-text">Đánh giá cao</span>
+                  <svg class="cd-check" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <!-- Bộ lọc thông số riêng cho từng ngành hàng -->
+        <div class="spec-filter-bar" id="specFilterBar" hidden aria-label="Bộ lọc thông số theo ngành hàng"></div>
+
+        <div class="catalog-meta">
+          <h2 class="catalog-title" id="catalogHeading">Sản phẩm nổi bật</h2>
+          <span class="catalog-subtitle" id="catalogCountText">Đang tải dữ liệu...</span>
+        </div>
+
+        <div class="shop-tools" id="savedTools"></div>
+        <div id="savedItems" aria-live="polite"></div>
+        <!-- 4-Column Product Grid -->
+        <div class="product-grid" id="productGrid">
+          <!-- Render động từ GET /api/products -->
+        </div>
+
+        <!-- Nút mở rộng / thu gọn danh sách sản phẩm -->
+        <div class="load-more-wrap" id="loadMoreWrap" style="display: none;">
+          <button type="button" id="loadMoreBtn" class="btn-load-more" aria-controls="productGrid" aria-expanded="false">
+            <span>Xem thêm tất cả sản phẩm</span>
+            <i data-lucide="chevron-down" aria-hidden="true"></i>
+          </button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer" role="contentinfo">
+    <div class="container">
+      <div class="footer-spotlight">
+        <div class="footer-spotlight-left">
+          <span class="footer-spotlight-eyebrow">TRỢ LÝ AI • ĐỨC ANH TECH</span>
+          <h2 class="footer-spotlight-title">Tìm thiết bị chuẩn gu cùng Trợ lý AI</h2>
+          <p class="footer-spotlight-desc">Gợi ý theo ngân sách, so sánh thông số thực tế và đặt lịch trải nghiệm tại Thủ Đức.</p>
+        </div>
+        <div class="footer-spotlight-actions">
+          <button type="button" id="footerAiConsultBtn" class="footer-cta-primary">
+            <span>Tư vấn cùng AI</span>
+          </button>
+          <button type="button" id="footerOpenShowroomBtn" class="footer-cta-glass">
+            <span>Đặt lịch tại Cửa hàng</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="footer-bento-grid">
+        <div class="footer-bento-col footer-col-brand">
+          <div class="brand-logo footer-brand-logo">
+            <svg width="28" height="28" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <path fill-rule="evenodd" clip-rule="evenodd" d="M4 6H17L23 12V24L17 30H4V6ZM9.5 11.5V24.5H14.8L17.5 21.8V14.2L14.8 11.5H9.5Z" fill="currentColor"/>
+              <path d="M20.5 6H26.5L32.5 12V24L26.5 30H20.5L26.5 24V12L20.5 6Z" fill="#E11D48"/>
+            </svg>
+            <span class="footer-brand-name">
+              <strong>ĐỨC ANH</strong>
+              <span>TECH</span>
+            </span>
+          </div>
+          <p class="footer-brand-desc">
+            Bàn phím cơ, gaming gear và phụ kiện setup tại Thủ Đức.
+          </p>
+
+          <div class="footer-contact-btns">
+            <button type="button" id="footerCopyHotlineBtn" class="footer-btn-primary" data-phone="0385133564" title="Nhấn để sao chép số Hotline">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
+              </svg>
+              <span class="footer-hotline-label">Hotline: 0385 133 564</span>
+            </button>
+            <a class="footer-btn-glass" href="https://zalo.me/0385133564" target="_blank" rel="noopener">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path>
+              </svg>
+              <span>Zalo tư vấn</span>
+            </a>
+          </div>
+
+          <form id="footerVoucherForm" class="footer-voucher-form" novalidate>
+            <input
+              type="email"
+              id="footerVoucherEmail"
+              aria-describedby="footerVoucherTerms"
+              class="footer-voucher-input"
+              placeholder="Nhập email nhận mã giảm 50K..."
+              aria-label="Nhập email nhận mã giảm 50K"
+              required
+            />
+            <button type="submit" class="footer-voucher-btn">Nhận mã</button>
+          </form>
+          <small id="footerVoucherTerms" class="footer-voucher-msg">Đơn từ 500.000đ. Dùng đúng email đăng ký, mỗi số điện thoại chỉ nhận ưu đãi một lần.</small>
+          <div id="footerVoucherMsg" class="footer-voucher-msg" role="status" aria-live="polite"></div>
+        </div>
+
+        <div class="footer-bento-col footer-col-showroom">
+          <div class="footer-showroom-card">
+            <div class="footer-showroom-top">
+              <span id="footerShowroomStatusBadge" class="footer-status-badge is-open">
+                <span class="footer-status-dot" aria-hidden="true"></span>
+                <span class="footer-status-text">Đang mở cửa • Đến 21:00</span>
+              </span>
+              <h4 class="footer-showroom-title">Cửa hàng Thủ Đức</h4>
+            </div>
+
+            <p class="footer-showroom-addr">
+              Số 128 Võ Văn Ngân, P. Bình Thọ, TP. Thủ Đức, TP.HCM
+            </p>
+
+            <div class="footer-showroom-actions">
+              <a class="footer-sr-btn footer-sr-btn-maps" href="https://maps.google.com/?q=128+Vo+Van+Ngan+Binh+Tho+Thu+Duc+Ho+Chi+Minh" target="_blank" rel="noopener">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 5-8 11-8 11S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+                <span>Chỉ đường Maps</span>
+              </a>
+              <button type="button" id="footerShowroomHoldBtn" class="footer-sr-btn footer-sr-btn-hold">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 21.73a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73z"/><path d="M12 22V12M3.3 7 12 12l8.7-5M7.5 4.27l9 5.15"/></svg>
+                <span>Giữ hàng 24h</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="footer-bento-col footer-col-nav">
+          <h4 class="footer-col-heading">KHÁM PHÁ</h4>
+          <ul class="footer-link-list">
+            <li><a href="#catalog" data-footer-cat="ban-phim-co">Bàn phím cơ</a></li>
+            <li><a href="#catalog" data-footer-cat="chuot-lot-chuot">Chuột &amp; Lót chuột</a></li>
+            <li><a href="#catalog" data-footer-cat="am-thanh">Âm thanh &amp; Mic</a></li>
+            <li><a href="#catalog" data-footer-cat="phu-kien-setup">Phụ kiện Setup</a></li>
+            <li><a href="#catalog" data-footer-cat="mobile-gaming">Mobile Gaming</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-bento-col footer-col-nav">
+          <h4 class="footer-col-heading">HỖ TRỢ &amp; CHÍNH SÁCH</h4>
+          <ul class="footer-link-list">
+            <li><a href="#catalog" id="footerOpenFastDelivery">Giao hỏa tốc 2H</a></li>
+            <li><a href="#catalog" id="footerOpenTrackOrder">Tra cứu đơn hàng</a></li>
+            <li><a href="#catalog" id="footerOpenCompare">So sánh sản phẩm AI</a></li>
+            <li><a href="#ai-chat" id="footerOpenAiChat">Trợ lý AI tư vấn 24/7</a></li>
+            <li><button type="button" id="footerOpenPolicyBtn" aria-haspopup="dialog" aria-controls="footerPolicyDialog">Chính sách bảo hành &amp; đổi trả</button></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span class="footer-copyright">© 2026 Đức Anh Tech</span>
+        <div class="footer-payment-badges" aria-label="Cam kết thanh toán và bảo hành">
+          <span class="footer-badge-tag">VietQR 24/7</span>
+          <span class="footer-badge-tag">COD Toàn Quốc</span>
+          <span class="footer-badge-tag">Bảo hành theo sản phẩm</span>
+        </div>
+        <button type="button" id="footerScrollTopBtn" class="footer-scroll-top-btn" aria-label="Cuộn lên đầu trang">
+          <span>Lên đầu trang</span>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 7-7 7 7M12 19V5"/></svg>
+        </button>
+      </div>
+    </div>
+  </footer>
+
+  <dialog class="footer-policy-dialog" id="footerPolicyDialog" aria-labelledby="footerPolicyTitle" aria-describedby="footerPolicyIntro">
+    <header class="footer-policy-header">
+      <span class="footer-policy-icon footer-policy-icon--title">
+        <svg class="lucide lucide-shield-check" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.68-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg>
+      </span>
+      <div>
+        <h2 id="footerPolicyTitle">Chính sách Bảo hành &amp; Đổi trả</h2>
+        <p id="footerPolicyIntro">Bảo hành điện tử theo SĐT &amp; Mã đơn hàng — không cần giữ hóa đơn giấy</p>
+      </div>
+      <form method="dialog">
+        <button type="submit" class="footer-policy-close" aria-label="Đóng chính sách" autofocus>
+          <svg class="lucide lucide-x" viewBox="0 0 24 24" aria-hidden="true"><path d="m18 6-12 12M6 6l12 12"/></svg>
+        </button>
+      </form>
+    </header>
+
+    <div class="footer-policy-body" role="region" aria-label="Nội dung chính sách" tabindex="0">
+      <section class="footer-policy-card" id="productPolicyCard" hidden>
+        <h3></h3>
+        <dl class="footer-policy-products"></dl>
+      </section>
+      <section class="footer-policy-card">
+        <h3>
+          <span class="footer-policy-icon">
+            <svg class="lucide lucide-clock" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+          </span>
+          Bảo hành tại Đức Anh Tech
+        </h3>
+        <p>Thời hạn của từng mã hàng được ghi trên trang sản phẩm và lưu trong đơn khi đặt mua. Với combo, mỗi món có thời hạn riêng.</p>
+        <p>Sản phẩm ghi “Bao test” áp dụng thời gian kiểm tra theo số ngày đã ghi. Với phụ kiện vải, cửa hàng hỗ trợ lỗi ngoại quan hoặc đường may.</p>
+        <p>Củ sạc, sạc dự phòng, cáp, quạt sò lạnh và tay cầm được đổi 1–1 nếu có lỗi kỹ thuật trong thời hạn bảo hành.</p>
+      </section>
+
+      <section class="footer-policy-card">
+        <h3>
+          <span class="footer-policy-icon">
+            <svg class="lucide lucide-refresh-ccw" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8M21 3v5h-5M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16M8 16H3v5"/></svg>
+          </span>
+          Chính sách đổi trả linh hoạt
+        </h3>
+        <p><strong>Lỗi sản xuất trong 15 ngày đầu.</strong> Đổi mới 1–1 hoặc hoàn tiền 100%. Đức Anh Tech chịu phí vận chuyển hai chiều.</p>
+        <p><strong>Từ ngày 16 đến hết ngày 30.</strong> Bàn phím cơ, chuột, tai nghe và micro vẫn được đổi 1–1 nếu có lỗi sản xuất. Các nhóm khác áp dụng chính sách riêng ở trên.</p>
+        <p><strong>Sau 30 ngày.</strong> Tiếp nhận theo thời hạn bảo hành còn lại của từng sản phẩm. Nếu đơn cũ chưa ghi thời hạn, vui lòng liên hệ cửa hàng kèm mã đơn.</p>
+        <p><strong>Đổi theo nhu cầu (trong 7 ngày).</strong> Hỗ trợ đổi mẫu, đổi switch hoặc đổi màu khi sản phẩm còn nguyên hộp, đầy đủ phụ kiện và chưa trầy xước.</p>
+      </section>
+
+      <section class="footer-policy-card">
+        <h3>Điều kiện tiếp nhận &amp; trường hợp từ chối</h3>
+        <div class="footer-policy-conditions">
+          <div>
+            <h4>
+              <svg class="lucide lucide-circle-check footer-policy-accepted" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg>
+              Được bảo hành
+            </h4>
+            <p>Sản phẩm còn trong thời hạn bảo hành, còn nguyên tem và số serial, có lỗi kỹ thuật như liệt phím, double-click, chập LED, lỗi kết nối hoặc không nhận sạc.</p>
+          </div>
+          <div>
+            <h4>
+              <svg class="lucide lucide-circle-alert footer-policy-rejected" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 8v4m0 4h.01"/></svg>
+              Từ chối bảo hành
+            </h4>
+            <p>Sản phẩm bị rơi vỡ, móp méo, vào nước hoặc chất lỏng, cháy nổ do dùng nguồn sai chuẩn, hoặc hỏng mạch PCB do tự ý tháo mở hay mod.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="footer-policy-card">
+        <h3>
+          <span class="footer-policy-icon">
+            <svg class="lucide lucide-map-pin" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></svg>
+          </span>
+          Quy trình &amp; địa điểm tiếp nhận
+        </h3>
+        <ol class="footer-policy-steps">
+          <li>Cung cấp <strong>mã đơn hàng</strong> hoặc SĐT mua hàng và video mô tả lỗi qua Hotline hoặc Zalo.</li>
+          <li>Mang sản phẩm đến <strong>Cửa hàng Đức Anh Tech — 128 Võ Văn Ngân, P. Bình Thọ, TP. Thủ Đức, TP.HCM</strong> để kiểm tra và đổi nhanh trong <strong>15–30 phút</strong>, hoặc gửi chuyển phát nhanh về cửa hàng.</li>
+        </ol>
+        <p class="footer-policy-processing"><strong>Thời gian xử lý.</strong> Đổi mới ngay tại chỗ nếu có sẵn hàng. Nếu cần gửi hãng, thời gian xử lý là <strong>3–7 ngày làm việc</strong>, tối đa 7 ngày.</p>
+      </section>
+    </div>
+
+    <footer class="footer-policy-actions">
+      <a class="footer-policy-action footer-policy-action--primary" href="tel:0385133564">
+        <svg class="lucide lucide-phone" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+        <span>Gọi Hotline <span class="footer-policy-phone">0385 133 564</span></span>
+      </a>
+      <a class="footer-policy-action" href="https://zalo.me/0385133564" target="_blank" rel="noopener">
+        <svg class="lucide lucide-message-circle" viewBox="0 0 24 24" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg>
+        <span>Nhắn Zalo hỗ trợ</span>
+      </a>
+    </footer>
+  </dialog>
+
+  <!-- =====================================================================
+       5. CHI TIẾT SẢN PHẨM, AI COMBO & AI COMPARE
+       ===================================================================== -->
+  <section class="product-detail-page" id="productDetailPage" aria-label="Chi tiết sản phẩm" inert>
+    <header class="detail-page-header">
+      <div class="detail-page-toolbar">
+        <button type="button" class="detail-back-btn" id="detailBackBtn" aria-label="Quay lại">
+          <i data-lucide="arrow-left" width="18" height="18" aria-hidden="true"></i>
+          <span>Quay lại</span>
+        </button>
+        <a href="./" class="brand-logo detail-brand" aria-label="Đức Anh Tech – Trang chủ">
+          <svg width="26" height="26" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <path fill-rule="evenodd" clip-rule="evenodd" d="M4 6H17L23 12V24L17 30H4V6ZM9.5 11.5V24.5H14.8L17.5 21.8V14.2L14.8 11.5H9.5Z" fill="currentColor"/>
+            <path d="M20.5 6H26.5L32.5 12V24L26.5 30H20.5L26.5 24V12L20.5 6Z" fill="#E11D48"/>
+          </svg>
+          <span>ĐỨC ANH <span>TECH</span></span>
+        </a>
+        <nav class="detail-breadcrumb" id="detailBreadcrumb" aria-label="Đường dẫn sản phẩm"></nav>
+        <div class="detail-page-tools">
+          <button type="button" class="detail-cart-btn" id="detailCartBtn" aria-label="Mở giỏ hàng" aria-describedby="detailCartBadge" aria-controls="cartDrawer">
+            <i data-lucide="shopping-cart" width="17" height="17" aria-hidden="true"></i>
+            <span class="detail-cart-label">Giỏ hàng</span>
+            <span id="detailCartBadge" class="cart-badge">0</span>
+          </button>
+          <div id="detailAuthArea" class="auth-header-wrap detail-auth-wrap"></div>
+        </div>
+      </div>
+    </header>
+    <div class="detail-page-content" id="productDetailBody"></div>
+    <div class="mobile-buy-bar" id="mobileBuyBar" hidden aria-label="Thanh mua hàng nhanh trên điện thoại"></div>
+  </section>
+
+  <template id="detailAskAiTemplate">
+    <button type="button" id="detailAskAiBtn" class="detail-btn-ask-ai" aria-label="Hỏi AI về sản phẩm này" aria-haspopup="dialog" aria-controls="datChatWindow">
+      <i data-lucide="message-circle" width="15" height="15" aria-hidden="true"></i>
+      <span>Hỏi AI</span>
+    </button>
+  </template>
+
+  <template id="detailDeliveryTemplate">
+    <section class="delivery-preview" aria-label="Dự kiến nhận hàng" id="detailDelivery">
+      <button type="button" class="delivery-area" id="detailAreaBtn" aria-haspopup="dialog" aria-controls="addressDrawer">
+        <svg class="delivery-icon" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M19.5 10c0 4.6-5.1 9.2-7.5 11.5C9.6 19.2 4.5 14.6 4.5 10a7.5 7.5 0 1 1 15 0Z"/>
+          <circle cx="12" cy="10" r="2.5"/>
+        </svg>
+        <span id="detailAreaLabel">Dự kiến nhận hàng</span>
+        <span class="delivery-change"><span id="detailAreaAction">Chọn khu vực</span>
+          <svg width="15" height="15" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>
+        </span>
+      </button>
+      <div class="delivery-methods" aria-live="polite" aria-atomic="true">
+        <div class="delivery-row" id="detailExpress">
+          <svg class="delivery-icon" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M7.6 5.8a8.5 8.5 0 1 1 0 12.4M14 7.5V12l3 1.8"/>
+            <path d="M3 9h4.5M1.5 12h4.8M3 15h4.5"/>
+          </svg>
+          <span class="delivery-copy"><strong>Hỏa tốc 2H</strong><span id="detailExpressTime">Chọn khu vực để kiểm tra</span></span>
+          <span class="delivery-fee" hidden></span>
+        </div>
+        <div class="delivery-row">
+          <svg class="delivery-icon" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M4 17H2V5.5h12V17H8.5M14 8.5h4.3L22 13v4h-1.5M14 17h2M14 13h8"/>
+            <circle cx="6.25" cy="17.5" r="2.25"/><circle cx="18.25" cy="17.5" r="2.25"/>
+          </svg>
+          <span class="delivery-copy"><strong>Tiêu chuẩn</strong><span id="detailStandardTime">Dự kiến 2–4 ngày</span></span>
+          <span class="delivery-fee"></span>
+        </div>
+      </div>
+      <button type="button" class="delivery-row delivery-pickup" id="detailHoldBtn" aria-haspopup="dialog" aria-controls="showroomModal">
+        <svg class="delivery-icon" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M3.5 9.5v11h17v-11M2 9.5l2.2-6h15.6l2.2 6H2Z"/>
+          <path d="M7 20.5v-7h5v7M15.5 13.5h2"/>
+        </svg>
+        <span class="delivery-copy"><strong>Nhận tại Thủ Đức</strong><span>Giữ miễn phí 1 sản phẩm trong 24 giờ</span></span>
+        <span class="delivery-book">Giữ hàng <svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></span>
+      </button>
+    </section>
+  </template>
+
+  <template id="detailPromoTemplate">
+    <section class="detail-promo-card" aria-labelledby="detailPromoTitle">
+      <div class="detail-promo-head">
+        <span class="detail-promo-icon" aria-hidden="true">
+          <i data-lucide="gift" width="16" height="16"></i>
+        </span>
+        <h3 class="detail-promo-title" id="detailPromoTitle">Ưu đãi tại Đức Anh Tech</h3>
+      </div>
+
+      <div class="detail-promo-vouchers-block" hidden>
+        <span class="detail-promo-sublabel">Mã giảm giá</span>
+        <div class="detail-promo-vouchers" id="detailPromoVouchers"></div>
+      </div>
+
+      <ul class="detail-promo-perks">
+        <li>
+          <span class="detail-promo-check" aria-hidden="true">
+            <i data-lucide="check" width="14" height="14"></i>
+          </span>
+          <span>Miễn phí giao hàng toàn quốc đơn từ 500.000đ</span>
+        </li>
+        <li>
+          <span class="detail-promo-check" aria-hidden="true">
+            <i data-lucide="check" width="14" height="14"></i>
+          </span>
+          <span>Thanh toán khi nhận hàng hoặc chuyển khoản VietQR</span>
+        </li>
+        <li>
+          <span class="detail-promo-check" aria-hidden="true">
+            <i data-lucide="check" width="14" height="14"></i>
+          </span>
+          <span>Xem thời hạn bảo hành ngay trên từng sản phẩm</span>
+        </li>
+      </ul>
+    </section>
+  </template>
+
+  <template id="detailProductInfoTemplate">
+    <section class="detail-product-info" aria-labelledby="detailProductInfoTitle">
+      <h3 id="detailProductInfoTitle">Thông số kỹ thuật &amp; Mô tả chi tiết</h3>
+      <div class="detail-info-grid">
+        <section class="detail-info-card detail-info-specs" aria-labelledby="detailSpecTitle">
+          <h4 id="detailSpecTitle"><i data-lucide="sliders-horizontal" aria-hidden="true"></i>Thông số kỹ thuật</h4>
+          <div class="detail-spec-table-wrap">
+            <table class="detail-spec-table" aria-labelledby="detailSpecTitle">
+              <thead><tr><th scope="col">Thuộc tính</th><th scope="col">Giá trị</th></tr></thead>
+              <tbody data-detail-specs></tbody>
+              <tbody id="detailExtraSpecs" class="detail-extra-specs" hidden></tbody>
+            </table>
+          </div>
+          <button type="button" class="detail-spec-toggle" aria-expanded="false" aria-controls="detailExtraSpecs" hidden>
+            <span>Xem thêm thông số</span>
+            <i data-lucide="chevron-down" aria-hidden="true"></i>
+          </button>
+        </section>
+        <section class="detail-info-card detail-info-overview" aria-labelledby="detailOverviewTitle">
+          <h4 id="detailOverviewTitle"><i data-lucide="file-text" aria-hidden="true"></i>Đặc điểm &amp; Trải nghiệm sử dụng</h4>
+          <p class="detail-info-description" hidden></p>
+          <ul class="detail-info-highlights" hidden></ul>
+          <div class="detail-box-contents">
+            <h5><i data-lucide="package-open" aria-hidden="true"></i>Trong hộp bao gồm</h5>
+            <ul class="detail-box-items"></ul>
+          </div>
+        </section>
+      </div>
+    </section>
+  </template>
+
+  <!-- Lightbox phóng to ảnh sản phẩm -->
+  <div class="gallery-lightbox" id="galleryLightbox" role="dialog" aria-modal="true" aria-label="Xem ảnh phóng to" aria-hidden="true">
+    <button type="button" class="lightbox-close" id="lightboxCloseBtn" aria-label="Đóng xem ảnh">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <line x1="18" y1="6" x2="6" y2="18"></line>
+        <line x1="6" y1="6" x2="18" y2="18"></line>
+      </svg>
+    </button>
+    <button type="button" class="lightbox-nav lightbox-prev" id="lightboxPrevBtn" aria-label="Ảnh trước">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <polyline points="15 18 9 12 15 6"></polyline>
+      </svg>
+    </button>
+    <div class="lightbox-stage">
+      <img id="lightboxImg" src="" alt="" />
+      <span class="lightbox-counter" id="lightboxCounter">1/1</span>
+    </div>
+    <button type="button" class="lightbox-nav lightbox-next" id="lightboxNextBtn" aria-label="Ảnh tiếp theo">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <polyline points="9 18 15 12 9 6"></polyline>
+      </svg>
+    </button>
+  </div>
+
+  <!-- Modal AI Setup Builder (2 cột rộng thoáng) -->
+  <div class="modal-backdrop" id="aiComboModal" role="dialog" aria-modal="true" aria-labelledby="aiComboModalTitle">
+    <div class="modal-dialog ai-setup-modal-dialog">
+      <div class="modal-header ai-setup-modal-header">
+        <div class="ai-setup-modal-title-wrap">
+          <span class="ai-modal-badge">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
+            </svg>
+            <span>ĐỨC ANH TECH AI</span>
+          </span>
+          <h3 class="modal-title ai-setup-modal-heading" id="aiComboModalTitle">
+            <span>AI SETUP BUILDER — PHỐI GÓC MÁY THÔNG MINH</span>
+          </h3>
+        </div>
+        <button type="button" class="modal-close" data-close-modal="aiComboModal" aria-label="Đóng">&times;</button>
+      </div>
+      <div class="modal-body ai-setup-modal-body">
+        <div class="ai-modal-layout">
+          <!-- Cột trái: Bộ điều khiển tương tác -->
+          <div class="ai-modal-controls">
+            <div class="ai-modal-controls-card">
+              <p class="ai-modal-intro">
+                Chọn mức ngân sách và nhu cầu sử dụng — Đức Anh Tech AI sẽ tự động chọn lọc 2–4 phụ kiện tương thích đang sẵn kho.
+              </p>
+
+              <div class="ai-modal-field">
+                <div class="budget-header">
+                  <span class="budget-label">Ngân sách dự kiến</span>
+                  <span id="aiBudgetDisplay" class="budget-value">2.500.000₫</span>
+                </div>
+                <input
+                  type="range"
+                  id="aiBudgetSlider"
+                  class="budget-slider"
+                  min="500000"
+                  max="8000000"
+                  step="100000"
+                  value="2500000"
+                  aria-label="Chọn ngân sách"
+                />
+                <div class="budget-ticks">
+                  <span style="left: 0%">500k</span>
+                  <span style="left: 20%">2Tr</span>
+                  <span style="left: 40%">3.5Tr</span>
+                  <span style="left: 60%">5Tr</span>
+                  <span style="left: 80%">6.5Tr</span>
+                  <span style="left: 100%">8Tr</span>
+                </div>
+              </div>
+
+              <div class="ai-modal-field">
+                <span class="usecase-group-label">Nhu cầu sử dụng</span>
+                <div class="ai-usecase-chips" id="aiUseCaseChips">
+                  <button type="button" class="ai-chip" data-usecase="hoc-tap">Học tập</button>
+                  <button type="button" class="ai-chip active" data-usecase="gaming-pc">Gaming PC</button>
+                  <button type="button" class="ai-chip" data-usecase="game-mobile">Game Mobile</button>
+                  <button type="button" class="ai-chip" data-usecase="stream">Stream</button>
+                </div>
+              </div>
+
+              <button type="button" id="aiBuildBtn" class="btn-ai-submit">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
+                </svg>
+                <span>Khởi tạo cấu hình AI</span>
+              </button>
+              <button type="button" id="aiOpenSavedComboBtn" class="btn-ai-saved" hidden></button>
+            </div>
+          </div>
+
+          <!-- Cột phải: Kết quả combo từ Đức Anh Tech AI -->
+          <div class="ai-modal-result" id="aiComboBody">
+            <!-- Render hướng dẫn 3 bước mặc định hoặc kết quả combo -->
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <section class="compare-page" id="aiCompareModal" role="dialog" aria-modal="true" aria-labelledby="aiCompareModalTitle" hidden>
+    <header class="detail-page-header compare-page-header">
+      <div class="detail-page-toolbar compare-page-toolbar">
+        <button type="button" class="detail-back-btn" id="compareBackBtn">
+          <i data-lucide="arrow-left" width="18" height="18" aria-hidden="true"></i>
+          <span>Quay lại</span>
+        </button>
+        <h2 class="modal-title" id="aiCompareModalTitle">AI Spec Battle — So Sánh Chi Tiết</h2>
+        <button type="button" class="modal-close" id="compareCloseBtn" aria-label="Đóng so sánh">&times;</button>
+      </div>
+    </header>
+    <p class="sr-only" id="aiCompareStatus" role="status"></p>
+    <div class="compare-page-content">
+      <div id="aiCompareBody"></div>
+      <section class="compare-ask-ai" id="compareAskAi" aria-labelledby="compareAskAiTitle" hidden>
+        <div class="compare-ask-content">
+          <h3 id="compareAskAiTitle"><i data-lucide="sparkles" aria-hidden="true"></i>Vẫn còn phân vân giữa các mẫu này?</h3>
+          <div class="compare-ask-chips" id="compareAskChips"></div>
+        </div>
+        <button type="button" class="btn-primary" id="compareAskMain" aria-haspopup="dialog" aria-controls="datChatWindow"></button>
+      </section>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       6. FLOATING COMPARE BAR & CART DRAWER
+       ===================================================================== -->
+  <div class="compare-floating-bar" id="compareFloatingBar" aria-live="polite">
+    <div class="compare-bar-items" id="compareBarItems"></div>
+    <button type="button" id="runCompareBtn" class="btn-primary" style="height: 36px; padding: 0 14px; font-size: 0.82rem;" disabled>
+      So sánh AI ngay
+    </button>
+    <button type="button" id="clearCompareBtn" class="btn-outline" style="height: 36px; padding: 0 10px; font-size: 0.8rem;">
+      Xóa
+    </button>
+  </div>
+
+  <div class="drawer-backdrop" id="cartDrawerBackdrop"></div>
+  <aside class="cart-drawer" id="cartDrawer" role="dialog" aria-modal="true" aria-labelledby="cartDrawerTitle" inert>
+    <div class="cart-drawer-header">
+      <h3 class="modal-title" id="cartDrawerTitle">
+        <i data-lucide="shopping-bag" aria-hidden="true"></i>
+        <span id="cartDrawerTitleText">Giỏ hàng của bạn (0)</span>
+      </h3>
+      <div class="cart-header-actions">
+        <button type="button" class="cart-clear-btn" id="clearCartBtn" hidden>Xóa tất cả</button>
+        <button type="button" class="modal-close" id="closeCartBtn" aria-label="Đóng giỏ hàng">
+          <i data-lucide="x" aria-hidden="true"></i>
+        </button>
+      </div>
+    </div>
+    <div class="cart-freeship-bar" id="cartFreeshipBar">
+      <p class="cart-freeship-message" id="cartFreeshipMessage" role="status"></p>
+      <progress class="cart-freeship-progress" id="cartFreeshipProgress" aria-label="Tiến độ miễn phí vận chuyển" value="0" max="500000"></progress>
+    </div>
+    <div class="cart-drawer-body" id="cartDrawerBody">
+      <!-- Render động -->
+    </div>
+    <div class="cart-drawer-footer">
+      <dl class="cart-totals">
+        <div class="cart-total-row">
+          <dt>Tạm tính</dt>
+          <dd id="cartSubtotalDisplay">0₫</dd>
+        </div>
+        <div class="cart-total-row">
+          <dt>Phí vận chuyển</dt>
+          <dd id="cartShippingDisplay">—</dd>
+        </div>
+        <div class="cart-total-row cart-grand-total">
+          <dt>Tổng cộng</dt>
+          <dd id="cartTotalDisplay">0₫</dd>
+        </div>
+      </dl>
+      <p class="cart-voucher-note">Mã giảm giá sẽ được áp dụng ở bước thanh toán.</p>
+      <button type="button" id="proceedCheckoutBtn" class="btn-primary" disabled>
+        Tiến hành Thanh toán <i data-lucide="arrow-right" aria-hidden="true"></i>
+      </button>
+      <button type="button" class="cart-continue-btn" id="continueShoppingBtn">Tiếp tục mua sắm</button>
+    </div>
+  </aside>
+
+  <!-- =====================================================================
+       7. MODALS CHẶNG 3 (AUTH + OTP, PROFILE, CHECKOUT O2O + VIETQR, TRACK ORDER)
+       ===================================================================== -->
+
+  <!-- Modal 1: Đăng nhập / Đăng ký / Quên mật khẩu OTP (Minimal Retail — 1 cột phẳng tối giản) -->
+  <div class="modal-backdrop auth-modal-backdrop" id="authModal" role="dialog" aria-modal="true" aria-labelledby="authModalTitle">
+    <div class="modal-dialog auth-retail-dialog">
+      <!-- Header căn trái: Logo ĐỨC ANH TECH + nút đóng × cùng hàng -->
+      <div class="auth-retail-header">
+        <div class="auth-retail-brand" aria-label="Đức Anh Tech">
+          <svg width="24" height="24" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <path fill-rule="evenodd" clip-rule="evenodd" d="M4 6H17L23 12V24L17 30H4V6ZM9.5 11.5V24.5H14.8L17.5 21.8V14.2L14.8 11.5H9.5Z" fill="currentColor"/>
+            <path d="M20.5 6H26.5L32.5 12V24L26.5 30H20.5L26.5 24V12L20.5 6Z" fill="#E11D48"/>
+          </svg>
+          <span class="auth-retail-wordmark">ĐỨC ANH <span>TECH</span></span>
+        </div>
+        <button type="button" class="auth-clean-close" data-close-modal="authModal" aria-label="Đóng">
+          <i data-lucide="x" width="18" height="18" aria-hidden="true"></i>
+        </button>
+      </div>
+
+      <div id="guestChoice" class="guest-choice" hidden>
+        <button id="guestCheckoutBtn" class="btn-primary btn-full" type="button">Mua không cần đăng nhập <span aria-hidden="true">→</span></button>
+        <small>Xác minh qua email, không cần tạo tài khoản.</small>
+      </div>
+      <!-- Tab gạch chân tối giản (Tự ẩn khi ở màn Quên mật khẩu / OTP) -->
+      <div class="auth-underline-tabs" id="authSegmentedTabs" role="tablist" aria-label="Chuyển đổi Đăng nhập và Đăng ký">
+        <button type="button" id="authTabLogin" class="auth-underline-tab active" data-auth-tab="login" role="tab" aria-selected="true">
+          Đăng nhập
+        </button>
+        <button type="button" id="authTabRegister" class="auth-underline-tab" data-auth-tab="register" role="tab" aria-selected="false">
+          Đăng ký
+        </button>
+      </div>
+
+      <!-- Tiêu đề & Mô tả ngữ cảnh -->
+      <div class="auth-clean-head">
+        <h3 class="auth-clean-title" id="authModalTitle">Đăng nhập Đức Anh Tech</h3>
+        <p class="auth-clean-desc" id="authModalDesc">Theo dõi đơn hàng đã đặt, quản lý đơn và nhận huy hiệu Đã mua hàng.</p>
+      </div>
+
+      <div class="auth-clean-body">
+        <!-- PANEL: ĐĂNG NHẬP -->
+        <form id="loginForm" class="auth-panel active" novalidate>
+          <div class="form-group">
+            <label class="form-label auth-clean-label" for="loginIdentifier">Số điện thoại hoặc email</label>
+            <div class="auth-input-wrap">
+              <span class="auth-input-icon" aria-hidden="true">
+                <i data-lucide="mail" width="16" height="16" stroke-width="1.75"></i>
+              </span>
+              <input type="text" id="loginIdentifier" class="form-input auth-clean-input" placeholder="Nhập số điện thoại hoặc email" autocomplete="username" required />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label auth-clean-label" for="loginPassword">Mật khẩu</label>
+            <div class="auth-input-wrap password-wrap">
+              <span class="auth-input-icon" aria-hidden="true">
+                <i data-lucide="lock" width="16" height="16" stroke-width="1.75"></i>
+              </span>
+              <input type="password" id="loginPassword" class="form-input auth-clean-input" placeholder="Nhập mật khẩu" autocomplete="current-password" required />
+              <button type="button" class="pwd-toggle-btn auth-pwd-toggle" data-toggle-pwd="loginPassword" aria-label="Ẩn/hiện mật khẩu" title="Ẩn/hiện mật khẩu"></button>
+            </div>
+          </div>
+
+          <div class="auth-utility-row">
+            <label class="auth-remember-label" for="loginRememberMe">
+              <input type="checkbox" id="loginRememberMe" class="auth-remember-checkbox" checked />
+              <span>Ghi nhớ đăng nhập</span>
+            </label>
+            <button type="button" id="openForgotPwdBtn" class="auth-red-link">Quên mật khẩu?</button>
+          </div>
+
+          <div id="loginErrorBox" class="form-msg error" role="alert"></div>
+          <div id="loginSuccessBox" class="form-msg success" role="status"></div>
+          <button type="submit" id="loginSubmitBtn" class="btn-auth-clean btn-full">Đăng nhập</button>
+        </form>
+
+        <!-- PANEL: ĐĂNG KÝ -->
+        <form id="registerForm" class="auth-panel" novalidate>
+          <div class="form-group">
+            <label class="form-label auth-clean-label" for="regFullName">Họ và tên</label>
+            <div class="auth-input-wrap">
+              <span class="auth-input-icon" aria-hidden="true">
+                <i data-lucide="user" width="16" height="16" stroke-width="1.75"></i>
+              </span>
+              <input type="text" id="regFullName" class="form-input auth-clean-input" placeholder="Nguyễn Văn A" autocomplete="name" required />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label auth-clean-label" for="regEmail">Email</label>
+            <div class="auth-input-wrap">
+              <span class="auth-input-icon" aria-hidden="true">
+                <i data-lucide="mail" width="16" height="16" stroke-width="1.75"></i>
+              </span>
+              <input type="email" id="regEmail" class="form-input auth-clean-input" placeholder="email@gmail.com" autocomplete="email" required />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label auth-clean-label" for="regPhone">Số điện thoại</label>
+            <div class="auth-input-wrap">
+              <span class="auth-input-icon" aria-hidden="true">
+                <i data-lucide="phone" width="16" height="16" stroke-width="1.75"></i>
+              </span>
+              <input type="tel" id="regPhone" class="form-input auth-clean-input" placeholder="03xx / 09xx..." autocomplete="tel" required />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label auth-clean-label" for="regPassword">Mật khẩu (tối thiểu 6 ký tự)</label>
+            <div class="auth-input-wrap password-wrap">
+              <span class="auth-input-icon" aria-hidden="true">
+                <i data-lucide="lock" width="16" height="16" stroke-width="1.75"></i>
+              </span>
+              <input type="password" id="regPassword" class="form-input auth-clean-input" placeholder="Nhập mật khẩu" autocomplete="new-password" required />
+              <button type="button" class="pwd-toggle-btn auth-pwd-toggle" data-toggle-pwd="regPassword" aria-label="Ẩn/hiện mật khẩu" title="Ẩn/hiện mật khẩu"></button>
+            </div>
+          </div>
+
+          <div id="registerErrorBox" class="form-msg error" role="alert"></div>
+          <button type="submit" id="registerSubmitBtn" class="btn-auth-clean btn-full">Tạo tài khoản</button>
+        </form>
+
+        <!-- PANEL: QUÊN MẬT KHẨU OTP (3 BƯỚC) -->
+        <div id="forgotPwdPanel" class="auth-panel">
+          <button type="button" id="backToLoginBtn" class="back-link-btn auth-back-login-btn">
+            <i data-lucide="arrow-left" width="15" height="15" aria-hidden="true"></i>
+            <span>Quay lại</span>
+          </button>
+
+          <!-- Step indicator -->
+          <div class="otp-steps-bar">
+            <span class="otp-step-pill active" id="otpStepBadge1">1. Nhập Email</span>
+            <span class="otp-step-pill" id="otpStepBadge2">2. Mã OTP &amp; Mật khẩu mới</span>
+            <span class="otp-step-pill" id="otpStepBadge3">3. Hoàn tất</span>
+          </div>
+
+          <!-- Bước 1: Nhập Email -->
+          <form id="forgotStep1Form" class="otp-step-pane active" novalidate>
+            <p class="form-helper">Nhập email tài khoản của bạn. Đức Anh Tech sẽ gửi mã xác thực OTP 6 số qua Gmail.</p>
+            <div class="form-group">
+              <label class="form-label auth-clean-label" for="forgotEmailInput">Email đăng ký</label>
+              <div class="auth-input-wrap">
+                <span class="auth-input-icon" aria-hidden="true">
+                  <i data-lucide="mail" width="16" height="16" stroke-width="1.75"></i>
+                </span>
+                <input type="email" id="forgotEmailInput" class="form-input auth-clean-input" placeholder="email@gmail.com" autocomplete="email" required />
+              </div>
+            </div>
+            <div id="forgotStep1Error" class="form-msg error" role="alert"></div>
+            <button type="submit" id="forgotSendOtpBtn" class="btn-auth-clean btn-full">Gửi mã OTP</button>
+          </form>
+
+          <!-- Bước 2: Nhập OTP 6 số + Mật khẩu mới -->
+          <form id="forgotStep2Form" class="otp-step-pane" novalidate>
+            <p class="form-helper">
+              Mã OTP 6 số đã được gửi tới <strong id="forgotEmailDisplay"></strong> (hiệu lực 5 phút).
+            </p>
+            <div class="form-group">
+              <div class="label-row">
+                <label class="form-label auth-clean-label" for="forgotOtpInput">Mã OTP 6 số</label>
+                <button type="button" id="resendOtpBtn" class="auth-red-link" disabled>Gửi lại mã (60s)</button>
+              </div>
+              <div class="auth-input-wrap">
+                <span class="auth-input-icon" aria-hidden="true">
+                  <i data-lucide="key-round" width="16" height="16" stroke-width="1.75"></i>
+                </span>
+                <input type="text" id="forgotOtpInput" class="form-input auth-clean-input otp-code-input" inputmode="numeric" maxlength="6" placeholder="000000" autocomplete="one-time-code" required />
+              </div>
+            </div>
+            <div class="form-group">
+              <label class="form-label auth-clean-label" for="forgotNewPwd">Mật khẩu mới</label>
+              <div class="auth-input-wrap password-wrap">
+                <span class="auth-input-icon" aria-hidden="true">
+                  <i data-lucide="lock" width="16" height="16" stroke-width="1.75"></i>
+                </span>
+                <input type="password" id="forgotNewPwd" class="form-input auth-clean-input" placeholder="Tối thiểu 6 ký tự" autocomplete="new-password" required />
+                <button type="button" class="pwd-toggle-btn auth-pwd-toggle" data-toggle-pwd="forgotNewPwd" aria-label="Ẩn/hiện mật khẩu" title="Ẩn/hiện mật khẩu"></button>
+              </div>
+            </div>
+            <div class="form-group">
+              <label class="form-label auth-clean-label" for="forgotConfirmPwd">Xác nhận mật khẩu mới</label>
+              <div class="auth-input-wrap password-wrap">
+                <span class="auth-input-icon" aria-hidden="true">
+                  <i data-lucide="shield-check" width="16" height="16" stroke-width="1.75"></i>
+                </span>
+                <input type="password" id="forgotConfirmPwd" class="form-input auth-clean-input" placeholder="Nhập lại mật khẩu mới" autocomplete="new-password" required />
+                <button type="button" class="pwd-toggle-btn auth-pwd-toggle" data-toggle-pwd="forgotConfirmPwd" aria-label="Ẩn/hiện mật khẩu" title="Ẩn/hiện mật khẩu"></button>
+              </div>
+            </div>
+            <div id="forgotStep2Error" class="form-msg error" role="alert"></div>
+            <button type="submit" id="forgotResetSubmitBtn" class="btn-auth-clean btn-full">Xác nhận đổi mật khẩu</button>
+          </form>
+
+          <!-- Bước 3: Thành công -->
+          <div id="forgotStep3Pane" class="otp-step-pane">
+            <div class="otp-success-box">
+              <div class="otp-success-icon">✓</div>
+              <h4>Đổi mật khẩu thành công!</h4>
+              <p>Đang chuyển bạn về màn hình Đăng nhập với email vừa khôi phục...</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Chân Modal tinh gọn -->
+        <div class="auth-clean-footer" id="authFooterArea">
+          <p class="auth-support-note">
+            Cần hỗ trợ? <a href="tel:0385133564" class="auth-hotline-link" title="Bấm để gọi hoặc sao chép số Hotline">Hotline 0385 133 564</a>
+          </p>
+          <button type="button" id="authBackToCartBtn" class="auth-back-cart-btn" style="display: none;">Quay lại giỏ hàng</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal 2: Hồ sơ cá nhân & Đổi mật khẩu -->
+  <div class="modal-backdrop" id="profileModal" role="dialog" aria-modal="true" aria-labelledby="profileModalTitle">
+    <div class="modal-dialog modal-md modal-glass">
+      <div class="modal-header">
+        <h3 class="modal-title" id="profileModalTitle">Hồ sơ cá nhân</h3>
+        <button type="button" class="modal-close" data-close-modal="profileModal" aria-label="Đóng">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div class="profile-grid">
+          <!-- Thông tin tài khoản -->
+          <form id="profileUpdateForm" class="profile-section-card" novalidate>
+            <h4 class="section-subtitle">Thông tin tài khoản</h4>
+            <div class="form-group">
+              <label class="form-label" for="profileEmail">Email (không thể đổi)</label>
+              <input type="email" id="profileEmail" class="form-input" disabled />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="profileFullName">Họ và tên</label>
+              <input type="text" id="profileFullName" class="form-input" placeholder="Họ và tên..." required />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="profilePhone">Số điện thoại</label>
+              <input type="tel" id="profilePhone" class="form-input" placeholder="Số điện thoại..." required />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="profileAddressTrigger">Địa chỉ giao hàng mặc định</label>
+              <button type="button" id="profileAddressTrigger" class="co-addr-trigger" aria-haspopup="dialog" aria-controls="addressDrawer">
+                <span class="co-addr-trigger-content">
+                  <span class="co-addr-placeholder">Thêm địa chỉ giao hàng</span>
+                </span>
+                <span class="co-addr-trigger-action" aria-hidden="true">
+                  <i data-lucide="chevron-right" width="17" height="17"></i>
+                </span>
+              </button>
+              <button type="button" id="profileUsePreMergerBtn" class="co-premerger-btn" aria-pressed="false" aria-haspopup="dialog" aria-controls="addressDrawer">
+                <i data-lucide="info" width="14" height="14" aria-hidden="true"></i>
+                <span>Sử dụng địa chỉ trước sáp nhập</span>
+              </button>
+            </div>
+            <div id="profileErrorBox" class="form-msg error" role="alert"></div>
+            <div id="profileSuccessBox" class="form-msg success" role="status"></div>
+            <button type="submit" id="profileSaveBtn" class="btn-primary btn-full">Lưu thông tin</button>
+          </form>
+
+          <!-- Đổi mật khẩu -->
+          <form id="changePasswordForm" class="profile-section-card" novalidate>
+            <h4 class="section-subtitle">Đổi mật khẩu</h4>
+            <div class="form-group">
+              <label class="form-label" for="chgCurrentPwd">Mật khẩu hiện tại</label>
+              <div class="password-wrap">
+                <input type="password" id="chgCurrentPwd" class="form-input" placeholder="Nhập mật khẩu hiện tại..." autocomplete="current-password" required />
+                <button type="button" class="pwd-toggle-btn" data-toggle-pwd="chgCurrentPwd" aria-label="Ẩn/hiện mật khẩu" title="Ẩn/hiện mật khẩu">👁️</button>
+              </div>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="chgNewPwd">Mật khẩu mới</label>
+              <div class="password-wrap">
+                <input type="password" id="chgNewPwd" class="form-input" placeholder="Tối thiểu 6 ký tự..." autocomplete="new-password" required />
+                <button type="button" class="pwd-toggle-btn" data-toggle-pwd="chgNewPwd" aria-label="Ẩn/hiện mật khẩu" title="Ẩn/hiện mật khẩu">👁️</button>
+              </div>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="chgConfirmPwd">Xác nhận mật khẩu mới</label>
+              <div class="password-wrap">
+                <input type="password" id="chgConfirmPwd" class="form-input" placeholder="Nhập lại mật khẩu mới..." autocomplete="new-password" required />
+                <button type="button" class="pwd-toggle-btn" data-toggle-pwd="chgConfirmPwd" aria-label="Ẩn/hiện mật khẩu" title="Ẩn/hiện mật khẩu">👁️</button>
+              </div>
+            </div>
+            <div id="chgPwdErrorBox" class="form-msg error" role="alert"></div>
+            <div id="chgPwdSuccessBox" class="form-msg success" role="status"></div>
+            <button type="submit" id="chgPwdSubmitBtn" class="btn-dark btn-full">Cập nhật mật khẩu</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal 3: Thanh toán O2O & VietQR Động -->
+  <div class="modal-backdrop" id="checkoutModal" role="dialog" aria-modal="true" aria-labelledby="checkoutModalTitle">
+    <div class="modal-dialog modal-glass checkout-modal-content">
+      <div class="modal-header">
+        <h3 class="modal-title" id="checkoutModalTitle">Thanh toán — Đức Anh Tech</h3>
+        <button type="button" class="modal-close" data-close-modal="checkoutModal" aria-label="Đóng">&times;</button>
+      </div>
+      <div class="modal-body">
+        <!-- Màn hình Form Thanh toán -->
+        <form id="checkoutFormView" class="checkout-grid" novalidate>
+          <div class="checkout-left">
+            <!-- Thông tin người nhận -->
+            <div class="checkout-block">
+              <div class="checkout-block-head">
+                <h4>1. Thông tin người nhận</h4>
+                <span id="checkoutAccountHint" class="checkout-hint-badge">Đặt hàng với tài khoản thành viên</span>
+              </div>
+              <div class="form-row-2">
+                <div class="form-group">
+                  <label class="form-label" for="coName">Họ và tên *</label>
+                  <input type="text" id="coName" class="form-input" autocomplete="name" maxlength="255" placeholder="Nguyễn Văn A" required />
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="coPhone">Số điện thoại *</label>
+                  <input type="tel" id="coPhone" class="form-input" autocomplete="tel" maxlength="30" placeholder="03xx / 09xx..." required />
+                </div>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="coEmail">Email (nhận xác nhận đơn hàng)</label>
+                <input type="email" id="coEmail" class="form-input" autocomplete="email" maxlength="255" placeholder="email@gmail.com" />
+              </div>
+              <div id="guestCheckoutOtp" class="guest-otp" hidden></div>
+            </div>
+
+            <!-- Hình thức nhận hàng & Địa chỉ giao hàng -->
+            <div class="checkout-block">
+              <div class="co-delivery-header">
+                <h4>2. Hình thức nhận hàng</h4>
+                <div class="co-delivery-radios" role="radiogroup" aria-label="Hình thức nhận hàng">
+                  <label class="co-radio-pill active" data-delivery="delivery">
+                    <input type="radio" name="coDeliveryMethod" value="delivery" checked />
+                    <span class="co-radio-dot" aria-hidden="true"></span>
+                    <span>Giao hàng tận nơi</span>
+                  </label>
+                  <label class="co-radio-pill" data-delivery="pickup">
+                    <input type="radio" name="coDeliveryMethod" value="pickup" />
+                    <span class="co-radio-dot" aria-hidden="true"></span>
+                    <span>Nhận tại cửa hàng</span>
+                  </label>
+                </div>
+              </div>
+
+              <!-- Khu vực Giao hàng tận nơi -->
+              <div id="coDeliveryFields" class="co-subpanel">
+                <button type="button" id="coAddressTrigger" class="co-addr-trigger" aria-haspopup="dialog" aria-controls="addressDrawer">
+                  <span class="co-addr-trigger-content">
+                    <span class="co-addr-placeholder">Thêm địa chỉ nhận hàng *</span>
+                  </span>
+                  <span class="co-addr-trigger-action" aria-hidden="true">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round">
+                      <polyline points="9 18 15 12 9 6"></polyline>
+                    </svg>
+                  </span>
+                </button>
+
+                <button type="button" id="coUsePreMergerBtn" class="co-premerger-btn" aria-pressed="false" aria-haspopup="dialog" aria-controls="addressDrawer">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <circle cx="12" cy="12" r="10"></circle>
+                    <line x1="12" y1="16" x2="12" y2="12"></line>
+                    <line x1="12" y1="8" x2="12.01" y2="8"></line>
+                  </svg>
+                  <span>Sử dụng địa chỉ trước sáp nhập</span>
+                </button>
+
+                <!-- Phương thức vận chuyển -->
+                <div class="co-shipping-section">
+                  <span class="form-label">Phương thức vận chuyển</span>
+
+                  <!-- Thông báo khi chưa chọn địa chỉ -->
+                  <div id="coShipNeedAddrNotice" class="co-ship-notice">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                      <circle cx="12" cy="10" r="3"></circle>
+                    </svg>
+                    <span id="coShipNeedAddrText">Vui lòng chọn địa chỉ nhận hàng để xem phương thức vận chuyển</span>
+                  </div>
+
+                  <!-- Danh sách tốc độ giao hàng (hiện sau khi xác nhận địa chỉ) -->
+                  <small id="expressHint" role="status" hidden></small>
+                  <div id="coShipSpeedList" class="ship-speed-list" aria-live="polite" style="display: none;">
+                    <label class="ship-speed-item active" id="coShipExpressItem" data-ship-option="express_2h">
+                      <input type="radio" name="coShippingType" value="express_2h" checked />
+                      <div class="ship-speed-info">
+                        <strong>Hỏa tốc 2H</strong>
+                        <small>Trong vòng 2 giờ kể từ khi đặt hàng</small>
+                      </div>
+                      <span class="ship-speed-fee" id="coExpressFeeLabel">0₫</span>
+                    </label>
+                    <label class="ship-speed-item" id="coShipStandardItem" data-ship-option="standard">
+                      <input type="radio" name="coShippingType" value="standard" />
+                      <div class="ship-speed-info">
+                        <strong>Giao tiêu chuẩn toàn quốc</strong>
+                        <small>Dự kiến 2–4 ngày • Freeship từ 500.000₫ (dưới 500.000₫ phí 25.000₫)</small>
+                      </div>
+                      <span class="ship-speed-fee" id="coStandardFeeLabel">0₫</span>
+                    </label>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Khu vực Nhận tại cửa hàng (Showroom Thủ Đức) -->
+              <div id="coPickupNotice" class="co-showroom-card" style="display: none;">
+                <div class="co-showroom-head">
+                  <div class="co-showroom-title-wrap">
+                    <span class="co-showroom-icon" aria-hidden="true">
+                      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M3 9l2-5h14l2 5"></path>
+                        <path d="M3 9v11a1 1 0 0 0 1 1h16a1 1 0 0 0 1-1V9"></path>
+                        <path d="M9 21V13h6v8"></path>
+                      </svg>
+                    </span>
+                    <strong>Cửa hàng Thủ Đức — Đức Anh Tech</strong>
+                  </div>
+                  <span class="co-showroom-fee">Miễn phí nhận tại quầy</span>
+                </div>
+                <div class="co-showroom-details">
+                  <div class="co-showroom-row">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                      <circle cx="12" cy="10" r="3"></circle>
+                    </svg>
+                    <span>Số 128 Võ Văn Ngân, P. Bình Thọ, TP. Thủ Đức, TP.HCM</span>
+                  </div>
+                  <div class="co-showroom-row">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <circle cx="12" cy="12" r="10"></circle>
+                      <polyline points="12 6 12 12 16 14"></polyline>
+                    </svg>
+                    <span>Giờ mở cửa: 8:00 – 21:00 (Tất cả các ngày trong tuần)</span>
+                  </div>
+                  <div class="co-showroom-row highlight">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <polyline points="20 6 9 17 4 12"></polyline>
+                    </svg>
+                    <span>Giữ hàng miễn phí 24 giờ. Đơn chưa thanh toán tự hủy khi hết hạn. Nếu chuyển khoản, hãy báo ngay trên đơn để chờ xác nhận.</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Phương thức thanh toán -->
+            <div class="checkout-block">
+              <h4>3. Phương thức thanh toán</h4>
+              <div class="o2o-option-grid">
+                <button type="button" class="o2o-option-card active" data-payment="cod">
+                  <span class="o2o-opt-icon" aria-hidden="true">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                      <rect x="2" y="6" width="20" height="12" rx="2"></rect>
+                      <circle cx="12" cy="12" r="2"></circle>
+                      <path d="M6 12h.01M18 12h.01"></path>
+                    </svg>
+                  </span>
+                  <div>
+                    <strong>Thanh toán khi nhận hàng</strong>
+                    <small>COD / Thanh toán tại quầy</small>
+                  </div>
+                </button>
+                <button type="button" class="o2o-option-card" data-payment="vietqr">
+                  <span class="o2o-opt-icon" aria-hidden="true">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                      <rect x="3" y="3" width="7" height="7"></rect>
+                      <rect x="14" y="3" width="7" height="7"></rect>
+                      <rect x="14" y="14" width="7" height="7"></rect>
+                      <rect x="3" y="14" width="7" height="7"></rect>
+                    </svg>
+                  </span>
+                  <div>
+                    <strong>Chuyển khoản nhanh VietQR</strong>
+                    <small>MB Bank — Mã QR động tự điền tiền &amp; nội dung</small>
+                  </div>
+                </button>
+              </div>
+            </div>
+
+            <!-- Ghi chú -->
+            <div class="form-group" style="margin-bottom: 0;">
+              <label class="form-label" for="coNote">Ghi chú đơn hàng (tùy chọn)</label>
+              <input type="text" id="coNote" class="form-input" placeholder="VD: Giao giờ hành chính, xuất hóa đơn, giữ màu đen..." />
+            </div>
+          </div>
+
+          <!-- Tóm tắt đơn hàng -->
+          <div class="checkout-right">
+            <div class="checkout-summary-card">
+              <h4>Tóm tắt đơn hàng</h4>
+              <div id="coItemsList" class="co-items-list"></div>
+
+              <!-- Mã giảm giá (Voucher) -->
+              <div class="co-voucher-box">
+                <div class="co-voucher-row">
+                  <input
+                    type="text"
+                    id="coVoucherInput"
+                    class="form-input co-voucher-input"
+                    placeholder="Nhập mã giảm giá (nếu có)..."
+                    autocomplete="off"
+                  />
+                  <button type="button" id="coVoucherApplyBtn" class="btn-outline co-voucher-btn">
+                    Áp dụng
+                  </button>
+                </div>
+                <div id="coVoucherFeedback" class="co-voucher-feedback" aria-live="polite"></div>
+              </div>
+
+              <div class="co-totals">
+                <div class="co-total-line">
+                  <span>Tạm tính</span>
+                  <strong id="coSubtotalDisplay">0₫</strong>
+                </div>
+                <div class="co-total-line">
+                  <span>Phí vận chuyển</span>
+                  <strong id="coShipFeeDisplay">0₫</strong>
+                </div>
+                <div class="co-total-line co-discount-line" id="coDiscountLine" style="display: none;">
+                  <span id="coDiscountLabel">Giảm giá</span>
+                  <strong id="coDiscountDisplay"></strong>
+                </div>
+                <div class="co-total-line grand">
+                  <span>Tổng cộng</span>
+                  <strong id="coGrandTotalDisplay">0₫</strong>
+                </div>
+              </div>
+
+              <div id="checkoutErrorBox" class="form-msg error" role="alert"></div>
+              <button type="button" id="editCartStockBtn" class="btn-outline btn-full" hidden>Điều chỉnh giỏ hàng</button>
+
+              <button type="submit" id="confirmOrderBtn" class="btn-primary btn-full">
+                Xác nhận Đặt hàng
+              </button>
+            </div>
+          </div>
+        </form>
+
+        <!-- Màn hình Đặt hàng Thành công + VietQR -->
+        <div id="checkoutSuccessView" class="checkout-success-view" style="display: none;">
+          <!-- Render động sau khi đặt hàng thành công -->
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Tra cứu từng đơn khách hoặc lịch sử đơn thành viên -->
+  <div class="modal-backdrop" id="trackOrderModal" role="dialog" aria-modal="true" aria-labelledby="trackOrderModalTitle">
+    <div class="modal-dialog modal-orders modal-glass">
+      <div class="modal-header">
+        <div class="track-modal-title-wrap">
+          <h3 class="modal-title" id="trackOrderModalTitle">Đơn hàng của tôi</h3>
+          <span class="track-modal-subtitle" id="trackOrderSubtitle">Theo dõi giao hàng &amp; quản lý đơn tại Đức Anh Tech</span>
+        </div>
+        <button type="button" class="modal-close" data-close-modal="trackOrderModal" aria-label="Đóng">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div class="guest-switch">
+          <button type="button" id="switchOrderMode"></button>
+          <button type="button" id="otherGuestOrder" hidden>Tra đơn khác</button>
+        </div>
+        <form id="guestLookup" class="guest-lookup" hidden>
+          <div class="form-row-2">
+            <label class="form-group"><span class="form-label">Mã đơn hàng</span>
+              <input id="guestOrderCode" class="form-input" autocomplete="off" maxlength="32" placeholder="DA1024" required>
+            </label>
+            <label class="form-group"><span class="form-label">Email đặt hàng</span>
+              <input id="guestOrderEmail" class="form-input" autocomplete="email" maxlength="255" type="email" placeholder="ban@example.com" required>
+            </label>
+          </div>
+          <div id="guestLookupOtp" class="guest-otp"></div>
+          <button type="submit" class="btn-primary btn-full">Xem đơn hàng</button>
+        </form>
+        <!-- Thanh lọc nhanh theo trạng thái -->
+        <div class="order-status-tabs" id="orderStatusTabs" role="tablist" aria-label="Lọc đơn hàng theo trạng thái">
+          <button type="button" class="order-status-tab active" data-order-status="all" role="tab" aria-selected="true">
+            Tất cả <span class="order-tab-count" data-status-count="all">0</span>
+          </button>
+          <button type="button" class="order-status-tab" data-order-status="pending" role="tab" aria-selected="false">
+            Chờ xác nhận <span class="order-tab-count" data-status-count="pending">0</span>
+          </button>
+          <button type="button" class="order-status-tab" data-order-status="confirmed" role="tab" aria-selected="false">
+            Xử lý / Giữ hàng <span class="order-tab-count" data-status-count="confirmed">0</span>
+          </button>
+          <button type="button" class="order-status-tab" data-order-status="shipping" role="tab" aria-selected="false">
+            Đang giao <span class="order-tab-count" data-status-count="shipping">0</span>
+          </button>
+          <button type="button" class="order-status-tab" data-order-status="completed" role="tab" aria-selected="false">
+            Hoàn thành <span class="order-tab-count" data-status-count="completed">0</span>
+          </button>
+          <button type="button" class="order-status-tab" data-order-status="cancelled" role="tab" aria-selected="false">
+            Đã hủy <span class="order-tab-count" data-status-count="cancelled">0</span>
+          </button>
+          <button type="button" class="order-status-tab" data-order-status="service" role="tab" aria-selected="false">
+            Đổi trả <span class="order-tab-count" data-status-count="service">0</span>
+          </button>
+        </div>
+
+        <!-- Ô tìm nhanh theo Mã đơn hàng hoặc Tên sản phẩm -->
+        <form id="trackSearchForm" class="track-search-bar track-search-inline" novalidate>
+          <div class="track-search-input-wrap">
+            <svg class="track-search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="11" cy="11" r="8"></circle>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
+            <input type="text" id="trackQueryInput" class="form-input" placeholder="Tìm nhanh theo Mã đơn hàng (VD: DA1024) hoặc Tên sản phẩm..." autocomplete="off" />
+            <button type="button" id="trackQueryClearBtn" class="track-search-clear" aria-label="Xóa từ khóa">&times;</button>
+          </div>
+        </form>
+        <div id="trackErrorBox" class="form-msg error" role="alert"></div>
+
+        <!-- Danh sách kết quả đơn hàng -->
+        <div id="trackOrdersList" class="track-orders-list"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Side Drawer: Thêm địa chỉ nhận hàng (GearVN Style — 34 sau sáp nhập & 63 trước sáp nhập) -->
+  <div class="addr-drawer-backdrop" id="addressDrawerBackdrop" aria-hidden="true"></div>
+  <aside class="addr-drawer" id="addressDrawer" role="dialog" aria-modal="true" aria-labelledby="addressDrawerTitle" aria-hidden="true">
+    <div class="addr-drawer-header">
+      <h3 class="addr-drawer-title" id="addressDrawerTitle">Thêm địa chỉ nhận hàng</h3>
+      <button type="button" class="addr-drawer-close" id="closeAddressDrawerBtn" aria-label="Đóng ngăn kéo địa chỉ">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+        </svg>
+      </button>
+    </div>
+
+    <!-- 2 Tab chuyển đổi chế độ hành chính -->
+    <div class="addr-drawer-tabs" role="tablist" aria-label="Chế độ địa chỉ hành chính">
+      <button type="button" class="addr-tab-btn active" id="addrTabPost" data-addr-mode="post" role="tab" aria-selected="true">
+        Sau sáp nhập
+      </button>
+      <button type="button" class="addr-tab-btn" id="addrTabPre" data-addr-mode="pre" role="tab" aria-selected="false">
+        Trước sáp nhập
+      </button>
+    </div>
+
+    <!-- Khung Tiến trình chọn (Step Indicator / Timeline) -->
+    <div class="addr-step-wrap" id="addrStepTimeline"></div>
+
+    <!-- Ô Tìm kiếm nhanh (lọc không dấu tức thì) -->
+    <div class="addr-search-wrap" id="addrSearchWrap">
+      <div class="addr-search-pill">
+        <input
+          type="text"
+          id="addrSearchInput"
+          class="addr-search-input"
+          placeholder="Tìm kiếm..."
+          autocomplete="off"
+        />
+        <button type="button" id="addrSearchClearBtn" class="addr-search-clear" aria-label="Xóa từ khóa tìm kiếm">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+        <button type="button" id="addrSearchIconBtn" class="addr-search-btn" aria-label="Tìm kiếm">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Thân Drawer: Danh sách 2 cột hoặc Form số nhà/tên đường -->
+    <div class="addr-drawer-body" id="addrDrawerBody">
+      <!-- Danh sách chọn hành chính 2 cột -->
+      <div id="addrListSection" class="addr-list-section">
+        <div id="addrGridList" class="addr-grid-list"></div>
+        <div id="addrManualFallback" class="addr-manual-fallback" style="display: none;"></div>
+      </div>
+
+      <!-- Bước cuối: Nhập số nhà, tên đường cụ thể + ghi chú giao hàng -->
+      <div id="addrStreetSection" class="addr-street-section" style="display: none;">
+        <div class="form-group">
+          <label class="form-label" for="addrStreetInput">Số nhà, tên đường cụ thể *</label>
+          <input
+            type="text"
+            id="addrStreetInput"
+            class="form-input"
+            placeholder="VD: 128 Võ Văn Ngân, Chung cư Moonlight..."
+            autocomplete="street-address"
+          />
+        </div>
+        <div class="form-group" style="margin-bottom: 0;">
+          <label class="form-label" for="addrDeliveryNoteInput">Ghi chú giao hàng (tòa nhà, hẻm...)</label>
+          <input
+            type="text"
+            id="addrDeliveryNoteInput"
+            class="form-input"
+            placeholder="VD: Gửi sảnh A, gọi trước 15 phút..."
+          />
+        </div>
+      </div>
+    </div>
+
+    <!-- Footer cố định đáy Drawer -->
+    <div class="addr-drawer-footer">
+      <button type="button" id="addrConfirmBtn" class="addr-confirm-btn" disabled>
+        Xác nhận
+      </button>
+    </div>
+  </aside>
+
+  <!-- Modal Giao Hỏa Tốc 2H TP.HCM -->
+  <div class="modal-backdrop" id="fastDeliveryModal" role="dialog" aria-modal="true" aria-labelledby="fastDeliveryModalTitle">
+    <div class="modal-dialog o2o-modal-dialog">
+      <div class="modal-header o2o-modal-header">
+        <div class="o2o-modal-title-wrap">
+          <span class="o2o-modal-icon" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+              <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
+            </svg>
+          </span>
+          <div>
+            <h3 class="modal-title o2o-modal-heading" id="fastDeliveryModalTitle">Giao nhanh tại TP.HCM</h3>
+            <p class="o2o-modal-subtitle">Giao hỏa tốc hoặc hẹn giao buổi sáng từ cửa hàng Thủ Đức</p>
+          </div>
+        </div>
+        <button type="button" class="modal-close" data-close-modal="fastDeliveryModal" aria-label="Đóng">&times;</button>
+      </div>
+      <div class="modal-body o2o-modal-body">
+        <div class="o2o-info-list">
+          <div class="o2o-info-row">
+            <span class="o2o-info-icon" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="1" y="3" width="15" height="13" rx="2"></rect>
+                <polygon points="16 8 20 8 23 11 23 16 16 16 16 8"></polygon>
+                <circle cx="5.5" cy="18.5" r="2.5"></circle>
+                <circle cx="18.5" cy="18.5" r="2.5"></circle>
+              </svg>
+            </span>
+            <div class="o2o-info-content">
+              <strong>Điều kiện miễn phí vận chuyển</strong>
+              <p>Freeship cho mọi đơn hàng từ <strong>500.000đ</strong> (đơn dưới 500.000đ đồng giá <strong>25.000đ</strong>).</p>
+            </div>
+          </div>
+
+          <div class="o2o-info-row">
+            <span class="o2o-info-icon" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="10"></circle>
+                <polyline points="12 6 12 12 16 14"></polyline>
+              </svg>
+            </span>
+            <div class="o2o-info-content">
+              <strong>Phạm vi &amp; khung giờ áp dụng</strong>
+              <p>Giao nhanh tại Thủ Đức và một số phường nội thành TP.HCM. Chọn khu vực trên trang sản phẩm để kiểm tra.</p>
+              <p><strong>08:00 đến trước 19:30</strong> · Hỏa tốc trong 2 giờ.</p>
+              <p><strong>Từ 19:30</strong> · Dự kiến nhận trước 11:00 sáng hôm sau.</p>
+              <p><strong>Trước 08:00</strong> · Dự kiến nhận trước 11:00 cùng ngày.</p>
+              <p>Ngoài vùng giao nhanh, bạn có thể chọn giao tiêu chuẩn trong 2–4 ngày.</p>
+            </div>
+          </div>
+
+          <div class="o2o-info-row">
+            <span class="o2o-info-icon" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                <polyline points="9 12 11 14 15 10"></polyline>
+              </svg>
+            </span>
+            <div class="o2o-info-content">
+              <strong>Quy trình kiểm hàng</strong>
+              <p>Đồng kiểm ngoại quan, nguyên seal trước khi thanh toán. Hỗ trợ đổi mới ngay nếu có lỗi sản xuất.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="o2o-modal-actions">
+          <button type="button" class="o2o-primary-btn" id="fastDeliveryCtaBtn">
+            <span>Xem danh mục sản phẩm</span>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="5" y1="12" x2="19" y2="12"></line>
+              <polyline points="12 5 19 12 12 19"></polyline>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Showroom Thủ Đức -->
+  <div class="modal-backdrop" id="showroomModal" role="dialog" aria-modal="true" aria-labelledby="showroomModalTitle">
+    <div class="modal-dialog o2o-modal-dialog o2o-showroom-dialog">
+      <div class="modal-header o2o-modal-header">
+        <div class="o2o-modal-title-wrap">
+          <span class="o2o-modal-icon" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+              <circle cx="12" cy="10" r="3"></circle>
+            </svg>
+          </span>
+          <div>
+            <h3 class="modal-title o2o-modal-heading" id="showroomModalTitle">Cửa hàng Đức Anh Tech — Thủ Đức</h3>
+            <p class="o2o-modal-subtitle">Trải nghiệm &amp; test trực tiếp phím cơ, chuột gaming</p>
+          </div>
+        </div>
+        <button type="button" class="modal-close" data-close-modal="showroomModal" aria-label="Đóng">&times;</button>
+      </div>
+      <div class="o2o-modal-tabs" role="tablist" aria-label="Chuyển mục Cửa hàng">
+        <button type="button" class="o2o-tab-btn is-active" id="showroomTabBtnInfo" data-showroom-tab="info" role="tab" aria-selected="true" aria-controls="showroomTabInfo">
+          Thông tin Cửa hàng
+        </button>
+        <button type="button" class="o2o-tab-btn" id="showroomTabBtnBooking" data-showroom-tab="booking" role="tab" aria-selected="false" aria-controls="showroomTabBooking">
+          Đặt lịch test &amp; Giữ hàng 24h tại Cửa hàng
+        </button>
+      </div>
+      <div class="modal-body o2o-modal-body">
+        <div class="o2o-tab-panel" id="showroomTabInfo" data-showroom-panel="info" role="tabpanel" aria-labelledby="showroomTabBtnInfo">
+          <div class="o2o-info-list">
+            <div class="o2o-info-row">
+              <span class="o2o-info-icon" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                  <circle cx="12" cy="10" r="3"></circle>
+                </svg>
+              </span>
+              <div class="o2o-info-content">
+                <strong>Địa chỉ Cửa hàng</strong>
+                <p>Số 128 Võ Văn Ngân, P. Bình Thọ, TP. Thủ Đức, TP. Hồ Chí Minh.</p>
+              </div>
+            </div>
+
+            <div class="o2o-info-row">
+              <span class="o2o-info-icon" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="12" cy="12" r="10"></circle>
+                  <polyline points="12 6 12 12 16 14"></polyline>
+                </svg>
+              </span>
+              <div class="o2o-info-content">
+                <strong>Giờ mở cửa &amp; Hotline</strong>
+                <p><strong>8:00 – 21:00</strong> tất cả các ngày (Thứ 2 – Chủ Nhật) • Hotline: <a class="o2o-inline-link" href="tel:0385133564">0385 133 564</a></p>
+              </div>
+            </div>
+
+            <div class="o2o-info-row">
+              <span class="o2o-info-icon" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="2" y="6" width="20" height="12" rx="2"></rect>
+                  <line x1="6" y1="10" x2="6.01" y2="10"></line>
+                  <line x1="10" y1="10" x2="10.01" y2="10"></line>
+                  <line x1="14" y1="10" x2="14.01" y2="10"></line>
+                  <line x1="18" y1="10" x2="18.01" y2="10"></line>
+                  <line x1="7" y1="14" x2="17" y2="14"></line>
+                </svg>
+              </span>
+              <div class="o2o-info-content">
+                <strong>Khu vực trải nghiệm thực tế</strong>
+                <p>Có bàn test trực tiếp phím cơ (nhiều loại switch), chuột gaming, pad &amp; tai nghe ngay tại quầy.</p>
+              </div>
+            </div>
+          </div>
+
+          <a class="o2o-maps-btn" href="https://maps.google.com/?q=128+Vo+Van+Ngan+Thu+Duc+Ho+Chi+Minh" target="_blank" rel="noopener">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polygon points="3 11 22 2 13 21 11 13 3 11"></polygon>
+            </svg>
+            <span>Mở chỉ đường Google Maps</span>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="7" y1="17" x2="17" y2="7"></line>
+              <polyline points="7 7 17 7 17 17"></polyline>
+            </svg>
+          </a>
+        </div>
+
+        <div class="o2o-tab-panel" id="showroomTabBooking" data-showroom-panel="booking" role="tabpanel" aria-labelledby="showroomTabBtnBooking" hidden>
+          <form class="o2o-hold-form" id="showroomHoldForm" novalidate>
+            <div class="o2o-hold-header">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"></path>
+                <polyline points="17 21 17 13 7 13 7 21"></polyline>
+                <polyline points="7 3 7 8 15 8"></polyline>
+              </svg>
+              <span>Đăng ký đặt lịch test &amp; giữ hàng 24h</span>
+            </div>
+
+            <div class="o2o-form-grid">
+              <div class="o2o-field">
+                <label for="holdFullName">Họ và tên</label>
+                <input type="text" id="holdFullName" name="fullName" placeholder="VD: Nguyễn Minh Anh" required />
+              </div>
+              <div class="o2o-field">
+                <label for="holdPhone">Số điện thoại</label>
+                <input type="tel" id="holdPhone" name="phone" placeholder="VD: 0901 234 567" required />
+              </div>
+            </div>
+
+            <div class="o2o-field">
+              <label for="holdProduct">Tên món muốn test thử / giữ hàng</label>
+              <select id="holdProduct" name="product" required><option value="">Chọn sản phẩm còn hàng</option></select>
+              <small>Giữ 1 sản phẩm trong 24 giờ kể từ khi đăng ký. Hãy chọn giờ đến trong khoảng này.</small>
+            </div>
+
+            <div class="o2o-form-grid o2o-schedule-grid">
+              <div class="o2o-field">
+                <label for="holdDateTrigger">Ngày dự kiến đến</label>
+                <div class="o2o-datepicker" id="holdDatePicker">
+                  <input type="hidden" id="holdDate" name="visitDate" required />
+                  <button
+                    type="button"
+                    class="o2o-dp-trigger"
+                    id="holdDateTrigger"
+                    aria-haspopup="dialog"
+                    aria-expanded="false"
+                    aria-controls="holdDatePopover"
+                  >
+                    <span class="o2o-dp-value" id="holdDateDisplay">--/--/----</span>
+                    <svg class="o2o-dp-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+                      <line x1="16" y1="2" x2="16" y2="6"></line>
+                      <line x1="8" y1="2" x2="8" y2="6"></line>
+                      <line x1="3" y1="10" x2="21" y2="10"></line>
+                    </svg>
+                  </button>
+                  <div
+                    class="o2o-dp-popover"
+                    id="holdDatePopover"
+                    role="dialog"
+                    aria-modal="false"
+                    aria-label="Chọn ngày dự kiến đến"
+                    hidden
+                  >
+                    <div class="o2o-dp-header">
+                      <button type="button" class="o2o-dp-nav" id="holdDatePrevMonth" aria-label="Tháng trước">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                          <polyline points="15 18 9 12 15 6"></polyline>
+                        </svg>
+                      </button>
+                      <div class="o2o-dp-month-label" id="holdDateMonthLabel">Tháng 12, 2026</div>
+                      <button type="button" class="o2o-dp-nav" id="holdDateNextMonth" aria-label="Tháng sau">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                          <polyline points="9 18 15 12 9 6"></polyline>
+                        </svg>
+                      </button>
+                    </div>
+                    <div class="o2o-dp-weekdays" aria-hidden="true">
+                      <span>T2</span>
+                      <span>T3</span>
+                      <span>T4</span>
+                      <span>T5</span>
+                      <span>T6</span>
+                      <span>T7</span>
+                      <span>CN</span>
+                    </div>
+                    <div class="o2o-dp-grid" id="holdDateGrid" role="grid"></div>
+                    <div class="o2o-dp-footer">
+                      <button type="button" class="o2o-dp-today-btn" id="holdDateTodayBtn">Hôm nay</button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="o2o-field">
+                <label>Khung giờ test</label>
+                <div class="o2o-time-pills" id="holdTimeSlotGroup" role="group" aria-label="Chọn khung giờ test">
+                  <button type="button" class="o2o-time-pill is-active" data-slot="08:00 – 12:00" aria-pressed="true">08:00 – 12:00</button>
+                  <button type="button" class="o2o-time-pill" data-slot="13:00 – 17:00" aria-pressed="false">13:00 – 17:00</button>
+                  <button type="button" class="o2o-time-pill" data-slot="17:00 – 21:00" aria-pressed="false">17:00 – 21:00</button>
+                </div>
+                <input type="hidden" id="holdTimeSlot" name="timeSlot" value="08:00 – 12:00" />
+              </div>
+            </div>
+
+            <div class="o2o-form-feedback" id="showroomHoldFeedback" role="status" aria-live="polite" hidden></div>
+
+            <button type="submit" class="o2o-primary-btn">
+              <span>Xác nhận đặt lịch &amp; Giữ hàng 24h</span>
+            </button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notifications -->
+  <div class="toast-container" id="toastContainer" aria-live="polite"></div>
+
+  <!-- Scripts -->
+  <script src="vietnam-addresses.js"></script>
+  <script src="https://unpkg.com/lucide@0.474.0/dist/umd/lucide.min.js"></script>
+  <script src="api-config.js"></script>
+  <script src="guest.js"></script>
+  <script src="store-tools.js"></script>
+  <script src="spec-filters.js"></script>
+  <script src="product-insights.js"></script>
+  <script src="discovery.js"></script>
+  <script src="app.js"></script>
+  <script src="chat.js"></script>
+  <script>
+    (function () {
+      const headerWrap = document.getElementById("siteHeaderWrap");
+      if (headerWrap) {
+        const syncScroll = () => headerWrap.classList.toggle("is-scrolled", window.scrollY > 10);
+        syncScroll();
+        window.addEventListener("scroll", syncScroll, { passive: true });
+      }
+      document.addEventListener("keydown", (e) => {
+        if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
+          const input = document.getElementById("globalSearchInput");
+          if (input) {
+            e.preventDefault();
+            input.focus();
+            input.select();
+          }
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
