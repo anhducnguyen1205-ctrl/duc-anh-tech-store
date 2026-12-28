@@ -600,6 +600,9 @@
         dropdown.classList.remove("open");
         refreshAuthHeader();
         showToast("Đã đăng xuất tài khoản.", "info");
+        if (detailPageSession) {
+          closeProductDetail(() => window.scrollTo({ top: 0, behavior: "smooth" }));
+        }
       });
     } else {
       const loginId = prefix ? `${prefix}LoginHeaderBtn` : "loginHeaderBtn";

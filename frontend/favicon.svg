@@ -1,10 +1,18 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Đức Anh Tech">
   <defs>
-    <linearGradient id="dat-grad" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#2563eb"/>
-      <stop offset="100%" stop-color="#0f172a"/>
+    <linearGradient id="dat-bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#1e2433"/>
+      <stop offset="100%" stop-color="#0b0e14"/>
+    </linearGradient>
+    <linearGradient id="dat-accent" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#f43f5e"/>
+      <stop offset="100%" stop-color="#e11d48"/>
     </linearGradient>
   </defs>
-  <rect width="64" height="64" rx="16" fill="url(#dat-grad)"/>
-  <text x="50%" y="54%" dominant-baseline="middle" text-anchor="middle" fill="#ffffff" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="26" font-weight="800" letter-spacing="-1">DA</text>
+  <rect width="64" height="64" rx="16" fill="url(#dat-bg)"/>
+  <rect x="1.5" y="1.5" width="61" height="61" rx="14.5" fill="none" stroke="#ffffff" stroke-opacity="0.12" stroke-width="1.5"/>
+  <g transform="translate(8 8) scale(1.3333)">
+    <path fill-rule="evenodd" clip-rule="evenodd" d="M4 6H17L23 12V24L17 30H4V6ZM9.5 11.5V24.5H14.8L17.5 21.8V14.2L14.8 11.5H9.5Z" fill="#ffffff"/>
+    <path d="M20.5 6H26.5L32.5 12V24L26.5 30H20.5L26.5 24V12L20.5 6Z" fill="url(#dat-accent)"/>
+  </g>
 </svg>
