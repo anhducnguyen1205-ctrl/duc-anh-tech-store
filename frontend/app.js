@@ -2869,6 +2869,9 @@
     if (/đèn treo màn hình|light bar/.test(text)) {
       return "Nhập loại màn hình đang dùng (vd: Màn hình phẳng 27 inch, màn cong)";
     }
+    if (/củ sạc|sạc dự phòng/.test(text)) {
+      return "VD: Sạc được laptop USB-C PD 65W không?";
+    }
     if (p?.category === "sac-nhanh-cap") {
       return "Nhập máy cần sạc (vd: iPhone 13, iPhone 15 Pro, MacBook M2)";
     }
@@ -2966,7 +2969,7 @@
 
     body.innerHTML = `
       <div class="detail-grid">
-        <!-- CỘT TRÁI: GALLERY ẢNH + HỘP CAM KẾT 2x2 -->
+        <!-- Ảnh, cam kết và nhận xét sản phẩm -->
         <div class="detail-left">
           <div class="detail-img-box" id="detailImgBox" title="Bấm để phóng to ảnh">
             <img
@@ -3075,110 +3078,123 @@
           ${renderProductInsight(p)}
         </div>
 
-        <!-- CỘT PHẢI: THÔNG TIN, GIÁ, SHOWROOM, THÔNG SỐ, MUA HÀNG -->
-        <div class="detail-right">
-          <div class="detail-header-block">
-            <h2 class="detail-name">${escapeHtml(p.name)}</h2>
-            <div class="detail-meta-row">
-              ${
-                reviewCount > 0
-                  ? `<span class="detail-meta-rating" id="detailJumpReviews" title="Xem đánh giá khách hàng">
-                <strong>★ ${ratingAvg.toFixed(1)}</strong>
-                <span>(${reviewCount} đánh giá)</span>
-              </span>`
-                  : `<span class="detail-meta-rating detail-meta-rating--empty" id="detailJumpReviews" title="Xem đánh giá khách hàng">
-                <span>Chưa có đánh giá</span>
-              </span>`
-              }
-              <span class="detail-meta-sep" aria-hidden="true">•</span>
-              <span class="detail-sku">SKU: ${escapeHtml(skuCode)}</span>
-              <span class="detail-meta-sep" aria-hidden="true">•</span>
-              <span class="detail-stock-badge ${stockClass}" aria-live="polite">
-                <span class="stock-dot" aria-hidden="true"></span>
-                ${stockLabel}
-              </span>
+        <!-- Thông tin mua hàng và mã giảm giá -->
+        <div class="detail-order">
+          <div class="detail-right">
+            <div class="detail-header-block">
+              <h2 class="detail-name">${escapeHtml(p.name)}</h2>
+              <div class="detail-meta-row">
+                ${
+                  reviewCount > 0
+                    ? `<span class="detail-meta-rating" id="detailJumpReviews" title="Xem đánh giá khách hàng">
+                  <strong>★ ${ratingAvg.toFixed(1)}</strong>
+                  <span>(${reviewCount} đánh giá)</span>
+                </span>`
+                    : `<span class="detail-meta-rating detail-meta-rating--empty" id="detailJumpReviews" title="Xem đánh giá khách hàng">
+                  <span>Chưa có đánh giá</span>
+                </span>`
+                }
+                <span class="detail-meta-sep" aria-hidden="true">•</span>
+                <span class="detail-sku">SKU: ${escapeHtml(skuCode)}</span>
+                <span class="detail-meta-sep" aria-hidden="true">•</span>
+                <span class="detail-stock-badge ${stockClass}" aria-live="polite">
+                  <span class="stock-dot" aria-hidden="true"></span>
+                  ${stockLabel}
+                </span>
+              </div>
             </div>
-          </div>
 
-          ${storeTools.detail(p, policy.title)}
-          <div class="detail-price-box">
-            <span class="price-current">${formatVND(p.price)}</span>
-            ${p.original_price > p.price ? `<span class="price-original">${formatVND(p.original_price)}</span>` : ""}
-            ${saveAmount > 0 ? `<span class="detail-save-badge">Tiết kiệm ${formatVND(saveAmount)}</span>` : ""}
-          </div>
-
-          ${renderDetailColors(p, selection.ids)}
-          ${outOfStock ? "" : document.getElementById("detailDeliveryTemplate").innerHTML}
-
-          ${
-            specs.length
-              ? `
-            <div class="detail-spec-grid">
-              ${specs
-                .map(
-                  (s) => `
-                <div class="detail-spec-card">
-                  <i data-lucide="${getSpecIcon(s)}" class="detail-spec-icon" width="14" height="14" aria-hidden="true"></i>
-                  <span class="detail-spec-text">${escapeHtml(s)}</span>
-                </div>
-              `
-                )
-                .join("")}
+            ${storeTools.detail(p, policy.title)}
+            <div class="detail-price-box">
+              <span class="price-current">${formatVND(p.price)}</span>
+              ${p.original_price > p.price ? `<span class="price-original">${formatVND(p.original_price)}</span>` : ""}
+              ${saveAmount > 0 ? `<span class="detail-save-badge">Tiết kiệm ${formatVND(saveAmount)}</span>` : ""}
             </div>
-          `
-              : ""
-          }
 
-          <div class="detail-actions-wrap">
-            <!-- Tầng 1: Số lượng, So sánh AI và Hỏi AI -->
-            <div class="detail-action-tier1">
-              <div class="detail-qty-group" role="group" aria-labelledby="detailQtyLabel">
-                <span class="detail-qty-label" id="detailQtyLabel">Số lượng</span>
-                <div class="qty-stepper">
-                  <button type="button" id="detailQtyDec" aria-label="Giảm">−</button>
-                  <span id="detailQtyVal">${state.detailModal.qty}</span>
-                  <button type="button" id="detailQtyInc" aria-label="Tăng">+</button>
+            ${renderDetailColors(p, selection.ids)}
+            ${outOfStock ? "" : document.getElementById("detailDeliveryTemplate").innerHTML}
+
+            ${
+              specs.length
+                ? `
+              <div class="detail-spec-grid">
+                ${specs
+                  .map(
+                    (s) => `
+                  <div class="detail-spec-card">
+                    <i data-lucide="${getSpecIcon(s)}" class="detail-spec-icon" width="14" height="14" aria-hidden="true"></i>
+                    <span class="detail-spec-text">${escapeHtml(s)}</span>
+                  </div>
+                `
+                  )
+                  .join("")}
+              </div>
+            `
+                : ""
+            }
+
+            <div class="detail-actions-wrap">
+              <!-- Tầng 1: Số lượng, So sánh AI và Hỏi AI -->
+              <div class="detail-action-tier1">
+                <div class="detail-qty-group" role="group" aria-labelledby="detailQtyLabel">
+                  <span class="detail-qty-label" id="detailQtyLabel">Số lượng</span>
+                  <div class="qty-stepper">
+                    <button type="button" id="detailQtyDec" aria-label="Giảm">−</button>
+                    <span id="detailQtyVal">${state.detailModal.qty}</span>
+                    <button type="button" id="detailQtyInc" aria-label="Tăng">+</button>
+                  </div>
                 </div>
+
+                <button type="button" id="detailCompareBtn" class="detail-btn-compare ${isCompared ? "active" : ""}">
+                  ${renderCompareBtnContent(isCompared)}
+                </button>
+                ${askAiTemplate?.innerHTML || ""}
               </div>
 
-              <button type="button" id="detailCompareBtn" class="detail-btn-compare ${isCompared ? "active" : ""}">
-                ${renderCompareBtnContent(isCompared)}
-              </button>
-              ${askAiTemplate?.innerHTML || ""}
-            </div>
+              <!-- Tầng 2: 2 nút chính cỡ lớn -->
+              <div class="detail-action-tier2">
+                <button type="button" id="detailAddCartBtn" class="detail-btn-cart" ${outOfStock ? "disabled" : ""}>
+                  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <circle cx="9" cy="21" r="1"></circle>
+                    <circle cx="20" cy="21" r="1"></circle>
+                    <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+                  </svg>
+                  <span>Thêm vào giỏ</span>
+                </button>
 
-            <!-- Tầng 2: 2 nút chính cỡ lớn -->
-            <div class="detail-action-tier2">
-              <button type="button" id="detailAddCartBtn" class="detail-btn-cart" ${outOfStock ? "disabled" : ""}>
-                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <circle cx="9" cy="21" r="1"></circle>
-                  <circle cx="20" cy="21" r="1"></circle>
-                  <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
-                </svg>
-                <span>Thêm vào giỏ</span>
-              </button>
-
-              <button type="button" id="detailBuyNowBtn" class="detail-btn-buy" ${outOfStock ? "disabled" : ""}>
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
-                </svg>
-                <span class="detail-btn-buy-text">
-                  <strong>Mua ngay</strong>
-                  <small>${outOfStock ? "Tạm hết hàng" : "Giao tận nơi hoặc nhận tại quầy"}</small>
-                </span>
-              </button>
+                <button type="button" id="detailBuyNowBtn" class="detail-btn-buy" ${outOfStock ? "disabled" : ""}>
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
+                  </svg>
+                  <span class="detail-btn-buy-text">
+                    <strong>Mua ngay</strong>
+                    <small>${outOfStock ? "Tạm hết hàng" : "Giao tận nơi hoặc nhận tại quầy"}</small>
+                  </span>
+                </button>
+              </div>
             </div>
           </div>
+          ${document.getElementById("detailPromoTemplate").innerHTML}
+        </div>
 
+        <div class="detail-support">
           <details class="assist">
-            <summary>Kiểm tra tương thích thiết bị</summary>
+            <summary>
+              <i data-lucide="cable" width="16" height="16" aria-hidden="true"></i>
+              Kiểm tra tương thích thiết bị
+            </summary>
             <form id="deviceForm">
-              <input name="device" required minlength="2" maxlength="180" aria-label="Thiết bị và cổng kết nối" placeholder="${escapeHtml(getDeviceCheckPlaceholder(p))}">
-              <button class="special-cta">Kiểm tra</button><output aria-live="polite"></output>
+              <input name="device" required minlength="2" maxlength="180" aria-label="Tên thiết bị hoặc câu hỏi tương thích" placeholder="${escapeHtml(getDeviceCheckPlaceholder(p))}">
+              <button class="special-cta">Kiểm tra</button>
+              <output aria-live="polite"></output>
+              <details class="device-specs" hidden>
+                <summary>Thông số đã đối chiếu</summary>
+                <ul></ul>
+              </details>
             </form>
           </details>
 
-          ${document.getElementById("detailPromoTemplate")?.innerHTML || ""}
+          ${document.getElementById("detailPoliciesTemplate").innerHTML}
         </div>
       </div>
 
@@ -6355,7 +6371,7 @@
       : [];
     const amount = price * Math.max(1, state.detailModal.qty || 1);
     const activeVouchers = pickDetailPromoVouchers(safePublicVouchers, amount);
-    target.closest(".detail-promo-vouchers-block").hidden = !activeVouchers.length;
+    target.closest(".detail-promo-card").hidden = !activeVouchers.length;
     target.innerHTML = activeVouchers
       .map((v) => {
         const code = String(v.code || "").trim();
@@ -6364,11 +6380,12 @@
         const minOrderText = minOrder > 0 ? `Đơn từ ${minOrder.toLocaleString("vi-VN")}đ` : "Mọi đơn hàng";
         const remaining = minOrder - amount;
         const status = remaining > 0 ? `Còn thiếu ${formatVND(remaining)}` : "Đủ giá trị tối thiểu";
-        const metaText = `${discountText} · ${minOrderText} · ${status}`;
+        const metaText = `${minOrderText} · ${status}`;
         return `
           <div class="detail-voucher-pill">
             <div class="detail-voucher-main">
               <span class="detail-voucher-code">${escapeHtml(code)}</span>
+              <strong>${escapeHtml(discountText)}</strong>
               <span class="detail-voucher-desc">${escapeHtml(metaText)}</span>
             </div>
             <button type="button" class="detail-voucher-copy-btn" data-copy-voucher="${escapeHtml(code)}">Sao chép</button>
