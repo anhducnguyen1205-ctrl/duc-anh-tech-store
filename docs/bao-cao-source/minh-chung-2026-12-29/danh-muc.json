@@ -1,0 +1,2913 @@
+[
+ {
+  "id": 1,
+  "sku": "DAT-01",
+  "name": "Bàn phím cơ có dây DareU EK87 v2",
+  "category": "ban-phim-co",
+  "price": 450000,
+  "stock": 9,
+  "component_ids": null,
+  "description": "TKL có dây giữ cụm phím điều hướng, tiết kiệm diện tích và hỗ trợ học tập, chơi game. Cụm phím F và mũi tên riêng thuận tiện chuyển giữa soạn thảo và game. Phiên bản switch và keycap có thể khác theo màu hàng thực tế.",
+  "specs": [
+   "Bố cục: TKL 87 phím",
+   "Kết nối: USB có dây",
+   "Switch: DareU DREAM/D-Switch tùy phiên bản",
+   "LED: Rainbow",
+   "Chống ghosting: N-Key Rollover",
+   "Nguồn: USB, không cần pin"
+  ],
+  "use_cases": [
+   "hoc-tap",
+   "gaming-pc"
+  ],
+  "is_featured": true,
+  "rating_avg": 0.0,
+  "review_count": 0,
+  "brand": "DareU",
+  "highlights": [
+   "TKL 87 phím",
+   "USB có dây",
+   "LED Rainbow"
+  ],
+  "tags": [
+   "DareU",
+   "DareU EK87 v2",
+   "hoc-tap",
+   "gaming-pc"
+  ],
+  "warranty_months": 24,
+  "warranty_parts": null,
+  "warranty_test_days": null,
+  "colors": [
+   {
+    "name": "Đen",
+    "stock": 5
+   },
+   {
+    "name": "Trắng đen",
+    "stock": 4
+   }
+  ]
+ },
+ {
+  "id": 2,
+  "sku": "DAT-02",
+  "name": "Bàn phím cơ không dây E-DRA EK368L Alpha",
+  "category": "ban-phim-co",
+  "price": 490000,
+  "stock": 22,
+  "component_ids": null,
+  "description": "E-DRA EK368L Alpha có 68 phím với cụm mũi tên riêng, phù hợp bàn học nhỏ hoặc mang theo laptop. Kết nối Bluetooth 5.0 và receiver 2.4 GHz giúp dùng giữa máy tính tương thích. Bản Alpha có phối màu trắng xám, keycap ABS double-shot, switch Huano tùy cấu hình và không có LED nền. Máy dùng pin rời, cần kiểm tra tem khoang pin theo lô hàng.",
+  "specs": [
+   "Bố cục: 68 phím",
+   "Kết nối: Bluetooth 5.0 / Wireless 2.4 GHz",
+   "Switch: Huano cơ học (Blue / Red / Brown tùy bản)",
+   "LED: Không có",
+   "Pin: 2 viên AAA (kiểm tra tem lô hàng)",
+   "Keycap: ABS double-shot",
+   "Kích thước: 311 × 101 × 42 mm",
+   "Trọng lượng: Khoảng 557 g"
+  ],
+  "use_cases": [
+   "hoc-tap",
+   "gaming-pc"
+  ],
+  "is_featured": false,
+  "rating_avg": 0.0,
+  "review_count": 0,
+  "brand": "E-DRA",
+  "highlights": [
+   "68 phím",
+   "Bluetooth / 2.4G",
+   "Huano Switch"
+  ],
+  "tags": [
+   "E-DRA",
+   "E-DRA EK368L Alpha",
+   "hoc-tap",
+   "gaming-pc"
+  ],
+  "warranty_months": 24,
+  "warranty_parts": null,
+  "warranty_test_days": null,
+  "colors": [
+   {
+    "name": "Đen kem cam",
+    "stock": 22
+   }
+  ]
+ },
+ {
+  "id": 3,
+  "sku": "DAT-03",
+  "name": "Bàn phím cơ không dây Aula F75",
+  "category": "ban-phim-co",
+  "price": 890000,
+  "stock": 28,
+  "component_ids": null,
+  "description": "Cấu trúc gasket giảm độ cứng khi gõ, núm xoay điều chỉnh nhanh và ba phương thức kết nối. Pin sạc cho phép dùng bàn phím không dây, còn núm xoay giúp đổi âm lượng mà không rời tay khỏi cụm phím. Đế chỉnh góc và hot-swap hỗ trợ thay đổi cảm giác gõ.",
+  "specs": [
+   "Bố cục: 75%, 80 phím",
+   "Kết nối: USB-C có dây / 2.4 GHz / Bluetooth",
+   "Cấu trúc: Gasket mount",
+   "Switch: Cơ học, hot-swap",
+   "LED: RGB hướng nam",
+   "Pin: 4000 mAh",
+   "Điều khiển: Núm xoay",
+   "Keycap: PBT"
+  ],
+  "use_cases": [
+   "hoc-tap",
+   "gaming-pc",
+   "stream"
+  ],
+  "is_featured": true,
+  "rating_avg": 0.0,
+  "review_count": 0,
+  "brand": "Aula",
+  "highlights": [
+   "Gasket mount",
+   "3 chế độ",
+   "Pin 4000 mAh"
+  ],
+  "tags": [
+   "Aula",
+   "Aula F75",
+   "hoc-tap",
+   "gaming-pc",
+   "stream"
+  ],
+  "warranty_months": 24,
+  "warranty_parts": null,
+  "warranty_test_days": null,
+  "colors": [
+   {
+    "name": "Trắng xanh",
+    "stock": 6
+   },
+   {
+    "name": "Đen xám",
+    "stock": 6
+   },
+   {
+    "name": "Đen vàng",
+    "stock": 6
+   },
+   {
+    "name": "Xanh mint tím",
+    "stock": 5
+   },
+   {
+    "name": "Hồng",
+    "stock": 5
+   }
+  ]
+ },
+ {
+  "id": 4,
+  "sku": "DAT-04",
+  "name": "Bàn phím cơ nhôm CNC Xinmeng M71",
+  "category": "ban-phim-co",
+  "price": 990000,
+  "stock": 12,
+  "component_ids": null,
+  "description": "Vỏ nhôm CNC tăng độ chắc chắn, hot-swap cho phép thay switch tương thích mà không cần hàn. M71 có khung kim loại cứng cáp và cụm phím điều hướng rút gọn. Có thể đổi switch tương thích và kết nối linh hoạt tùy môi trường sử dụng.",
+  "specs": [
+   "Bố cục: 68%, 71 phím",
+   "Kết nối: USB-C / 2.4 GHz / Bluetooth",
+   "Cấu trúc: Vỏ nhôm CNC",
+   "Switch: Cơ học, hot-swap",
+   "LED: RGB",
+   "Nguồn: Pin sạc",
+   "Kiểu bàn phím: Compact có mũi tên"
+  ],
+  "use_cases": [
+   "hoc-tap",
+   "gaming-pc"
+  ],
+  "is_featured": true,
+  "rating_avg": 5.0,
+  "review_count": 1,
+  "brand": "Xinmeng",
+  "highlights": [
+   "Nhôm CNC",
+   "Hot-swap",
+   "3 chế độ"
+  ],
+  "tags": [
+   "Xinmeng",
+   "Xinmeng M71",
+   "hoc-tap",
+   "gaming-pc"
+  ],
+  "warranty_months": 12,
+  "warranty_parts": null,
+  "warranty_test_days": null,
+  "colors": [
+   {
+    "name": "Hồng xanh pastel",
+    "stock": 3
+   },
+   {
+    "name": "Đen đỏ",
+    "stock": 3
+   },
+   {
+    "name": "Tím",
+    "stock": 2
+   },
+   {
+    "name": "Trắng kem",
+    "stock": 2
+   },
+   {
+    "name": "Xanh dương",
+    "stock": 2
+   }
+  ]
+ },
+ {
+  "id": 5,
+  "sku": "DAT-05",
+  "name": "Bàn phím cơ không dây Akko 5075B Plus",
+  "category": "ban-phim-co",
+  "price": 1590000,
+  "stock": 14,
+  "component_ids": null,
+  "description": "Layout 75% giữ cụm phím chức năng, phù hợp người thích tùy biến switch và keycap. Bố trí giữ hàng F nhưng tiết kiệm không gian cạnh chuột. Keycap đúc hai lớp giữ ký tự bền, núm xoay thuận tiện điều chỉnh đa phương tiện.",
+  "specs": [
+   "Bố cục: 75%",
+   "Kết nối: USB-C / 2.4 GHz / Bluetooth",
+   "Switch: Hot-swap 5 pin, Akko tùy phiên bản",
+   "Cấu trúc: Gasket mount",
+   "LED: RGB",
+   "Keycap: PBT double-shot",
+   "Điều khiển: Núm xoay"
+  ],
+  "use_cases": [
+   "hoc-tap",
+   "gaming-pc",
+   "stream"
+  ],
+  "is_featured": false,
+  "rating_avg": 0.0,
+  "review_count": 0,
+  "brand": "Akko",
+  "highlights": [
+   "Hot-swap 5 pin",
+   "3 chế độ",
+   "Keycap PBT"
+  ],
+  "tags": [
+   "Akko",
+   "Akko 5075B Plus",
+   "hoc-tap",
+   "gaming-pc",
+   "stream"
+  ],
+  "warranty_months": 12,
+  "warranty_parts": null,
+  "warranty_test_days": null,
+  "colors": [
+   {
+    "name": "Đỏ trắng đen",
+    "stock": 4
+   },
+   {
+    "name": "Đen xanh ngọc",
+    "stock": 4
+   },
+   {
+    "name": "Đen vàng",
+    "stock": 3
+   },
+   {
+    "name": "Trắng xanh",
+    "stock": 3
+   }
+  ]
+ },
+ {
+  "id": 6,
+  "sku": "DAT-06",
+  "name": "Bàn phím cơ nhôm CNC WOBKEY Rainy 75 Standard",
+  "category": "ban-phim-co",
+  "price": 2150000,
+  "stock": 10,
+  "component_ids": null,
+  "description": "Vỏ nhôm và cấu trúc gasket phù hợp người ưu tiên cảm giác gõ và chất lượng hoàn thiện. Bản Standard dùng pin 3500 mAh và plate PP, phù hợp người thích phím có âm gõ trầm và vỏ đầm chắc. Phím hỗ trợ VIA để chỉnh bố cục.",
+  "specs": [
+   "Bố cục: 75%, 81 phím",
+   "Kết nối: USB-C / 2.4 GHz / Bluetooth 5.0",
+   "Cấu trúc: Nhôm CNC 6063, gasket mount",
+   "Switch: HMX Violet linear, hot-swap",
+   "LED: ARGB hướng nam",
+   "Pin: 3500 mAh",
+   "Keycap: PBT double-shot",
+   "Tấm plate: PP flex-cut"
+  ],
+  "use_cases": [
+   "hoc-tap",
+   "gaming-pc"
+  ],
+  "is_featured": false,
+  "rating_avg": 0.0,
+  "review_count": 0,
+  "brand": "WOBKEY",
+  "highlights": [
+   "Nhôm CNC",
+   "Gasket mount",
+   "Pin 3500 mAh"
+  ],
+  "tags": [
+   "WOBKEY",
+   "Rainy 75 Standard",
+   "hoc-tap",
+   "gaming-pc"
+  ],
+  "warranty_months": 12,
+  "warranty_parts": null,
+  "warranty_test_days": null,
+  "colors": [
+   {
+    "name": "Đen",
+    "stock": 4
+   },
+   {
+    "name": "Hồng",
+    "stock": 3
+   },
+   {
+    "name": "Xanh da trời",
+    "stock": 3
+   }
+  ]
+ },
+ {
+  "id": 7,
+  "sku": "DAT-07",
+  "name": "Bàn phím cơ không dây Keychron K2 Pro",
+  "category": "ban-phim-co",
+  "price": 2290000,
+  "stock": 10,
+  "component_ids": null,
+  "description": "Tùy biến phím bằng QMK/VIA, kết nối Bluetooth hoặc USB-C cho máy tính tương thích. Hỗ trợ gán phím và macro theo thói quen dùng IDE, chuyển đổi hệ điều hành và nhiều máy qua Bluetooth. Loại switch và đèn phụ thuộc cấu hình bán ra.",
+  "specs": [
+   "Bố cục: 75%, 84 phím",
+   "Kết nối: USB-C có dây / Bluetooth 5.1",
+   "Switch: Keychron K Pro cơ học",
+   "Pin: 4000 mAh",
+   "Điều khiển: QMK/VIA",
+   "Tương thích: macOS / Windows",
+   "Keycap: PBT OSA (bản lắp sẵn)"
+  ],
+  "use_cases": [
+   "hoc-tap",
+   "stream"
+  ],
+  "is_featured": false,
+  "rating_avg": 0.0,
+  "review_count": 0,
+  "brand": "Keychron",
+  "highlights": [
+   "QMK/VIA",
+   "Bluetooth",
+   "Layout 75%"
+  ],
+  "tags": [
+   "Keychron",
+   "Keychron K2 Pro",
+   "hoc-tap",
+   "stream"
+  ],
+  "warranty_months": 12,
+  "warranty_parts": null,
+  "warranty_test_days": null,
+  "colors": [
+   {
+    "name": "Xám đậm đỏ",
+    "stock": 10
+   }
+  ]
+ },
+ {
+  "id": 8,
+  "sku": "DAT-08",
+  "name": "Bàn phím cơ Rapid Trigger Razer Huntsman V3 Pro TKL",
+  "category": "ban-phim-co",
+  "price": 4890000,
+  "stock": 5,
+  "component_ids": null,
+  "description": "Switch quang analog hỗ trợ chỉnh điểm kích hoạt và Rapid Trigger cho thao tác liên tục trong FPS. Điểm kích hoạt có thể tùy chỉnh theo hành trình nhấn, hữu ích khi cần đổi hướng nhanh. Mẫu TKL này là bản tiêu chuẩn, không phải bản 8 kHz.",
+  "specs": [
+   "Bố cục: TKL",
+   "Kết nối: USB-C có dây",
+   "Switch: Razer Analog Optical Gen-2, Rapid Trigger",
+   "Điểm kích hoạt: 0,1–4,0 mm",
+   "Tần số quét: 1000 Hz",
+   "LED: Chroma RGB",
+   "Keycap: PBT double-shot",
+   "Điều khiển: Núm đa chức năng"
+  ],
+  "use_cases": [
+   "gaming-pc"
+  ],
+  "is_featured": false,
+  "rating_avg": 0.0,
+  "review_count": 0,
+  "brand": "Razer",
+  "highlights": [
+   "Rapid Trigger",
+   "Quang analog",
+   "TKL"
+  ],
+  "tags": [
+   "Razer",
+   "Razer Huntsman V3 Pro TKL",
+   "gaming-pc"
+  ],
+  "warranty_months": 24,
+  "warranty_parts": null,
+  "warranty_test_days": null,
+  "colors": [
+   {
+    "name": "Trắng",
+    "stock": 3
+   },
+   {
+    "name": "Đen",
+    "stock": 2
+   }
+  ]
+ },
+ {
+  "id": 9,
+  "sku": "DAT-09",
+  "name": "Lót chuột cỡ lớn HyperWork Fable Deskmat 90x40cm",
+  "category": "chuot-lot-chuot",
+  "price": 290000,
+  "stock": 35,
+  "component_ids": null,
+  "description": "Deskmat phủ cả bàn phím và chuột, tạo bề mặt thống nhất cho góc máy. Độ dày 5 mm giúp đệm vị trí đặt tay, bề mặt kháng nước hỗ trợ vệ sinh khi vô tình đổ chất lỏng. Kích thước đủ phủ vùng bàn phím và chuột.",
+  "specs": [
+   "Kích thước: 900 × 400 mm",
+   "Độ dày: 5 mm",
+   "Bề mặt: Vải Cordura phủ kháng nước",
+   "Đế: Cao su chống trượt",
+   "Kiểu pad: Deskmat XL",
+   "Tương thích: Chuột cảm biến quang"
+  ],
+  "use_cases": [
+   "hoc-tap",
+   "gaming-pc",
+   "stream"
+  ],
+  "is_featured": false,
+  "rating_avg": 0.0,
+  "review_count": 0,
+  "brand": "HyperWork",
+  "highlights": [
+   "90 × 40 cm",
+   "Vải Cordura",
+   "Đế cao su"
+  ],
+  "tags": [
+   "HyperWork",
+   "HyperWork Fable Deskmat 90x40cm",
+   "hoc-tap",
+   "gaming-pc",
+   "stream"
+  ],
+  "warranty_months": 12,
+  "warranty_parts": null,
+  "warranty_test_days": null,
+  "colors": [
+   {
+    "name": "Đen",
+    "stock": 35
+   }
+  ]
+ },
+ {
+  "id": 10,
+  "sku": "DAT-10",
+  "name": "Lót chuột gaming Razer Gigantus V2 Large",
+  "category": "chuot-lot-chuot",
+  "price": 350000,
+  "stock": 20,
+  "component_ids": null,
+  "description": "Vải dệt cho khả năng rê chuột có kiểm soát, đế cao su giúp pad ổn định trên bàn. Gigantus V2 Large dành không gian rê chuột rộng cho DPI thấp. Lớp vải dệt và mút đệm giữ chuyển động ổn định trên mặt bàn.",
+  "specs": [
+   "Kích thước: 450 × 400 mm",
+   "Độ dày: 3 mm",
+   "Bề mặt: Vải micro-weave",
+   "Đế: Cao su chống trượt",
+   "Kiểu pad: Large mềm",
+   "Tương thích: Chuột quang"
+  ],
+  "use_cases": [
+   "gaming-pc"
+  ],
+  "is_featured": false,
+  "rating_avg": 0.0,
+  "review_count": 0,
+  "brand": "Razer",
+  "highlights": [
+   "450 × 400 mm",
+   "Vải dệt",
+   "Đế chống trượt"
+  ],
+  "tags": [
+   "Razer",
+   "Razer Gigantus V2 Large",
+   "gaming-pc"
+  ],
+  "warranty_months": 12,
+  "warranty_parts": null,
+  "warranty_test_days": null,
+  "colors": [
+   {
+    "name": "Đen",
+    "stock": 20
+   }
+  ]
+ },
+ {
+  "id": 11,
+  "sku": "DAT-11",
+  "name": "Chuột gaming có dây Logitech G102 Lightsync Gen 2",
+  "category": "chuot-lot-chuot",
+  "price": 390000,
+  "stock": 25,
+  "component_ids": null,
+  "description": "Chuột có dây với cảm biến 8000 DPI và sáu nút, phù hợp chơi game hằng ngày. G102 có thiết kế nhỏ gọn, cảm biến đủ dùng cho FPS và MOBA. G HUB cho phép đặt DPI, gán nút và hiệu ứng đèn.",
+  "specs": [
+   "Kết nối: USB có dây",
+   "Cảm biến: Quang, 200–8000 DPI",
+   "Trọng lượng: 85 g",
+   "Tần số quét: 1000 Hz",
+   "LED: LIGHTSYNC RGB",
+   "Nút bấm: 6 nút lập trình",
+   "Phần mềm: Logitech G HUB"
+  ],
+  "use_cases": [
+   "hoc-tap",
+   "gaming-pc"
+  ],
+  "is_featured": true,
+  "rating_avg": 0.0,
+  "review_count": 0,
+  "brand": "Logitech",
+  "highlights": [
+   "8000 DPI",
+   "LIGHTSYNC RGB",
+   "6 nút"
+  ],
+  "tags": [
+   "Logitech",
+   "Logitech G102 Lightsync Gen 2",
+   "hoc-tap",
+   "gaming-pc"
+  ],
+  "warranty_months": 24,
+  "warranty_parts": null,
+  "warranty_test_days": null,
+  "colors": [
+   {
+    "name": "Đen",
+    "stock": 13
+   },
+   {
+    "name": "Trắng",
+    "stock": 12
+   }
+  ]
+ },
+ {
+  "id": 12,
+  "sku": "DAT-12",
+  "name": "Chuột gaming không dây Logitech G304 Lightspeed",
+  "category": "chuot-lot-chuot",
+  "price": 750000,
+  "stock": 24,
+  "component_ids": null,
+  "description": "Công nghệ LIGHTSPEED và cảm biến HERO tối ưu điện năng với một pin AA thay thế được. Receiver USB cho kết nối ổn định, thiết kế dùng pin AA dễ thay. Thời lượng tối đa phụ thuộc chế độ và loại pin.",
+  "specs": [
+   "Kết nối: LIGHTSPEED 2.4 GHz",
+   "Cảm biến: HERO, 200–12000 DPI",
+   "Trọng lượng: 99 g kèm pin",
+   "Tần số quét: 1000 Hz",
+   "Pin: 1 AA, tối đa 250 giờ ở chế độ hiệu suất",
+   "Nút bấm: 6 nút lập trình"
+  ],
+  "use_cases": [
+   "hoc-tap",
+   "gaming-pc"
+  ],
+  "is_featured": false,
+  "rating_avg": 0.0,
+  "review_count": 0,
+  "brand": "Logitech",
+  "highlights": [
+   "HERO 12K",
+   "LIGHTSPEED",
+   "Pin 250 giờ"
+  ],
+  "tags": [
+   "Logitech",
+   "Logitech G304 Lightspeed",
+   "hoc-tap",
+   "gaming-pc"
+  ],
+  "warranty_months": 24,
+  "warranty_parts": null,
+  "warranty_test_days": null,
+  "colors": [
+   {
+    "name": "Đen",
+    "stock": 12
+   },
+   {
+    "name": "Trắng",
+    "stock": 12
+   }
+  ]
+ },
+ {
+  "id": 13,
+  "sku": "DAT-13",
+  "name": "Chuột gaming không dây VXE R1 Pro Max",
+  "category": "chuot-lot-chuot",
+  "price": 890000,
+  "stock": 25,
+  "component_ids": null,
+  "description": "Chuột nhẹ dùng cảm biến PAW3395, pin dung lượng 500 mAh phù hợp phiên chơi dài. R1 Pro Max ưu tiên cân bằng khối lượng và dung lượng pin trong cùng form chuột. Receiver 4 kHz là phụ kiện tùy chọn, cần cấu hình phù hợp để dùng.",
+  "specs": [
+   "Kết nối: 2.4 GHz / USB-C có dây",
+   "Cảm biến: PixArt PAW3395",
+   "Trọng lượng: 54 g",
+   "Pin: 500 mAh",
+   "Tần số quét: 1000 Hz với receiver chuẩn",
+   "Switch: Kailh White Blade",
+   "Tần số quét mở rộng: 4 kHz với receiver tương thích mua riêng"
+  ],
+  "use_cases": [
+   "gaming-pc"
+  ],
+  "is_featured": true,
+  "rating_avg": 0.0,
+  "review_count": 0,
+  "brand": "VXE",
+  "highlights": [
+   "PAW3395",
+   "54 g",
+   "Pin 500 mAh"
+  ],
+  "tags": [
+   "VXE",
+   "VXE R1 Pro Max",
+   "gaming-pc"
+  ],
+  "warranty_months": 12,
+  "warranty_parts": null,
+  "warranty_test_days": null,
+  "colors": [
+   {
+    "name": "Đen",
+    "stock": 13
+   },
+   {
+    "name": "Trắng",
+    "stock": 12
+   }
+  ]
+ },
+ {
+  "id": 14,
+  "sku": "DAT-14",
+  "name": "Chuột gaming có dây Razer DeathAdder V3",
+  "category": "chuot-lot-chuot",
+  "price": 1490000,
+  "stock": 25,
+  "component_ids": null,
+  "description": "Chuột có dây form tay phải, trọng lượng 59 g và cảm biến Focus Pro 30K dành cho FPS. Form tay phải và dây mềm hỗ trợ rê chuột chính xác trong FPS. Tốc độ quét cao phụ thuộc cổng USB và cấu hình máy.",
+  "specs": [
+   "Kết nối: USB có dây Speedflex",
+   "Cảm biến: Focus Pro 30K, tối đa 30000 DPI",
+   "Trọng lượng: 59 g",
+   "Tần số quét: Tối đa 8000 Hz",
+   "Switch: Optical Gen-3",
+   "Nút bấm: 6 nút lập trình",
+   "Form: Công thái học tay phải"
+  ],
+  "use_cases": [
+   "gaming-pc"
+  ],
+  "is_featured": false,
+  "rating_avg": 0.0,
+  "review_count": 0,
+  "brand": "Razer",
+  "highlights": [
+   "Focus Pro 30K",
+   "59 g",
+   "8000 Hz"
+  ],
+  "tags": [
+   "Razer",
+   "Razer DeathAdder V3",
+   "gaming-pc"
+  ],
+  "warranty_months": 24,
+  "warranty_parts": null,
+  "warranty_test_days": null,
+  "colors": [
+   {
+    "name": "Đen",
+    "stock": 25
+   }
+  ]
+ },
+ {
+  "id": 15,
+  "sku": "DAT-15",
+  "name": "Chuột công thái học không dây Logitech MX Master 3S",
+  "category": "chuot-lot-chuot",
+  "price": 2190000,
+  "stock": 14,
+  "component_ids": null,
+  "description": "Thiết kế công thái học với cuộn MagSpeed, thuận tiện làm việc đa thiết bị. MX Master 3S có cuộn điện từ và nút bấm yên tĩnh, phù hợp làm việc với tài liệu dài, bảng tính và nhiều máy tính. Pin thực tế tùy tần suất sử dụng.",
+  "specs": [
+   "Kết nối: Bluetooth LE / Logi Bolt",
+   "Cảm biến: Darkfield, 200–8000 DPI",
+   "Trọng lượng: 141 g",
+   "Pin: 500 mAh, tối đa 70 ngày",
+   "Nút bấm: 7 nút",
+   "Cuộn: MagSpeed và cuộn ngang",
+   "Phần mềm: Logi Options+"
+  ],
+  "use_cases": [
+   "hoc-tap",
+   "stream"
+  ],
+  "is_featured": false,
+  "rating_avg": 0.0,
+  "review_count": 0,
+  "brand": "Logitech",
+  "highlights": [
+   "8000 DPI",
+   "MagSpeed",
+   "Silent Click"
+  ],
+  "tags": [
+   "Logitech",
+   "Logitech MX Master 3S",
+   "hoc-tap",
+   "stream"
+  ],
+  "warranty_months": 12,
+  "warranty_parts": null,
+  "warranty_test_days": null,
+  "colors": [
+   {
+    "name": "Xám than",
+    "stock": 7
+   },
+   {
+    "name": "Xám nhạt",
+    "stock": 7
+   }
+  ]
+ },
+ {
+  "id": 16,
+  "sku": "DAT-16",
+  "name": "Chuột gaming không dây Logitech G Pro X Superlight 2",
+  "category": "chuot-lot-chuot",
+  "price": 3290000,
+  "stock": 10,
+  "component_ids": null,
+  "description": "Chuột trọng lượng khoảng 60 g với cảm biến HERO 2 và switch LIGHTFORCE cho gaming cạnh tranh. Thiết kế nhẹ và cảm biến hiệu suất cao hỗ trợ thao tác FPS. Sạc qua USB-C, tần số quét và thời lượng pin thay đổi theo cài đặt.",
+  "specs": [
+   "Kết nối: LIGHTSPEED / USB-C có dây",
+   "Cảm biến: HERO 2",
+   "Trọng lượng: 60 g",
+   "Tần số quét: Tối đa 8000 Hz với firmware hỗ trợ",
+   "Pin: Tối đa 95 giờ",
+   "Switch: LIGHTFORCE quang cơ",
+   "Nút bấm: 5 nút"
+  ],
+  "use_cases": [
+   "gaming-pc",
+   "stream"
+  ],
+  "is_featured": true,
+  "rating_avg": 0.0,
+  "review_count": 0,
+  "brand": "Logitech",
+  "highlights": [
+   "HERO 2",
+   "60 g",
+   "LIGHTSPEED"
+  ],
+  "tags": [
+   "Logitech",
+   "Logitech G Pro X Superlight 2",
+   "gaming-pc",
+   "stream"
+  ],
+  "warranty_months": 24,
+  "warranty_parts": null,
+  "warranty_test_days": null,
+  "colors": [
+   {
+    "name": "Đen",
+    "stock": 4
+   },
+   {
+    "name": "Trắng",
+    "stock": 3
+   },
+   {
+    "name": "Hồng",
+    "stock": 3
+   }
+  ]
+ },
+ {
+  "id": 17,
+  "sku": "DAT-17",
+  "name": "Tai nghe gaming nhét tai ASUS ROG Cetra II Core",
+  "category": "am-thanh",
+  "price": 650000,
+  "stock": 26,
+  "component_ids": null,
+  "description": "Tai nghe in-ear có micro trên dây, kết nối qua jack 3,5 mm tương thích. ROG Cetra II Core dùng jack góc để giảm vướng khi cầm máy, có micro tích hợp cho thoại. Cần thiết bị có cổng âm thanh tương thích hoặc adapter phù hợp.",
+  "specs": [
+   "Kết nối: Jack 3,5 mm có dây",
+   "Âm thanh: ASUS Essence 9,4 mm",
+   "Trở kháng: 32 Ω",
+   "Kiểu tai nghe: In-ear",
+   "Micro: Tích hợp trên dây",
+   "Điều khiển: Cụm nút trên dây"
+  ],
+  "use_cases": [
+   "gaming-pc",
+   "game-mobile"
+  ],
+  "is_featured": false,
+  "rating_avg": 0.0,
+  "review_count": 0,
+  "brand": "ASUS",
+  "highlights": [
+   "Driver 9,4 mm",
+   "Jack 3,5 mm",
+   "Mic trên dây"
+  ],
+  "tags": [
+   "ASUS",
+   "ASUS ROG Cetra II Core",
+   "gaming-pc",
+   "game-mobile"
+  ],
+  "warranty_months": 24,
+  "warranty_parts": null,
+  "warranty_test_days": null,
+  "colors": [
+   {
+    "name": "Đen đỏ",
+    "stock": 13
+   },
+   {
+    "name": "Trắng",
+    "stock": 13
+   }
+  ]
+ },
+ {
+  "id": 18,
+  "sku": "DAT-18",
+  "name": "Tai nghe gaming nhét tai HyperX Cloud Earbuds II",
+  "category": "am-thanh",
+  "price": 890000,
+  "stock": 20,
+  "component_ids": null,
+  "description": "Driver 14 mm và jack chữ L giúp giảm vướng khi cầm điện thoại, tích hợp micro đàm thoại. Cáp dẹt và jack thấp hạn chế vướng khi cầm điện thoại ngang. Bốn kích cỡ nút tai hỗ trợ lựa chọn vừa tai, nút đa năng dùng gọi thoại trên thiết bị hỗ trợ.",
+  "specs": [
+   "Kết nối: Jack 3,5 mm chữ L",
+   "Âm thanh: Driver 14 mm",
+   "Kiểu tai nghe: Earbuds có dây",
+   "Micro: Tích hợp trên dây",
+   "Cáp: 1,2 m dạng dẹt",
+   "Nút tai: 4 cỡ"
+  ],
+  "use_cases": [
+   "gaming-pc",
+   "game-mobile"
+  ],
+  "is_featured": true,
+  "rating_avg": 0.0,
+  "review_count": 0,
+  "brand": "HyperX",
+  "highlights": [
+   "Driver 14 mm",
+   "Jack chữ L",
+   "Mic tích hợp"
+  ],
+  "tags": [
+   "HyperX",
+   "HyperX Cloud Earbuds II",
+   "gaming-pc",
+   "game-mobile"
+  ],
+  "warranty_months": 24,
+  "warranty_parts": null,
+  "warranty_test_days": null,
+  "colors": [
+   {
+    "name": "Đen",
+    "stock": 10
+   },
+   {
+    "name": "Đỏ",
+    "stock": 10
+   }
+  ]
+ },
+ {
+  "id": 19,
+  "sku": "DAT-19",
+  "name": "Tai nghe chụp tai gaming Razer BlackShark V2 X",
+  "category": "am-thanh",
+  "price": 990000,
+  "stock": 24,
+  "component_ids": null,
+  "description": "Tai nghe gaming có dây với driver TriForce và mic cardioid hỗ trợ giao tiếp đồng đội. BlackShark V2 X bản jack analog cho cả PC và thiết bị có cổng phù hợp. Micro cardioid ưu tiên âm giọng phía trước, còn 7.1 ảo yêu cầu phần mềm tương thích.",
+  "specs": [
+   "Kết nối: Jack 3,5 mm có dây",
+   "Âm thanh: TriForce 50 mm, 7.1 ảo trên Windows hỗ trợ",
+   "Trọng lượng: 240 g",
+   "Micro: Cardioid HyperClear",
+   "Cáp: 1,3 m",
+   "Đệm tai: Memory foam thoáng khí"
+  ],
+  "use_cases": [
+   "gaming-pc"
+  ],
+  "is_featured": false,
+  "rating_avg": 0.0,
+  "review_count": 0,
+  "brand": "Razer",
+  "highlights": [
+   "TriForce 50 mm",
+   "Mic cardioid",
+   "240 g"
+  ],
+  "tags": [
+   "Razer",
+   "Razer BlackShark V2 X",
+   "gaming-pc"
+  ],
+  "warranty_months": 24,
+  "warranty_parts": null,
+  "warranty_test_days": null,
+  "colors": [
+   {
+    "name": "Đen",
+    "stock": 8
+   },
+   {
+    "name": "Trắng",
+    "stock": 8
+   },
+   {
+    "name": "Xanh lá",
+    "stock": 8
+   }
+  ]
+ },
+ {
+  "id": 20,
+  "sku": "DAT-20",
+  "name": "Tai nghe chụp tai không dây Logitech G435 Lightspeed",
+  "category": "am-thanh",
+  "price": 1290000,
+  "stock": 18,
+  "component_ids": null,
+  "description": "Tai nghe nhẹ kết nối LIGHTSPEED hoặc Bluetooth cho máy tính và thiết bị tương thích. G435 nhẹ, micro tích hợp không cần cần mic lộ ra ngoài. Kết nối không dây thuận tiện cho máy tính và thiết bị Bluetooth, thời lượng tùy mức âm lượng.",
+  "specs": [
+   "Kết nối: LIGHTSPEED / Bluetooth",
+   "Âm thanh: Driver 40 mm",
+   "Trọng lượng: 165 g",
+   "Pin: Tối đa 18 giờ",
+   "Micro: Hai micro beamforming tích hợp",
+   "Cổng sạc: USB-C"
+  ],
+  "use_cases": [
+   "hoc-tap",
+   "gaming-pc"
+  ],
+  "is_featured": false,
+  "rating_avg": 0.0,
+  "review_count": 0,
+  "brand": "Logitech",
+  "highlights": [
+   "165 g",
+   "LIGHTSPEED",
+   "Pin 18 giờ"
+  ],
+  "tags": [
+   "Logitech",
+   "Logitech G435 Lightspeed",
+   "hoc-tap",
+   "gaming-pc"
+  ],
+  "warranty_months": 24,
+  "warranty_parts": null,
+  "warranty_test_days": null,
+  "colors": [
+   {
+    "name": "Đen",
+    "stock": 6
+   },
+   {
+    "name": "Trắng tím",
+    "stock": 6
+   },
+   {
+    "name": "Xanh hồng",
+    "stock": 6
+   }
+  ]
+ },
+ {
+  "id": 21,
+  "sku": "DAT-21",
+  "name": "Tai nghe chụp tai gaming HyperX Cloud III",
+  "category": "am-thanh",
+  "price": 1890000,
+  "stock": 16,
+  "component_ids": null,
+  "description": "Driver 53 mm, micro tháo rời và kết nối linh hoạt cho chơi game và trò chuyện. Cloud III có driver đặt nghiêng và micro tháo rời tiện giao tiếp khi chơi game. DTS Spatial Audio chỉ khả dụng trên nền tảng hỗ trợ.",
+  "specs": [
+   "Kết nối: Jack 3,5 mm / USB-A / USB-C",
+   "Âm thanh: Driver 53 mm, DTS Headphone:X",
+   "Micro: 10 mm tháo rời",
+   "Kiểu tai nghe: Over-ear đóng",
+   "Đệm tai: Memory foam",
+   "Điều khiển: Âm lượng và mute trên tai nghe"
+  ],
+  "use_cases": [
+   "gaming-pc",
+   "stream"
+  ],
+  "is_featured": true,
+  "rating_avg": 0.0,
+  "review_count": 0,
+  "brand": "HyperX",
+  "highlights": [
+   "Driver 53 mm",
+   "Mic tháo rời",
+   "DTS Spatial"
+  ],
+  "tags": [
+   "HyperX",
+   "HyperX Cloud III",
+   "gaming-pc",
+   "stream"
+  ],
+  "warranty_months": 24,
+  "warranty_parts": null,
+  "warranty_test_days": null,
+  "colors": [
+   {
+    "name": "Đen",
+    "stock": 8
+   },
+   {
+    "name": "Đen đỏ",
+    "stock": 8
+   }
+  ]
+ },
+ {
+  "id": 22,
+  "sku": "DAT-22",
+  "name": "Tai nghe chụp tai không dây Logitech G Pro X 2 Lightspeed",
+  "category": "am-thanh",
+  "price": 4590000,
+  "stock": 12,
+  "component_ids": null,
+  "description": "Driver graphene 50 mm cùng ba phương thức kết nối cho gaming và nghe có dây. Mẫu PRO X 2 hỗ trợ chuyển giữa các nguồn phát, và driver graphene tối ưu độ cứng màng loa. Micro tháo rời thuận tiện khi dùng như tai nghe giải trí.",
+  "specs": [
+   "Kết nối: LIGHTSPEED / Bluetooth / jack 3,5 mm",
+   "Âm thanh: Driver graphene 50 mm",
+   "Trọng lượng: 345 g",
+   "Pin: Tối đa 50 giờ",
+   "Micro: Cardioid tháo rời 6 mm",
+   "Cổng sạc: USB-C"
+  ],
+  "use_cases": [
+   "gaming-pc",
+   "stream"
+  ],
+  "is_featured": false,
+  "rating_avg": 0.0,
+  "review_count": 0,
+  "brand": "Logitech",
+  "highlights": [
+   "Graphene 50 mm",
+   "3 kết nối",
+   "Pin 50 giờ"
+  ],
+  "tags": [
+   "Logitech",
+   "Logitech G Pro X 2 Lightspeed",
+   "gaming-pc",
+   "stream"
+  ],
+  "warranty_months": 24,
+  "warranty_parts": null,
+  "warranty_test_days": null,
+  "colors": [
+   {
+    "name": "Đen",
+    "stock": 4
+   },
+   {
+    "name": "Trắng",
+    "stock": 4
+   },
+   {
+    "name": "Hồng",
+    "stock": 4
+   }
+  ]
+ },
+ {
+  "id": 23,
+  "sku": "DAT-23",
+  "name": "Micro thu âm USB/XLR Fifine AM8",
+  "category": "am-thanh",
+  "price": 1190000,
+  "stock": 10,
+  "component_ids": null,
+  "description": "Micro dynamic hướng cardioid, sử dụng USB-C trực tiếp hoặc XLR với thiết bị phù hợp. AM8 thu âm hướng trước, thích hợp ghi giọng gần trong phòng. USB cho kết nối trực tiếp; XLR dùng với interface hoặc mixer phù hợp, các nút điều khiển USB không hoạt động ở chế độ XLR.",
+  "specs": [
+   "Kết nối: USB-C / XLR",
+   "Kiểu micro: Dynamic",
+   "Hướng thu: Cardioid",
+   "Dải tần: 50 Hz–16 kHz",
+   "Cổng monitor: Jack 3,5 mm",
+   "Điều khiển: Gain, mute và RGB ở chế độ USB"
+  ],
+  "use_cases": [
+   "hoc-tap",
+   "stream"
+  ],
+  "is_featured": true,
+  "rating_avg": 0.0,
+  "review_count": 0,
+  "brand": "Fifine",
+  "highlights": [
+   "USB-C / XLR",
+   "Dynamic cardioid",
+   "RGB"
+  ],
+  "tags": [
+   "Fifine",
+   "Fifine AM8",
+   "hoc-tap",
+   "stream"
+  ],
+  "warranty_months": 12,
+  "warranty_parts": null,
+  "warranty_test_days": null,
+  "colors": [
+   {
+    "name": "Đen",
+    "stock": 5
+   },
+   {
+    "name": "Trắng",
+    "stock": 5
+   }
+  ]
+ },
+ {
+  "id": 24,
+  "sku": "DAT-24",
+  "name": "Loa kiểm âm để bàn Edifier MR4",
+  "category": "am-thanh",
+  "price": 1890000,
+  "stock": 6,
+  "component_ids": null,
+  "description": "Cặp loa kiểm âm có cổng TRS cân bằng, RCA và AUX, dùng nghe nhạc và làm việc âm thanh. MR4 là cặp loa hoạt động có đầu vào cân bằng tiện ghép audio interface. Chế độ Monitor và Music phục vụ kiểm âm cơ bản hoặc nghe giải trí.",
+  "specs": [
+   "Kết nối: TRS 6,35 mm / RCA / AUX 3,5 mm",
+   "Công suất: 42 W RMS (21 W × 2)",
+   "Âm thanh: Woofer 4 inch và tweeter 1 inch",
+   "Dải tần: 60 Hz–20 kHz",
+   "Chế độ: Monitor / Music",
+   "Điều khiển: Âm lượng, bass và treble"
+  ],
+  "use_cases": [
+   "hoc-tap",
+   "stream"
+  ],
+  "is_featured": false,
+  "rating_avg": 5.0,
+  "review_count": 1,
+  "brand": "Edifier",
+  "highlights": [
+   "42 W RMS",
+   "TRS / RCA",
+   "Loa 2.0"
+  ],
+  "tags": [
+   "Edifier",
+   "Edifier MR4",
+   "hoc-tap",
+   "stream"
+  ],
+  "warranty_months": 15,
+  "warranty_parts": null,
+  "warranty_test_days": null,
+  "colors": [
+   {
+    "name": "Đen",
+    "stock": 3
+   },
+   {
+    "name": "Trắng",
+    "stock": 3
+   }
+  ]
+ },
+ {
+  "id": 25,
+  "sku": "DAT-25",
+  "name": "Cáp sạc nhanh Baseus Crystal Shine USB-C to C 100W",
+  "category": "sac-nhanh-cap",
+  "price": 140000,
+  "stock": 35,
+  "component_ids": null,
+  "description": "Cáp có E-marker hỗ trợ tối đa 100 W khi củ sạc và thiết bị đáp ứng công suất. Dây Crystal Shine hỗ trợ dòng 5 A khi dùng với củ và thiết bị phù hợp. Công suất thực tế được đàm phán theo chuẩn sạc và không đồng nghĩa hỗ trợ xuất hình.",
+  "specs": [
+   "Công suất: Tối đa 100 W (20 V / 5 A)",
+   "Cổng: USB-C hai đầu",
+   "Chuẩn sạc: USB PD",
+   "Chip: E-marker",
+   "Chất liệu: Dây bện",
+   "Tương thích: Thiết bị USB-C hỗ trợ PD"
+  ],
+  "use_cases": [
+   "hoc-tap",
+   "game-mobile"
+  ],
+  "is_featured": false,
+  "rating_avg": 0.0,
+  "review_count": 0,
+  "brand": "Baseus",
+  "highlights": [
+   "100 W",
+   "USB-C to C",
+   "E-marker"
+  ],
+  "tags": [
+   "Baseus",
+   "Baseus Crystal Shine USB-C to C 100W",
+   "hoc-tap",
+   "game-mobile"
+  ],
+  "warranty_months": 12,
+  "warranty_parts": null,
+  "warranty_test_days": null,
+  "colors": [
+   {
+    "name": "Xám đậm",
+    "stock": 35
+   }
+  ]
+ },
+ {
+  "id": 26,
+  "sku": "DAT-26",
+  "name": "Cáp sạc nhanh Anker 322 USB-C to C 60W",
+  "category": "sac-nhanh-cap",
+  "price": 160000,
+  "stock": 32,
+  "component_ids": null,
+  "description": "Cáp bện USB-C hai đầu cấp điện tới 60 W cho điện thoại, tablet và laptop phù hợp. Anker 322 phục vụ sạc thiết bị USB-C và truyền dữ liệu thông thường. Chọn củ PD tương thích để đạt công suất cao nhất.",
+  "specs": [
+   "Công suất: Tối đa 60 W (20 V / 3 A)",
+   "Cổng: USB-C hai đầu",
+   "Chuẩn sạc: USB PD",
+   "Dữ liệu: USB 2.0, tối đa 480 Mbps",
+   "Chất liệu: Vỏ bện",
+   "Tương thích: Thiết bị USB-C"
+  ],
+  "use_cases": [
+   "hoc-tap",
+   "game-mobile"
+  ],
+  "is_featured": false,
+  "rating_avg": 0.0,
+  "review_count": 0,
+  "brand": "Anker",
+  "highlights": [
+   "60 W",
+   "USB-C to C",
+   "Dây bện"
+  ],
+  "tags": [
+   "Anker",
+   "Anker 322 USB-C to C 60W",
+   "hoc-tap",
+   "game-mobile"
+  ],
+  "warranty_months": 18,
+  "warranty_parts": null,
+  "warranty_test_days": null,
+  "colors": [
+   {
+    "name": "Đen",
+    "stock": 16
+   },
+   {
+    "name": "Trắng",
+    "stock": 16
+   }
+  ]
+ },
+ {
+  "id": 27,
+  "sku": "DAT-27",
+  "name": "Củ sạc nhanh Anker 511 Nano 3 30W",
+  "category": "sac-nhanh-cap",
+  "price": 320000,
+  "stock": 22,
+  "component_ids": null,
+  "description": "Củ sạc GaN nhỏ gọn một cổng USB-C, hỗ trợ PD tối đa 30 W. Nano 3 có kích thước gọn, hỗ trợ cấp nguồn phù hợp cho điện thoại và máy tính bảng. ActiveShield theo dõi nhiệt độ; tốc độ sạc phụ thuộc thiết bị nhận.",
+  "specs": [
+   "Công suất: Tối đa 30 W",
+   "Cổng: 1 USB-C",
+   "Chuẩn sạc: PD / PPS",
+   "Công nghệ: GaN",
+   "Nguồn vào: AC 100–240 V",
+   "Bảo vệ: ActiveShield 2.0"
+  ],
+  "use_cases": [
+   "hoc-tap",
+   "game-mobile"
+  ],
+  "is_featured": true,
+  "rating_avg": 0.0,
+  "review_count": 0,
+  "brand": "Anker",
+  "highlights": [
+   "30 W",
+   "GaN",
+   "USB PD"
+  ],
+  "tags": [
+   "Anker",
+   "Anker 511 Nano 3 30W",
+   "hoc-tap",
+   "game-mobile"
+  ],
+  "warranty_months": 18,
+  "warranty_parts": null,
+  "warranty_test_days": null,
+  "colors": [
+   {
+    "name": "Đen",
+    "stock": 6
+   },
+   {
+    "name": "Trắng",
+    "stock": 6
+   },
+   {
+    "name": "Xanh da trời",
+    "stock": 5
+   },
+   {
+    "name": "Tím nhạt",
+    "stock": 5
+   }
+  ]
+ },
+ {
+  "id": 28,
+  "sku": "DAT-28",
+  "name": "Củ sạc nhanh Baseus GaN5 Pro 65W 3 Cổng",
+  "category": "sac-nhanh-cap",
+  "price": 590000,
+  "stock": 20,
+  "component_ids": null,
+  "description": "Củ sạc GaN ba cổng cho nhiều thiết bị, công suất phân bổ tùy số cổng sử dụng. GaN5 Pro cho phép dùng nhiều loại dây sạc cùng lúc. Khi cắm thêm thiết bị, công suất từng cổng được phân bổ lại; 65 W là mức tối đa của cổng phù hợp khi dùng đơn.",
+  "specs": [
+   "Công suất: Tối đa 65 W",
+   "Cổng: 2 USB-C + 1 USB-A",
+   "Chuẩn sạc: PD / QC",
+   "Công nghệ: GaN5",
+   "Nguồn vào: AC 100–240 V, 50/60 Hz",
+   "Chia công suất: Tự điều chỉnh theo cổng sử dụng"
+  ],
+  "use_cases": [
+   "hoc-tap",
+   "game-mobile"
+  ],
+  "is_featured": false,
+  "rating_avg": 0.0,
+  "review_count": 0,
+  "brand": "Baseus",
+  "highlights": [
+   "65 W",
+   "GaN5",
+   "3 cổng"
+  ],
+  "tags": [
+   "Baseus",
+   "Baseus GaN5 Pro 65W",
+   "hoc-tap",
+   "game-mobile"
+  ],
+  "warranty_months": 12,
+  "warranty_parts": null,
+  "warranty_test_days": null,
+  "colors": [
+   {
+    "name": "Xám",
+    "stock": 5
+   },
+   {
+    "name": "Xanh nhạt",
+    "stock": 5
+   },
+   {
+    "name": "Tím nhạt",
+    "stock": 5
+   },
+   {
+    "name": "Hồng phấn",
+    "stock": 5
+   }
+  ]
+ },
+ {
+  "id": 29,
+  "sku": "DAT-29",
+  "name": "Củ sạc nhanh Ugreen Nexode 65W GaN 3 Cổng",
+  "category": "sac-nhanh-cap",
+  "price": 690000,
+  "stock": 24,
+  "component_ids": null,
+  "description": "Bộ sạc GaN hai USB-C và một USB-A, cấp nguồn cho laptop và điện thoại tương thích. Nexode phù hợp laptop USB-C và thiết bị di động khi di chuyển. Để sạc laptop 65 W cần dùng cổng và cáp hỗ trợ mức công suất đó.",
+  "specs": [
+   "Công suất: Tối đa 65 W",
+   "Cổng: 2 USB-C + 1 USB-A",
+   "Chuẩn sạc: USB PD / PPS",
+   "Công nghệ: GaN",
+   "Nguồn vào: AC 100–240 V",
+   "Chia công suất: Theo số cổng đang dùng"
+  ],
+  "use_cases": [
+   "hoc-tap",
+   "game-mobile"
+  ],
+  "is_featured": true,
+  "rating_avg": 3.5,
+  "review_count": 2,
+  "brand": "Ugreen",
+  "highlights": [
+   "65 W",
+   "GaN",
+   "2C + 1A"
+  ],
+  "tags": [
+   "Ugreen",
+   "Ugreen Nexode 65W GaN",
+   "hoc-tap",
+   "game-mobile"
+  ],
+  "warranty_months": 18,
+  "warranty_parts": null,
+  "warranty_test_days": null,
+  "colors": [
+   {
+    "name": "Xám đậm",
+    "stock": 24
+   }
+  ]
+ },
+ {
+  "id": 30,
+  "sku": "DAT-30",
+  "name": "Củ sạc nhanh Anker Prime 100W GaN 3 Cổng",
+  "category": "sac-nhanh-cap",
+  "price": 1590000,
+  "stock": 18,
+  "component_ids": null,
+  "description": "Củ sạc GaN ba cổng tối đa 100 W, phù hợp laptop USB-C và phụ kiện. Anker Prime có ba cổng cho nhu cầu cấp điện đa thiết bị. Sạc laptop ở mức cao cần dây USB-C tương thích; công suất giảm khi chia cho nhiều cổng.",
+  "specs": [
+   "Công suất: Tối đa 100 W",
+   "Cổng: 2 USB-C + 1 USB-A",
+   "Chuẩn sạc: USB PD",
+   "Công nghệ: GaN",
+   "Nguồn vào: AC 100–240 V",
+   "Bảo vệ: ActiveShield"
+  ],
+  "use_cases": [
+   "hoc-tap",
+   "game-mobile"
+  ],
+  "is_featured": false,
+  "rating_avg": 0.0,
+  "review_count": 0,
+  "brand": "Anker",
+  "highlights": [
+   "100 W",
+   "GaN",
+   "3 cổng"
+  ],
+  "tags": [
+   "Anker",
+   "Anker Prime 100W GaN",
+   "hoc-tap",
+   "game-mobile"
+  ],
+  "warranty_months": 24,
+  "warranty_parts": null,
+  "warranty_test_days": null,
+  "colors": [
+   {
+    "name": "Xám",
+    "stock": 18
+   }
+  ]
+ },
+ {
+  "id": 31,
+  "sku": "DAT-31",
+  "name": "Sạc dự phòng Anker Zolo 10.000mAh 30W",
+  "category": "sac-nhanh-cap",
+  "price": 590000,
+  "stock": 15,
+  "component_ids": null,
+  "description": "Pin dự phòng 10.000 mAh có cáp USB-C tích hợp tiện di chuyển, sạc nhanh tối đa 30 W. Zolo 30 W phù hợp mang theo khi không muốn cầm dây riêng. Dung lượng danh định là của cell pin; năng lượng sử dụng tại đầu ra thay đổi theo điện áp và hao hụt.",
+  "specs": [
+   "Pin: 10000 mAh",
+   "Công suất: Tối đa 30 W",
+   "Cổng: USB-C tích hợp cáp, USB-C và USB-A",
+   "Chuẩn sạc: USB PD",
+   "Hiển thị: Mức pin kỹ thuật số",
+   "Kiểu pin: Sạc dự phòng có cáp tích hợp"
+  ],
+  "use_cases": [
+   "hoc-tap",
+   "game-mobile"
+  ],
+  "is_featured": true,
+  "rating_avg": 0.0,
+  "review_count": 0,
+  "brand": "Anker",
+  "highlights": [
+   "10.000 mAh",
+   "30 W",
+   "Cáp USB-C"
+  ],
+  "tags": [
+   "Anker",
+   "Anker Zolo 10.000mAh 30W",
+   "hoc-tap",
+   "game-mobile"
+  ],
+  "warranty_months": 18,
+  "warranty_parts": null,
+  "warranty_test_days": null,
+  "colors": [
+   {
+    "name": "Đen",
+    "stock": 4
+   },
+   {
+    "name": "Trắng",
+    "stock": 4
+   },
+   {
+    "name": "Xanh da trời",
+    "stock": 4
+   },
+   {
+    "name": "Hồng",
+    "stock": 3
+   }
+  ]
+ },
+ {
+  "id": 32,
+  "sku": "DAT-32",
+  "name": "Sạc dự phòng Ugreen Nexode 20.000mAh 100W",
+  "category": "sac-nhanh-cap",
+  "price": 1290000,
+  "stock": 10,
+  "component_ids": null,
+  "description": "Pin dự phòng 20.000 mAh hỗ trợ USB-C công suất cao cho laptop và điện thoại phù hợp. Nexode cho phép cấp nguồn thiết bị công suất cao và theo dõi trạng thái sạc. Công suất tổng và từng cổng phụ thuộc số thiết bị, dây và chế độ PD.",
+  "specs": [
+   "Pin: 20000 mAh",
+   "Công suất: Tối đa 100 W đầu ra USB-C",
+   "Cổng: 2 USB-C + 1 USB-A",
+   "Chuẩn sạc: USB PD",
+   "Công suất nạp: Tối đa 65 W",
+   "Hiển thị: Màn hình kỹ thuật số"
+  ],
+  "use_cases": [
+   "hoc-tap",
+   "game-mobile"
+  ],
+  "is_featured": false,
+  "rating_avg": 0.0,
+  "review_count": 0,
+  "brand": "Ugreen",
+  "highlights": [
+   "20.000 mAh",
+   "100 W",
+   "Màn hình pin"
+  ],
+  "tags": [
+   "Ugreen",
+   "Ugreen Nexode 20.000mAh 100W",
+   "hoc-tap",
+   "game-mobile"
+  ],
+  "warranty_months": 18,
+  "warranty_parts": null,
+  "warranty_test_days": null,
+  "colors": [
+   {
+    "name": "Xám đen",
+    "stock": 10
+   }
+  ]
+ },
+ {
+  "id": 33,
+  "sku": "DAT-33",
+  "name": "Giá đỡ laptop gấp gọn Ugreen LP451",
+  "category": "phu-kien-setup",
+  "price": 320000,
+  "stock": 34,
+  "component_ids": null,
+  "description": "Giá gấp gọn nâng laptop cải thiện góc nhìn, đệm chống trượt giữ thiết bị ổn định. LP451 tạo khoảng thoáng dưới máy để lưu thông khí tự nhiên. Khi di chuyển có thể gấp gọn, cần đặt laptop cân đối và kiểm tra kích thước phù hợp.",
+  "specs": [
+   "Chất liệu: Hợp kim nhôm",
+   "Tương thích: Máy 8–17,3 inch",
+   "Kích thước: 270 × 55 × 136,5 mm trước khi gập",
+   "Điều chỉnh: Góc nâng thay đổi",
+   "Đế: Đệm chống trượt",
+   "Kiểu giá: Gấp gọn di động"
+  ],
+  "use_cases": [
+   "hoc-tap",
+   "stream"
+  ],
+  "is_featured": false,
+  "rating_avg": 0.0,
+  "review_count": 0,
+  "brand": "Ugreen",
+  "highlights": [
+   "Gấp gọn",
+   "Nhôm",
+   "Đệm chống trượt"
+  ],
+  "tags": [
+   "Ugreen",
+   "Ugreen LP451",
+   "hoc-tap",
+   "stream"
+  ],
+  "warranty_months": 18,
+  "warranty_parts": null,
+  "warranty_test_days": null,
+  "colors": [
+   {
+    "name": "Bạc",
+    "stock": 34
+   }
+  ]
+ },
+ {
+  "id": 34,
+  "sku": "DAT-34",
+  "name": "Đế dựng dọc laptop nhôm Ugreen LP258",
+  "category": "phu-kien-setup",
+  "price": 390000,
+  "stock": 22,
+  "component_ids": null,
+  "description": "Đế nhôm dựng dọc laptop tiết kiệm diện tích mặt bàn, khe điều chỉnh linh hoạt. LP258 thích hợp giữ laptop đóng nắp cạnh màn hình ngoài. Khe điều chỉnh và đệm silicone giúp tránh xước và giữ máy, cần cài chế độ clamshell phù hợp.",
+  "specs": [
+   "Chất liệu: Hợp kim nhôm",
+   "Khe điều chỉnh: 12–26 mm",
+   "Trọng lượng: Khoảng 176 g",
+   "Tương thích: Laptop tối đa 15,6 inch theo tài liệu LP258",
+   "Đế: Đệm silicone",
+   "Kiểu giá: Dựng dọc"
+  ],
+  "use_cases": [
+   "hoc-tap",
+   "stream"
+  ],
+  "is_featured": false,
+  "rating_avg": 0.0,
+  "review_count": 0,
+  "brand": "Ugreen",
+  "highlights": [
+   "Nhôm",
+   "Khe 12–26 mm",
+   "Dựng dọc"
+  ],
+  "tags": [
+   "Ugreen",
+   "Ugreen LP258",
+   "hoc-tap",
+   "stream"
+  ],
+  "warranty_months": 18,
+  "warranty_parts": null,
+  "warranty_test_days": null,
+  "colors": [
+   {
+    "name": "Bạc",
+    "stock": 22
+   }
+  ]
+ },
+ {
+  "id": 35,
+  "sku": "DAT-35",
+  "name": "Hub chuyển đổi Ugreen Revodok 105 5-in-1",
+  "category": "phu-kien-setup",
+  "price": 450000,
+  "stock": 26,
+  "component_ids": null,
+  "description": "Hub USB-C mở rộng USB và HDMI, sạc PD xuyên qua; xuất hình phụ thuộc cổng máy. Revodok 105 giúp mở rộng laptop một cổng USB-C thành nhiều cổng cho màn hình, chuột và sạc. Công suất PD cấp tới laptop thấp hơn công suất đầu vào do hub cần điện hoạt động.",
+  "specs": [
+   "Cổng: HDMI, 1 USB-A 5 Gbps, 2 USB-A 480 Mbps, USB-C PD",
+   "Kết nối: USB-C upstream",
+   "Độ phân giải: 4K/30 Hz",
+   "Công suất: PD đầu vào tối đa 100 W",
+   "Dữ liệu: Tối đa 5 Gbps",
+   "Tương thích: USB-C hỗ trợ DisplayPort Alt Mode để xuất hình"
+  ],
+  "use_cases": [
+   "hoc-tap",
+   "stream"
+  ],
+  "is_featured": true,
+  "rating_avg": 0.0,
+  "review_count": 0,
+  "brand": "Ugreen",
+  "highlights": [
+   "5-in-1",
+   "HDMI 4K",
+   "PD 100 W"
+  ],
+  "tags": [
+   "Ugreen",
+   "Ugreen Revodok 105",
+   "hoc-tap",
+   "stream"
+  ],
+  "warranty_months": 18,
+  "warranty_parts": null,
+  "warranty_test_days": null,
+  "colors": [
+   {
+    "name": "Xám bạc",
+    "stock": 26
+   }
+  ]
+ },
+ {
+  "id": 36,
+  "sku": "DAT-36",
+  "name": "Giá treo màn hình Human Motion T6 Pro",
+  "category": "phu-kien-setup",
+  "price": 650000,
+  "stock": 20,
+  "component_ids": null,
+  "description": "Tay đỡ trợ lực điều chỉnh màn hình linh hoạt, cần kiểm tra VESA và tải trọng trước khi lắp. T6 Pro hỗ trợ đặt màn hình gần tầm mắt và giải phóng diện tích chân đế. Kiểm tra cân nặng màn hình, độ dày bàn và điều chỉnh lực arm đúng hướng dẫn.",
+  "specs": [
+   "Kiểu giá: Tay đỡ màn hình đơn",
+   "Chuẩn VESA: 75 × 75 / 100 × 100 mm",
+   "Cơ cấu: Trợ lực",
+   "Điều chỉnh: Nâng hạ, nghiêng và xoay",
+   "Lắp đặt: Gắn bàn",
+   "Tương thích: Màn hình có lỗ VESA và tải trọng phù hợp",
+   "Tương thích màn: 17–32 inch",
+   "Tải trọng: Tối đa 9 kg (tùy phiên bản và hình dạng màn)",
+   "Chất liệu: Hợp kim nhôm, thép, nhựa"
+  ],
+  "use_cases": [
+   "hoc-tap",
+   "gaming-pc",
+   "stream"
+  ],
+  "is_featured": true,
+  "rating_avg": 0.0,
+  "review_count": 0,
+  "brand": "Human Motion",
+  "highlights": [
+   "Arm màn hình",
+   "VESA",
+   "Trợ lực"
+  ],
+  "tags": [
+   "Human Motion",
+   "Human Motion T6 Pro",
+   "hoc-tap",
+   "gaming-pc",
+   "stream"
+  ],
+  "warranty_months": 24,
+  "warranty_parts": null,
+  "warranty_test_days": null,
+  "colors": [
+   {
+    "name": "Đen",
+    "stock": 10
+   },
+   {
+    "name": "Trắng",
+    "stock": 10
+   }
+  ]
+ },
+ {
+  "id": 37,
+  "sku": "DAT-37",
+  "name": "Đèn treo màn hình Xiaomi Mi Computer Monitor Light Bar",
+  "category": "phu-kien-setup",
+  "price": 790000,
+  "stock": 22,
+  "component_ids": null,
+  "description": "Đèn chiếu bất đối xứng hạn chế ánh sáng chiếu trực tiếp lên màn hình, chỉnh bằng núm không dây. Light Bar hướng ánh sáng xuống bàn để giảm phản xạ trực tiếp lên màn hình. Núm điều khiển tách rời cho chỉnh độ sáng và nhiệt màu khi làm việc ban đêm.",
+  "specs": [
+   "Nguồn: USB-C 5 V",
+   "Ánh sáng: Chiếu bất đối xứng",
+   "CRI: Ra95",
+   "Nhiệt màu: Điều chỉnh được",
+   "Điều khiển: Núm xoay không dây",
+   "Lắp đặt: Gắn cạnh trên màn hình"
+  ],
+  "use_cases": [
+   "hoc-tap",
+   "gaming-pc",
+   "stream"
+  ],
+  "is_featured": true,
+  "rating_avg": 0.0,
+  "review_count": 0,
+  "brand": "Xiaomi",
+  "highlights": [
+   "CRI Ra95",
+   "Núm không dây",
+   "Chống chói"
+  ],
+  "tags": [
+   "Xiaomi",
+   "Xiaomi Mi Computer Monitor Light Bar",
+   "hoc-tap",
+   "gaming-pc",
+   "stream"
+  ],
+  "warranty_months": 12,
+  "warranty_parts": null,
+  "warranty_test_days": null,
+  "colors": [
+   {
+    "name": "Đen",
+    "stock": 22
+   }
+  ]
+ },
+ {
+  "id": 38,
+  "sku": "DAT-38",
+  "name": "Kệ màn hình gỗ HyperWork Desk Shelf",
+  "category": "phu-kien-setup",
+  "price": 990000,
+  "stock": 14,
+  "component_ids": null,
+  "description": "HyperWork Desk Shelf được cấu hình theo mẫu DS02, kệ hai tầng mặt gỗ cao su ép dày 15 mm dài 106 cm, rộng 24 cm. Khay thép tháo rời phía dưới giúp cất bàn phím, chuột hoặc hub khi không dùng. Hai ngăn kéo có lỗ sau để đi dây và khe trên mặt kệ hỗ trợ giữ điện thoại hoặc tablet. Tải kệ trên tối đa 30 kg, khay dưới và mỗi ngăn kéo tối đa 5 kg; cần phân bổ tải đúng hướng dẫn của hãng.",
+  "specs": [
+   "Mẫu tham chiếu: HyperWork DS02",
+   "Kích thước: 1060 × 240 × 124 mm",
+   "Chất liệu: Gỗ cao su ép và thép",
+   "Độ dày mặt kệ: 15 mm",
+   "Tải trọng kệ trên: 30 kg",
+   "Tải trọng khay dưới: 5 kg",
+   "Ngăn kéo: 2 ngăn, tải 5 kg mỗi ngăn",
+   "Thiết kế: 2 tầng, khay thép tháo rời"
+  ],
+  "use_cases": [
+   "hoc-tap",
+   "stream"
+  ],
+  "is_featured": false,
+  "rating_avg": 0.0,
+  "review_count": 0,
+  "brand": "HyperWork",
+  "highlights": [
+   "Kệ gỗ",
+   "Nâng màn hình",
+   "Gọn dây"
+  ],
+  "tags": [
+   "HyperWork",
+   "HyperWork Desk Shelf",
+   "hoc-tap",
+   "stream"
+  ],
+  "warranty_months": 12,
+  "warranty_parts": null,
+  "warranty_test_days": null,
+  "colors": [
+   {
+    "name": "Nâu gỗ",
+    "stock": 14
+   }
+  ]
+ },
+ {
+  "id": 39,
+  "sku": "DAT-39",
+  "name": "Giá treo màn hình cao cấp Human Motion T9 Pro II",
+  "category": "phu-kien-setup",
+  "price": 1290000,
+  "stock": 18,
+  "component_ids": null,
+  "description": "Arm trợ lực điều chỉnh độ cao và góc nhìn, cần đối chiếu VESA và tải trọng tương thích. T9 Pro II phù hợp màn hình lớn trong giới hạn tải định mức. Cân chỉnh lực lò xo sau lắp đặt để màn hình giữ vị trí, lưu ý độ dày bàn theo hướng dẫn.",
+  "specs": [
+   "Tải trọng: 3–18 kg",
+   "Tương thích: Màn hình phẳng/cong tối đa 43 inch",
+   "Chuẩn VESA: 75 × 75 / 100 × 100 mm",
+   "Cơ cấu: Lò xo trợ lực",
+   "Điều chỉnh: Nâng hạ, nghiêng, xoay",
+   "Lắp đặt: Gắn bàn"
+  ],
+  "use_cases": [
+   "hoc-tap",
+   "gaming-pc",
+   "stream"
+  ],
+  "is_featured": false,
+  "rating_avg": 0.0,
+  "review_count": 0,
+  "brand": "Human Motion",
+  "highlights": [
+   "Tải 3–18 kg",
+   "VESA",
+   "Màn đến 43 inch"
+  ],
+  "tags": [
+   "Human Motion",
+   "Human Motion T9 Pro II",
+   "hoc-tap",
+   "gaming-pc",
+   "stream"
+  ],
+  "warranty_months": 24,
+  "warranty_parts": null,
+  "warranty_test_days": null,
+  "colors": [
+   {
+    "name": "Trắng đen",
+    "stock": 9
+   },
+   {
+    "name": "Xám",
+    "stock": 9
+   }
+  ]
+ },
+ {
+  "id": 40,
+  "sku": "DAT-40",
+  "name": "Webcam Full HD Logitech C922 Pro Stream",
+  "category": "phu-kien-setup",
+  "price": 1990000,
+  "stock": 12,
+  "component_ids": null,
+  "description": "Webcam tự lấy nét hỗ trợ Full HD 30 fps hoặc HD 60 fps, tích hợp hai micro. C922 có chế độ Full HD khi ưu tiên chi tiết và HD 60 fps khi ưu tiên chuyển động. Tự động lấy nét và hai micro hỗ trợ họp online, ghi hình và livestream.",
+  "specs": [
+   "Kết nối: USB-A",
+   "Độ phân giải: 1080p/30 fps hoặc 720p/60 fps",
+   "Góc nhìn: 78° chéo",
+   "Lấy nét: Tự động",
+   "Micro: Hai micro đa hướng",
+   "Ống kính: Kính Full HD"
+  ],
+  "use_cases": [
+   "hoc-tap",
+   "stream"
+  ],
+  "is_featured": false,
+  "rating_avg": 0.0,
+  "review_count": 0,
+  "brand": "Logitech",
+  "highlights": [
+   "1080p/30 fps",
+   "Autofocus",
+   "Hai micro"
+  ],
+  "tags": [
+   "Logitech",
+   "Logitech C922 Pro Stream",
+   "hoc-tap",
+   "stream"
+  ],
+  "warranty_months": 12,
+  "warranty_parts": null,
+  "warranty_test_days": null,
+  "colors": [
+   {
+    "name": "Đen",
+    "stock": 12
+   }
+  ]
+ },
+ {
+  "id": 41,
+  "sku": "DAT-41",
+  "name": "Bao tay chơi game sợi bạc Flydigi P1 Lite",
+  "category": "mobile-gaming",
+  "price": 90000,
+  "stock": 35,
+  "component_ids": null,
+  "description": "Bao ngón sợi bạc hỗ trợ cảm ứng, giảm ma sát do mồ hôi khi chơi game. P1 Lite có lớp vải mỏng giúp ngón tay lướt và thao tác cảm ứng thuận tiện hơn khi tay ra mồ hôi. Dùng cho các ngón phù hợp kích cỡ bao và giữ vải khô sạch.",
+  "specs": [
+   "Chất liệu: Vải dẫn điện sợi bạc",
+   "Độ dày: 0,3 mm",
+   "Thành phần: 17% sợi spandex co giãn theo nhà phân phối",
+   "Kiểu: Bao đầu ngón tay",
+   "Tương thích: Màn hình cảm ứng điện dung",
+   "Cơ chế: Dẫn điện qua vải"
+  ],
+  "use_cases": [
+   "game-mobile"
+  ],
+  "is_featured": false,
+  "rating_avg": 0.0,
+  "review_count": 0,
+  "brand": "Flydigi",
+  "highlights": [
+   "Sợi bạc",
+   "Mỏng 0,3 mm",
+   "Co giãn"
+  ],
+  "tags": [
+   "Flydigi",
+   "Flydigi P1 Lite",
+   "game-mobile"
+  ],
+  "warranty_months": null,
+  "warranty_parts": null,
+  "warranty_test_days": 7,
+  "colors": [
+   {
+    "name": "Xám bạc",
+    "stock": 35
+   }
+  ]
+ },
+ {
+  "id": 42,
+  "sku": "DAT-42",
+  "name": "Quạt tản nhiệt sò lạnh Memo DL05",
+  "category": "mobile-gaming",
+  "price": 245000,
+  "stock": 30,
+  "component_ids": null,
+  "description": "Quạt kết hợp tấm làm lạnh bán dẫn hỗ trợ tản nhiệt mặt lưng điện thoại. DL05 áp tấm lạnh lên mặt lưng và quạt làm mát mặt nóng của module. Cần nguồn ngoài ổn định và bề mặt tiếp xúc tốt; hiệu quả tùy nhiệt độ môi trường.",
+  "specs": [
+   "Công nghệ: Làm lạnh bán dẫn",
+   "Kiểu gắn: Ngàm kẹp điện thoại",
+   "Cổng: USB-C",
+   "Nguồn vào: 5 V / 1,7 A theo hãng",
+   "Tương thích: Điện thoại rộng 65–85 mm",
+   "Hiển thị: Nhiệt độ trên màn LED",
+   "LED: RGB",
+   "Tản nhiệt: Quạt chủ động"
+  ],
+  "use_cases": [
+   "game-mobile"
+  ],
+  "is_featured": false,
+  "rating_avg": 0.0,
+  "review_count": 0,
+  "brand": "Memo",
+  "highlights": [
+   "Sò lạnh",
+   "Ngàm kẹp",
+   "USB-C"
+  ],
+  "tags": [
+   "Memo",
+   "Memo DL05",
+   "game-mobile"
+  ],
+  "warranty_months": 6,
+  "warranty_parts": null,
+  "warranty_test_days": null,
+  "colors": [
+   {
+    "name": "Đen",
+    "stock": 30
+   }
+  ]
+ },
+ {
+  "id": 43,
+  "sku": "DAT-43",
+  "name": "Quạt tản nhiệt sò lạnh từ tính Memo CX07",
+  "category": "mobile-gaming",
+  "price": 260000,
+  "stock": 26,
+  "component_ids": null,
+  "description": "Tản bán dẫn gắn từ tính cho thiết bị hoặc vòng từ tương thích. CX07 hỗ trợ gắn nam châm với mặt lưng hoặc vòng từ tương thích, kèm kẹp cho máy phù hợp. Dùng nguồn theo nhãn thiết bị vì yêu cầu đầu vào có thể khác giữa lô hàng.",
+  "specs": [
+   "Công suất: 15 W",
+   "Cổng: USB-C",
+   "Kiểu gắn: Từ tính / ngàm kẹp",
+   "Kích thước: 62 × 65 × 26 mm",
+   "Trọng lượng: 68 g",
+   "LED: RGB",
+   "Công nghệ: Làm lạnh bán dẫn"
+  ],
+  "use_cases": [
+   "game-mobile"
+  ],
+  "is_featured": false,
+  "rating_avg": 0.0,
+  "review_count": 0,
+  "brand": "Memo",
+  "highlights": [
+   "15 W",
+   "Gắn từ tính",
+   "LED RGB"
+  ],
+  "tags": [
+   "Memo",
+   "Memo CX07",
+   "game-mobile"
+  ],
+  "warranty_months": 6,
+  "warranty_parts": null,
+  "warranty_test_days": null,
+  "colors": [
+   {
+    "name": "Đen cam",
+    "stock": 26
+   }
+  ]
+ },
+ {
+  "id": 44,
+  "sku": "DAT-44",
+  "name": "Cáp chuyển 2-in-1 Ugreen USB-C sang 3.5mm & Sạc PD 60W",
+  "category": "mobile-gaming",
+  "price": 290000,
+  "stock": 28,
+  "component_ids": null,
+  "description": "Adapter dùng tai nghe 3,5 mm cùng lúc sạc PD trên điện thoại USB-C tương thích. Adapter giúp cắm tai nghe có dây trong lúc sạc điện thoại. Kiểm tra model điện thoại có hỗ trợ âm thanh qua USB-C và đồng thời sạc PD trước khi sử dụng.",
+  "specs": [
+   "Kết nối: USB-C vào thiết bị",
+   "Cổng: Jack 3,5 mm và USB-C PD",
+   "Công suất: PD tối đa 60 W",
+   "Âm thanh: Analog qua adapter USB-C",
+   "Kiểu adapter: Audio + sạc 2-in-1",
+   "Tương thích: Thiết bị USB-C hỗ trợ âm thanh và PD"
+  ],
+  "use_cases": [
+   "game-mobile"
+  ],
+  "is_featured": false,
+  "rating_avg": 0.0,
+  "review_count": 0,
+  "brand": "Ugreen",
+  "highlights": [
+   "Jack 3,5 mm",
+   "PD 60 W",
+   "2-in-1"
+  ],
+  "tags": [
+   "Ugreen",
+   "Ugreen USB-C sang 3.5mm & Sạc PD 60W",
+   "game-mobile"
+  ],
+  "warranty_months": 18,
+  "warranty_parts": null,
+  "warranty_test_days": null,
+  "colors": [
+   {
+    "name": "Đen",
+    "stock": 28
+   }
+  ]
+ },
+ {
+  "id": 45,
+  "sku": "DAT-45",
+  "name": "Quạt tản nhiệt sò lạnh Flydigi B7X",
+  "category": "mobile-gaming",
+  "price": 750000,
+  "stock": 19,
+  "component_ids": null,
+  "description": "Bộ làm mát bán dẫn hỗ trợ giảm nhiệt mặt lưng điện thoại khi tải nặng. B7X dùng nguồn ngoài, cần củ sạc công suất phù hợp để đạt hiệu suất cao. Điều tiết công suất tự động giúp duy trì làm mát theo môi trường sử dụng. Chế độ công suất tối đa 27 W cần bộ sạc đủ công suất; có thể chỉnh chế độ qua Bluetooth.",
+  "specs": [
+   "Công nghệ: Làm lạnh bán dẫn",
+   "Kiểu gắn: Nam châm",
+   "Cổng: USB-C",
+   "Nguồn vào: Bộ sạc 5 V/2 A trở lên",
+   "Pin: Không có pin tích hợp",
+   "Điều khiển: Công tắc nguồn và tự điều chỉnh làm mát",
+   "Công suất: Tối đa 27 W"
+  ],
+  "use_cases": [
+   "game-mobile"
+  ],
+  "is_featured": true,
+  "rating_avg": 0.0,
+  "review_count": 0,
+  "brand": "Flydigi",
+  "highlights": [
+   "Sò lạnh 27 W",
+   "Gắn từ tính",
+   "USB-C"
+  ],
+  "tags": [
+   "Flydigi",
+   "Flydigi B7X",
+   "game-mobile"
+  ],
+  "warranty_months": 6,
+  "warranty_parts": null,
+  "warranty_test_days": null,
+  "colors": [
+   {
+    "name": "Trắng",
+    "stock": 19
+   }
+  ]
+ },
+ {
+  "id": 46,
+  "sku": "DAT-46",
+  "name": "Quạt tản nhiệt sò lạnh Black Shark FunCooler 4 Pro",
+  "category": "mobile-gaming",
+  "price": 790000,
+  "stock": 18,
+  "component_ids": null,
+  "description": "Tản bán dẫn tối đa 27 W, hỗ trợ chỉnh qua ứng dụng và nguồn cấp tương thích. FunCooler 4 Pro sử dụng tấm lạnh và quạt tản nhiệt kết hợp. Cần nguồn đạt yêu cầu để dùng mức công suất cao, không che cửa thoát gió và tránh ngưng tụ ẩm.",
+  "specs": [
+   "Công suất: Tối đa 27 W",
+   "Công nghệ: Làm lạnh bán dẫn",
+   "Kiểu gắn: Kẹp điện thoại",
+   "Cổng: USB-C",
+   "Điều khiển: Ứng dụng tương thích",
+   "Tản nhiệt: Quạt chủ động",
+   "Tương thích: Điện thoại rộng 67–88 mm",
+   "Chế độ: Silent / Smart / Overclocking"
+  ],
+  "use_cases": [
+   "game-mobile"
+  ],
+  "is_featured": false,
+  "rating_avg": 0.0,
+  "review_count": 0,
+  "brand": "Black Shark",
+  "highlights": [
+   "27 W",
+   "Sò lạnh",
+   "Chỉnh qua app"
+  ],
+  "tags": [
+   "Black Shark",
+   "Black Shark FunCooler 4 Pro",
+   "game-mobile"
+  ],
+  "warranty_months": 6,
+  "warranty_parts": null,
+  "warranty_test_days": null,
+  "colors": [
+   {
+    "name": "Đen vàng",
+    "stock": 18
+   }
+  ]
+ },
+ {
+  "id": 47,
+  "sku": "DAT-47",
+  "name": "Tay cầm chơi game đa nền tảng Flydigi Vader 4 Pro",
+  "category": "mobile-gaming",
+  "price": 1490000,
+  "stock": 11,
+  "component_ids": null,
+  "description": "Tay cầm có cần Hall Effect, điều chỉnh lực cần và trigger linh hoạt cho nhiều thể loại game. Vader 4 Pro có cơ chế chỉnh độ căng cần analog và chuyển hành trình trigger, phù hợp game đua xe lẫn hành động. Chọn chế độ kết nối theo nền tảng trò chơi.",
+  "specs": [
+   "Kết nối: USB / 2.4 GHz / Bluetooth",
+   "Cần analog: Hall Effect, vòng chỉnh lực",
+   "Trigger: Hall Effect, chuyển chế độ hành trình",
+   "Tần số quét: Tối đa 1000 Hz qua USB hoặc 2.4 GHz",
+   "Nút sau: 4 nút gán được",
+   "Tương thích: PC / Switch / thiết bị di động hỗ trợ"
+  ],
+  "use_cases": [
+   "gaming-pc",
+   "game-mobile"
+  ],
+  "is_featured": false,
+  "rating_avg": 0.0,
+  "review_count": 0,
+  "brand": "Flydigi",
+  "highlights": [
+   "Hall Effect",
+   "Trigger kép",
+   "3 kết nối"
+  ],
+  "tags": [
+   "Flydigi",
+   "Flydigi Vader 4 Pro",
+   "gaming-pc",
+   "game-mobile"
+  ],
+  "warranty_months": 12,
+  "warranty_parts": null,
+  "warranty_test_days": null,
+  "colors": [
+   {
+    "name": "Đen",
+    "stock": 11
+   }
+  ]
+ },
+ {
+  "id": 48,
+  "sku": "DAT-48",
+  "name": "Tay cầm kẹp điện thoại GameSir G8 Galileo",
+  "category": "mobile-gaming",
+  "price": 1690000,
+  "stock": 8,
+  "component_ids": null,
+  "description": "Tay cầm kẹp điện thoại USB-C, cần và trigger Hall Effect, hỗ trợ sạc xuyên thấu. G8 Galileo dùng cổng USB-C có khớp di động và form tay cầm kiểu console. Kiểm tra kích thước điện thoại, độ dày ốp và khả năng hỗ trợ controller của game.",
+  "specs": [
+   "Kết nối: USB-C trực tiếp",
+   "Cần analog: Hall Effect",
+   "Trigger: Hall Effect, chế độ hair trigger",
+   "Cổng: USB-C sạc xuyên thấu và 3,5 mm",
+   "Nút sau: 2 nút gán",
+   "Tương thích: Thiết bị USB-C và game hỗ trợ controller"
+  ],
+  "use_cases": [
+   "game-mobile"
+  ],
+  "is_featured": true,
+  "rating_avg": 0.0,
+  "review_count": 0,
+  "brand": "GameSir",
+  "highlights": [
+   "Hall Effect",
+   "USB-C",
+   "Sạc xuyên thấu"
+  ],
+  "tags": [
+   "GameSir",
+   "GameSir G8 Galileo",
+   "game-mobile"
+  ],
+  "warranty_months": 12,
+  "warranty_parts": null,
+  "warranty_test_days": null,
+  "colors": [
+   {
+    "name": "Xám tím",
+    "stock": 8
+   }
+  ]
+ },
+ {
+  "id": 49,
+  "sku": "DAT-49",
+  "name": "Combo Sinh Viên Khởi Đầu (DareU EK87 v2 + Logitech G102 Gen 2 + HyperWork Fable)",
+  "category": "combo-setup",
+  "price": 990000,
+  "stock": 9,
+  "component_ids": [
+   1,
+   9,
+   11
+  ],
+  "description": "Bộ ba gồm DareU EK87 v2, Logitech G102 Lightsync Gen 2, HyperWork Fable Deskmat 90x40cm. Phù hợp góc học tập và gaming cơ bản. Bàn phím TKL có dây và chuột G102 cho thao tác PC, deskmat khổ lớn phủ cả hai thiết bị. Bộ phù hợp sinh viên cần gear cơ bản trên bàn học và chơi game.",
+  "specs": [
+   "Thành phần 1: DareU EK87 v2",
+   "Thông số món 1: TKL 87 phím · USB có dây · DareU DREAM/D-Switch tùy phiên bản",
+   "Thành phần 2: Logitech G102 Lightsync Gen 2",
+   "Thông số món 2: USB có dây · Quang, 200–8000 DPI · 85 g",
+   "Thành phần 3: HyperWork Fable Deskmat 90x40cm",
+   "Thông số món 3: 900 × 400 mm · 5 mm · Vải Cordura phủ kháng nước",
+   "Số lượng: 3 sản phẩm"
+  ],
+  "use_cases": [
+   "hoc-tap",
+   "gaming-pc"
+  ],
+  "is_featured": true,
+  "rating_avg": 0.0,
+  "review_count": 0,
+  "brand": "DareU / Logitech / HyperWork",
+  "highlights": [
+   "Phím TKL",
+   "Chuột 8000 DPI",
+   "Deskmat XL"
+  ],
+  "tags": [
+   "DareU / Logitech / HyperWork",
+   "Combo Sinh Viên Khởi Đầu",
+   "hoc-tap",
+   "gaming-pc"
+  ],
+  "warranty_months": null,
+  "warranty_parts": [
+   {
+    "sku": "DAT-01",
+    "name": "Bàn phím cơ có dây DareU EK87 v2",
+    "warranty_months": 24,
+    "warranty_test_days": null
+   },
+   {
+    "sku": "DAT-09",
+    "name": "Lót chuột cỡ lớn HyperWork Fable Deskmat 90x40cm",
+    "warranty_months": 12,
+    "warranty_test_days": null
+   },
+   {
+    "sku": "DAT-11",
+    "name": "Chuột gaming có dây Logitech G102 Lightsync Gen 2",
+    "warranty_months": 24,
+    "warranty_test_days": null
+   }
+  ],
+  "warranty_test_days": null,
+  "colors": []
+ },
+ {
+  "id": 50,
+  "sku": "DAT-50",
+  "name": "Combo Không Dây Quốc Dân (Aula F75 + VXE R1 Pro Max + Razer Gigantus V2)",
+  "category": "combo-setup",
+  "price": 1890000,
+  "stock": 20,
+  "component_ids": [
+   3,
+   10,
+   13
+  ],
+  "description": "Bộ ba gồm Aula F75, VXE R1 Pro Max, Razer Gigantus V2 Large. Phím và chuột không dây giúp bàn gọn gàng. F75 hỗ trợ ba chế độ và gasket, R1 Pro Max nhẹ cùng pin 500 mAh, Gigantus V2 Large tạo vùng rê chuột. Đây là bộ phù hợp bàn chơi game ưu tiên giảm dây kết nối.",
+  "specs": [
+   "Thành phần 1: Aula F75",
+   "Thông số món 1: 75%, 80 phím · USB-C có dây / 2.4 GHz / Bluetooth · Gasket mount",
+   "Thành phần 2: VXE R1 Pro Max",
+   "Thông số món 2: 2.4 GHz / USB-C có dây · PixArt PAW3395 · 54 g",
+   "Thành phần 3: Razer Gigantus V2 Large",
+   "Thông số món 3: 450 × 400 mm · 3 mm · Vải micro-weave",
+   "Số lượng: 3 sản phẩm"
+  ],
+  "use_cases": [
+   "gaming-pc",
+   "hoc-tap"
+  ],
+  "is_featured": true,
+  "rating_avg": 0.0,
+  "review_count": 0,
+  "brand": "Aula / VXE / Razer",
+  "highlights": [
+   "Phím không dây",
+   "Chuột 54 g",
+   "Pad Large"
+  ],
+  "tags": [
+   "Aula / VXE / Razer",
+   "Combo Không Dây Quốc Dân",
+   "gaming-pc",
+   "hoc-tap"
+  ],
+  "warranty_months": null,
+  "warranty_parts": [
+   {
+    "sku": "DAT-03",
+    "name": "Bàn phím cơ không dây Aula F75",
+    "warranty_months": 24,
+    "warranty_test_days": null
+   },
+   {
+    "sku": "DAT-10",
+    "name": "Lót chuột gaming Razer Gigantus V2 Large",
+    "warranty_months": 12,
+    "warranty_test_days": null
+   },
+   {
+    "sku": "DAT-13",
+    "name": "Chuột gaming không dây VXE R1 Pro Max",
+    "warranty_months": 12,
+    "warranty_test_days": null
+   }
+  ],
+  "warranty_test_days": null,
+  "colors": []
+ },
+ {
+  "id": 51,
+  "sku": "DAT-51",
+  "name": "Combo FPS Leo Rank Pro (Xinmeng M71 + Logitech G304 + Razer BlackShark V2 X)",
+  "category": "combo-setup",
+  "price": 2490000,
+  "stock": 12,
+  "component_ids": [
+   4,
+   12,
+   19
+  ],
+  "description": "Bộ ba gồm Xinmeng M71, Logitech G304 Lightspeed, Razer BlackShark V2 X. Gear cho game FPS với phím cơ, chuột và tai nghe. M71 có vỏ nhôm CNC, G304 dùng pin AA qua LIGHTSPEED, BlackShark V2 X có driver 50 mm và mic cardioid. Bộ hướng đến FPS, cần máy tính có cổng USB và jack âm thanh tương thích.",
+  "specs": [
+   "Thành phần 1: Xinmeng M71",
+   "Thông số món 1: 68%, 71 phím · USB-C / 2.4 GHz / Bluetooth · Vỏ nhôm CNC",
+   "Thành phần 2: Logitech G304 Lightspeed",
+   "Thông số món 2: LIGHTSPEED 2.4 GHz · HERO, 200–12000 DPI · 99 g kèm pin",
+   "Thành phần 3: Razer BlackShark V2 X",
+   "Thông số món 3: Jack 3,5 mm có dây · TriForce 50 mm, 7.1 ảo trên Windows hỗ trợ · 240 g",
+   "Số lượng: 3 sản phẩm"
+  ],
+  "use_cases": [
+   "gaming-pc"
+  ],
+  "is_featured": false,
+  "rating_avg": 0.0,
+  "review_count": 0,
+  "brand": "Xinmeng / Logitech / Razer",
+  "highlights": [
+   "Phím nhôm CNC",
+   "LIGHTSPEED",
+   "TriForce 50 mm"
+  ],
+  "tags": [
+   "Xinmeng / Logitech / Razer",
+   "Combo FPS Leo Rank Pro",
+   "gaming-pc"
+  ],
+  "warranty_months": null,
+  "warranty_parts": [
+   {
+    "sku": "DAT-04",
+    "name": "Bàn phím cơ nhôm CNC Xinmeng M71",
+    "warranty_months": 12,
+    "warranty_test_days": null
+   },
+   {
+    "sku": "DAT-12",
+    "name": "Chuột gaming không dây Logitech G304 Lightspeed",
+    "warranty_months": 24,
+    "warranty_test_days": null
+   },
+   {
+    "sku": "DAT-19",
+    "name": "Tai nghe chụp tai gaming Razer BlackShark V2 X",
+    "warranty_months": 24,
+    "warranty_test_days": null
+   }
+  ],
+  "warranty_test_days": null,
+  "colors": []
+ },
+ {
+  "id": 52,
+  "sku": "DAT-52",
+  "name": "Combo Esport Đỉnh Cao (Razer Huntsman V3 Pro TKL + Logitech G Pro X Superlight 2 + HyperX Cloud III)",
+  "category": "combo-setup",
+  "price": 9290000,
+  "stock": 5,
+  "component_ids": [
+   8,
+   16,
+   21
+  ],
+  "description": "Bộ ba gồm Razer Huntsman V3 Pro TKL, Logitech G Pro X Superlight 2, HyperX Cloud III. Gear cao cấp cho game cạnh tranh. Huntsman V3 Pro TKL hỗ trợ Rapid Trigger, SUPERLIGHT 2 nhẹ và Cloud III có mic tháo rời. Phù hợp người chơi FPS cạnh tranh ưu tiên phím phản hồi và giao tiếp đồng đội.",
+  "specs": [
+   "Thành phần 1: Razer Huntsman V3 Pro TKL",
+   "Thông số món 1: TKL · USB-C có dây · Razer Analog Optical Gen-2, Rapid Trigger",
+   "Thành phần 2: Logitech G Pro X Superlight 2",
+   "Thông số món 2: LIGHTSPEED / USB-C có dây · HERO 2 · 60 g",
+   "Thành phần 3: HyperX Cloud III",
+   "Thông số món 3: Jack 3,5 mm / USB-A / USB-C · Driver 53 mm, DTS Headphone:X · 10 mm tháo rời",
+   "Số lượng: 3 sản phẩm"
+  ],
+  "use_cases": [
+   "gaming-pc",
+   "stream"
+  ],
+  "is_featured": false,
+  "rating_avg": 0.0,
+  "review_count": 0,
+  "brand": "Razer / Logitech / HyperX",
+  "highlights": [
+   "Rapid Trigger",
+   "Chuột 60 g",
+   "Driver 53 mm"
+  ],
+  "tags": [
+   "Razer / Logitech / HyperX",
+   "Combo Esport Đỉnh Cao",
+   "gaming-pc",
+   "stream"
+  ],
+  "warranty_months": null,
+  "warranty_parts": [
+   {
+    "sku": "DAT-08",
+    "name": "Bàn phím cơ Rapid Trigger Razer Huntsman V3 Pro TKL",
+    "warranty_months": 24,
+    "warranty_test_days": null
+   },
+   {
+    "sku": "DAT-16",
+    "name": "Chuột gaming không dây Logitech G Pro X Superlight 2",
+    "warranty_months": 24,
+    "warranty_test_days": null
+   },
+   {
+    "sku": "DAT-21",
+    "name": "Tai nghe chụp tai gaming HyperX Cloud III",
+    "warranty_months": 24,
+    "warranty_test_days": null
+   }
+  ],
+  "warranty_test_days": null,
+  "colors": []
+ },
+ {
+  "id": 53,
+  "sku": "DAT-53",
+  "name": "Combo Mobile Gaming Chiến Đỉnh (Flydigi B7X + HyperX Cloud Earbuds II + Flydigi P1 Lite)",
+  "category": "combo-setup",
+  "price": 1590000,
+  "stock": 19,
+  "component_ids": [
+   18,
+   41,
+   45
+  ],
+  "description": "Bộ ba gồm Flydigi B7X, HyperX Cloud Earbuds II, Flydigi P1 Lite. Hỗ trợ tản nhiệt, nghe âm thanh và thao tác cảm ứng. B7X dùng nguồn ngoài để làm mát mặt lưng, Cloud Earbuds II dùng jack chữ L và P1 Lite dùng sợi bạc dẫn điện. Cần kiểm tra cổng âm thanh, nguồn sạc và mặt lưng gắn từ tính của điện thoại.",
+  "specs": [
+   "Thành phần 1: Flydigi B7X",
+   "Thông số món 1: Làm lạnh bán dẫn · Nam châm · USB-C",
+   "Thành phần 2: HyperX Cloud Earbuds II",
+   "Thông số món 2: Jack 3,5 mm chữ L · Driver 14 mm · Earbuds có dây",
+   "Thành phần 3: Flydigi P1 Lite",
+   "Thông số món 3: Vải dẫn điện sợi bạc · 0,3 mm · 17% sợi spandex co giãn theo nhà phân phối",
+   "Số lượng: 3 sản phẩm"
+  ],
+  "use_cases": [
+   "game-mobile"
+  ],
+  "is_featured": false,
+  "rating_avg": 0.0,
+  "review_count": 0,
+  "brand": "Flydigi / HyperX",
+  "highlights": [
+   "Sò lạnh",
+   "Driver 14 mm",
+   "Bao ngón bạc"
+  ],
+  "tags": [
+   "Flydigi / HyperX",
+   "Combo Mobile Gaming Chiến Đỉnh",
+   "game-mobile"
+  ],
+  "warranty_months": null,
+  "warranty_parts": [
+   {
+    "sku": "DAT-18",
+    "name": "Tai nghe gaming nhét tai HyperX Cloud Earbuds II",
+    "warranty_months": 24,
+    "warranty_test_days": null
+   },
+   {
+    "sku": "DAT-41",
+    "name": "Bao tay chơi game sợi bạc Flydigi P1 Lite",
+    "warranty_months": null,
+    "warranty_test_days": 7
+   },
+   {
+    "sku": "DAT-45",
+    "name": "Quạt tản nhiệt sò lạnh Flydigi B7X",
+    "warranty_months": 6,
+    "warranty_test_days": null
+   }
+  ],
+  "warranty_test_days": null,
+  "colors": []
+ },
+ {
+  "id": 54,
+  "sku": "DAT-54",
+  "name": "Combo Làm Việc & Code Tối Giản (Keychron K2 Pro + Logitech MX Master 3S + Ugreen Revodok 105)",
+  "category": "combo-setup",
+  "price": 4590000,
+  "stock": 10,
+  "component_ids": [
+   7,
+   15,
+   35
+  ],
+  "description": "Bộ ba gồm Keychron K2 Pro, Logitech MX Master 3S, Ugreen Revodok 105. Bộ phụ kiện cho lập trình và làm việc đa thiết bị. K2 Pro hỗ trợ QMK/VIA cho phím tắt, MX Master 3S có cuộn MagSpeed, hub Revodok 105 mở rộng USB và HDMI. Kiểm tra máy hỗ trợ DisplayPort Alt Mode nếu dùng màn hình ngoài.",
+  "specs": [
+   "Thành phần 1: Keychron K2 Pro",
+   "Thông số món 1: 75%, 84 phím · USB-C có dây / Bluetooth 5.1 · Keychron K Pro cơ học",
+   "Thành phần 2: Logitech MX Master 3S",
+   "Thông số món 2: Bluetooth LE / Logi Bolt · Darkfield, 200–8000 DPI · 141 g",
+   "Thành phần 3: Ugreen Revodok 105",
+   "Thông số món 3: HDMI, 1 USB-A 5 Gbps, 2 USB-A 480 Mbps, USB-C PD · USB-C upstream · 4K/30 Hz",
+   "Số lượng: 3 sản phẩm"
+  ],
+  "use_cases": [
+   "hoc-tap"
+  ],
+  "is_featured": true,
+  "rating_avg": 2.7,
+  "review_count": 3,
+  "brand": "Keychron / Logitech / Ugreen",
+  "highlights": [
+   "QMK/VIA",
+   "MagSpeed",
+   "Hub 5-in-1"
+  ],
+  "tags": [
+   "Keychron / Logitech / Ugreen",
+   "Combo Làm Việc & Code Tối Giản",
+   "hoc-tap"
+  ],
+  "warranty_months": null,
+  "warranty_parts": [
+   {
+    "sku": "DAT-07",
+    "name": "Bàn phím cơ không dây Keychron K2 Pro",
+    "warranty_months": 12,
+    "warranty_test_days": null
+   },
+   {
+    "sku": "DAT-15",
+    "name": "Chuột công thái học không dây Logitech MX Master 3S",
+    "warranty_months": 12,
+    "warranty_test_days": null
+   },
+   {
+    "sku": "DAT-35",
+    "name": "Hub chuyển đổi Ugreen Revodok 105 5-in-1",
+    "warranty_months": 18,
+    "warranty_test_days": null
+   }
+  ],
+  "warranty_test_days": null,
+  "colors": []
+ },
+ {
+  "id": 55,
+  "sku": "DAT-55",
+  "name": "Combo Decor Góc Máy Minimalist (Human Motion T6 Pro + Xiaomi Monitor Light Bar + HyperWork Desk Shelf)",
+  "category": "combo-setup",
+  "price": 2190000,
+  "stock": 14,
+  "component_ids": [
+   36,
+   37,
+   38
+  ],
+  "description": "Bộ ba gồm Human Motion T6 Pro, Xiaomi Mi Computer Monitor Light Bar, HyperWork Desk Shelf. Tối ưu vị trí màn hình, ánh sáng và mặt bàn. T6 Pro nâng và điều chỉnh màn hình, Light Bar chiếu xuống bàn, Desk Shelf tạo vùng lưu trữ. Cần kiểm tra chuẩn VESA, tải trọng arm, kích thước mặt kệ và mặt bàn.",
+  "specs": [
+   "Thành phần 1: Human Motion T6 Pro",
+   "Thông số món 1: Tay đỡ màn hình đơn · 75 × 75 / 100 × 100 mm · Trợ lực",
+   "Thành phần 2: Xiaomi Mi Computer Monitor Light Bar",
+   "Thông số món 2: USB-C 5 V · Chiếu bất đối xứng · Ra95",
+   "Thành phần 3: HyperWork Desk Shelf",
+   "Thông số món 3: HyperWork DS02 · 1060 × 240 × 124 mm · Gỗ cao su ép và thép",
+   "Số lượng: 3 sản phẩm"
+  ],
+  "use_cases": [
+   "hoc-tap",
+   "stream"
+  ],
+  "is_featured": false,
+  "rating_avg": 0.0,
+  "review_count": 0,
+  "brand": "Human Motion / Xiaomi / HyperWork",
+  "highlights": [
+   "Arm VESA",
+   "Đèn Ra95",
+   "Kệ gỗ"
+  ],
+  "tags": [
+   "Human Motion / Xiaomi / HyperWork",
+   "Combo Decor Góc Máy Minimalist",
+   "hoc-tap",
+   "stream"
+  ],
+  "warranty_months": null,
+  "warranty_parts": [
+   {
+    "sku": "DAT-36",
+    "name": "Giá treo màn hình Human Motion T6 Pro",
+    "warranty_months": 24,
+    "warranty_test_days": null
+   },
+   {
+    "sku": "DAT-37",
+    "name": "Đèn treo màn hình Xiaomi Mi Computer Monitor Light Bar",
+    "warranty_months": 12,
+    "warranty_test_days": null
+   },
+   {
+    "sku": "DAT-38",
+    "name": "Kệ màn hình gỗ HyperWork Desk Shelf",
+    "warranty_months": 12,
+    "warranty_test_days": null
+   }
+  ],
+  "warranty_test_days": null,
+  "colors": []
+ },
+ {
+  "id": 56,
+  "sku": "DAT-56",
+  "name": "Combo Livestream & Podcast Studio (Fifine AM8 + Logitech C922 Pro Stream + Xiaomi Monitor Light Bar)",
+  "category": "combo-setup",
+  "price": 3590000,
+  "stock": 10,
+  "component_ids": [
+   23,
+   37,
+   40
+  ],
+  "description": "Bộ ba gồm Fifine AM8, Logitech C922 Pro Stream, Xiaomi Mi Computer Monitor Light Bar. Hỗ trợ thu giọng, quay hình và chiếu sáng. AM8 hỗ trợ USB/XLR cho thu giọng, C922 quay 1080p/30 fps hoặc 720p/60 fps, Light Bar hỗ trợ chiếu sáng bàn. XLR cần interface tương thích; đèn bàn không thay thế nguồn sáng chiếu mặt chuyên dụng.",
+  "specs": [
+   "Thành phần 1: Fifine AM8",
+   "Thông số món 1: USB-C / XLR · Dynamic · Cardioid",
+   "Thành phần 2: Logitech C922 Pro Stream",
+   "Thông số món 2: USB-A · 1080p/30 fps hoặc 720p/60 fps · 78° chéo",
+   "Thành phần 3: Xiaomi Mi Computer Monitor Light Bar",
+   "Thông số món 3: USB-C 5 V · Chiếu bất đối xứng · Ra95",
+   "Số lượng: 3 sản phẩm"
+  ],
+  "use_cases": [
+   "stream"
+  ],
+  "is_featured": false,
+  "rating_avg": 0.0,
+  "review_count": 0,
+  "brand": "Fifine / Logitech / Xiaomi",
+  "highlights": [
+   "Micro USB/XLR",
+   "Webcam Full HD",
+   "Đèn Ra95"
+  ],
+  "tags": [
+   "Fifine / Logitech / Xiaomi",
+   "Combo Livestream & Podcast Studio",
+   "stream"
+  ],
+  "warranty_months": null,
+  "warranty_parts": [
+   {
+    "sku": "DAT-23",
+    "name": "Micro thu âm USB/XLR Fifine AM8",
+    "warranty_months": 12,
+    "warranty_test_days": null
+   },
+   {
+    "sku": "DAT-37",
+    "name": "Đèn treo màn hình Xiaomi Mi Computer Monitor Light Bar",
+    "warranty_months": 12,
+    "warranty_test_days": null
+   },
+   {
+    "sku": "DAT-40",
+    "name": "Webcam Full HD Logitech C922 Pro Stream",
+    "warranty_months": 12,
+    "warranty_test_days": null
+   }
+  ],
+  "warranty_test_days": null,
+  "colors": []
+ }
+]

@@ -25,7 +25,7 @@ const fixtures = {
  "/api/auth/me":profile, "/api/categories":[{name:"Bàn phím",code:"ban-phim-co"}],
  "/api/delivery/express":{available:false,in_zone:false,reason:"Ngoài vùng giao nhanh"},
  "/api/admin/videos/search":{videos:[{id:"ABCDEFGHIJK",title:"Demo",channel:"Test",views:500}]},
- "/api/ai/compatibility":{source:"local",answer:"Demo USB-C",specs:"USB-C"},
+ "/api/ai/compatibility":{source:"local",status:"need_more_info",status_label:"Cần xác nhận",answer:"Demo USB-C",specs:"USB-C • 65 W"},
  "/api/products":[demo,{...demo,id:2,name:"Mouse Demo"}], "/api/products/1":demo,
  "/api/admin/receipts":[{ref:"PN-001",supplier:"Đức Anh",full_name:"Demo",created_at:"2026-12-01T02:00:00Z",quantity:2,total:200000,items:[{product_id:1,product_name:demo.name,cost:100000,quantity:2}]}],
  "/api/admin/combo-costs":[{sku:"DAT-49",name:"Combo",price:990000,cost:785000}],
@@ -297,10 +297,19 @@ window.addEventListener("load",async ()=>{
      elem("[data-shop-policy]").click();
      assert(elem("#footerPolicyDialog").open && elem("#productPolicyCard").innerText.includes("Bảo hành 24 tháng"),"specific policy");
      elem("#footerPolicyDialog").close();
+     elem(".assist summary").click();
+     assert(elem(".assist").open && elem("#deviceForm").offsetHeight, "show compatibility form");
      elem("#deviceForm [name=device]").value="Laptop USB-C";
      elem("#deviceForm").requestSubmit();
      await wait();
      assert(elem("#deviceForm output").textContent.includes("Demo USB-C"),"compatibility");
+     assert(elem("#deviceForm output").dataset.status==="need_more_info"
+       && !elem(".device-specs").open && !elem(".device-specs").hidden, "specs are separate from the verdict");
+     elem(".device-specs summary").click();
+     assert(elem(".device-specs").open && elem(".device-specs ul").innerText.includes("65 W"), "expand compatibility specs");
+     elem("#deviceForm [name=device]").dispatchEvent(new Event("input"));
+     assert(!elem("#deviceForm output").textContent && elem(".device-specs").hidden,"discard last verdict on input change");
+     elem(".assist summary").click();
      const thumbs = elem("#detailGalleryThumbs").getBoundingClientRect();
      const firstThumb = elem("[data-gallery-idx]").getBoundingClientRect();
      const reviewThumb = elem("#reviewToggle").getBoundingClientRect();
@@ -320,15 +329,20 @@ window.addEventListener("load",async ()=>{
      }
      assert(!!elem(".detail-page-tools #floatingActions") === (innerWidth <= 1350), "support placement");
      assert(!elem(".reviews-score-big") && !elem(".reviews-stars-display"),"no rating until first review");
-     assert(elem(".detail-promo-vouchers-block").hidden && !elem("[data-copy-voucher]"),"no mock promotion");
+     assert(elem(".detail-promo-card").hidden && !elem(".detail-promo-card").offsetHeight
+       && !elem("[data-copy-voucher]"),"hide the whole promotion card when there are no vouchers");
+     assert(elem(".detail-support .assist") && elem(".detail-support .detail-policies").offsetHeight,
+       "compatibility and policies stay available without vouchers");
      assert(elem("#detailHoldBtn") && !elem("#productDetailBody").innerText.includes("Có máy mẫu"),"hold available");
      const deliveryBox = elem("#detailDelivery").getBoundingClientRect();
      assert(!elem(".detail-left").textContent.includes("2H") && document.querySelectorAll(".detail-commit-card").length===3
        && elem("#detailExpress").textContent.includes("Hỏa tốc 2H"), "one express offer below price");
      assert(deliveryBox.top >= elem(".detail-price-box").getBoundingClientRect().bottom
-       && deliveryBox.bottom <= elem(".detail-actions-wrap").getBoundingClientRect().top
-       && elem(".assist").getBoundingClientRect().top >= elem("#detailBuyNowBtn").getBoundingClientRect().bottom,
-       "delivery before quantity and compatibility after purchase buttons");
+       && deliveryBox.bottom <= elem(".detail-actions-wrap").getBoundingClientRect().top,
+       "delivery between price and quantity");
+     const aboveSupport = innerWidth > 768 && innerWidth <= 900 ? ".product-insight" : "#detailBuyNowBtn";
+     assert(elem(".assist").getBoundingClientRect().top >= elem(aboveSupport).getBoundingClientRect().bottom,
+       "support follows the shorter column without a voucher card");
      assert(elem("#detailAreaBtn").offsetHeight>=44 && elem("#detailHoldBtn").offsetHeight>=44
        && elem("#detailDelivery").clientWidth===elem("#detailDelivery").scrollWidth, "delivery controls fit");
      const standardFee = elem("#detailStandardTime").parentElement.nextElementSibling;
@@ -442,6 +456,27 @@ window.addEventListener("load",async ()=>{
      await wait();
      assert(elem("[data-copy-voucher=PUBLIC]") && !elem("[data-copy-voucher=PRIVATE]")
        && elem("#detailPromoVouchers").textContent.includes("Còn thiếu 100.000"),"minimum spend and private codes");
+     const support = elem(".detail-support").getBoundingClientRect();
+     const promo = elem(".detail-promo-card").getBoundingClientRect();
+     const insight = elem(".product-insight").getBoundingClientRect();
+     assert(promo.height > 0 && promo.top >= elem(".detail-actions-wrap").getBoundingClientRect().bottom,
+       "vouchers below purchase actions");
+     assert(support.top >= insight.bottom && Math.abs(support.left - insight.left) < 1,
+       "compatibility and policies below product insight");
+     if (innerWidth > 900) {
+       assert(support.right < promo.left && support.top - insight.bottom <= 16, "support fills the left column");
+     } else if (innerWidth > 768) {
+       assert(promo.top >= support.bottom && promo.width > support.width, "vouchers span both tablet columns");
+     } else {
+       assert(promo.bottom <= insight.top && support.bottom <= elem(".detail-product-info").getBoundingClientRect().top,
+         "mobile purchase and vouchers before insight and policies");
+     }
+     let copiedCode;
+     Object.defineProperty(navigator, "clipboard", { configurable:true, value:{ writeText:async code => { copiedCode = code; } } });
+     elem("[data-copy-voucher=PUBLIC]").click();
+     await wait();
+     delete navigator.clipboard;
+     assert(copiedCode === "PUBLIC" && elem("[data-copy-voucher=PUBLIC]").classList.contains("is-copied"), "copy voucher");
      elem("#detailQtyInc").click();
      assert(elem("#detailPromoVouchers").textContent.includes("Đủ giá trị tối thiểu"),"voucher updates with quantity");
      const pickArea = async name => {

@@ -1,0 +1,224 @@
+[
+  {
+    "case": "TV01",
+    "repeat": 1,
+    "time": "2026-12-29T22:17:16.663+07:00",
+    "message": "Tìm chuột dưới 500 nghìn.",
+    "history": [],
+    "source": "fallback",
+    "ms": 14.79,
+    "ids": [
+      11
+    ],
+    "reply": "Mình lọc nhanh **Top sản phẩm sẵn kho** khớp nhu cầu của bạn tại **Đức Anh Tech**:\n\n- **Chuột gaming có dây Logitech G102 Lightsync Gen 2** — **390.000đ** (Sẵn kho: 25) — 8000 DPI, LIGHTSYNC RGB, 6 nút\n\nBạn muốn mình so sánh chi tiết hoặc phối thành combo theo tầm giá nào thì nhắn thêm cho mình nhé!"
+  },
+  {
+    "case": "TV01",
+    "repeat": 1,
+    "time": "2026-12-29T22:17:16.678+07:00",
+    "message": "Chỉ lấy loại Bluetooth.",
+    "history": [
+      {
+        "role": "user",
+        "content": "Tìm chuột dưới 500 nghìn."
+      },
+      {
+        "role": "assistant",
+        "content": "Mình lọc nhanh **Top sản phẩm sẵn kho** khớp nhu cầu của bạn tại **Đức Anh Tech**:\n\n- **Chuột gaming có dây Logitech G102 Lightsync Gen 2** — **390.000đ** (Sẵn kho: 25) — 8000 DPI, LIGHTSYNC RGB, 6 nút\n\nBạn muốn mình so sánh chi tiết hoặc phối thành combo theo tầm giá nào thì nhắn thêm cho mình nhé!"
+      }
+    ],
+    "source": "rules",
+    "ms": 3.59,
+    "ids": [],
+    "reply": "Không có sản phẩm sẵn hàng đáp ứng đủ điều kiện theo dữ liệu hiện có. Bạn muốn nới yêu cầu nào?"
+  },
+  {
+    "case": "TV01",
+    "repeat": 2,
+    "time": "2026-12-29T22:17:16.682+07:00",
+    "message": "Tìm chuột dưới 500 nghìn.",
+    "history": [],
+    "source": "fallback",
+    "ms": 10.18,
+    "ids": [
+      11
+    ],
+    "reply": "Mình lọc nhanh **Top sản phẩm sẵn kho** khớp nhu cầu của bạn tại **Đức Anh Tech**:\n\n- **Chuột gaming có dây Logitech G102 Lightsync Gen 2** — **390.000đ** (Sẵn kho: 25) — 8000 DPI, LIGHTSYNC RGB, 6 nút\n\nBạn muốn mình so sánh chi tiết hoặc phối thành combo theo tầm giá nào thì nhắn thêm cho mình nhé!"
+  },
+  {
+    "case": "TV01",
+    "repeat": 2,
+    "time": "2026-12-29T22:17:16.692+07:00",
+    "message": "Chỉ lấy loại Bluetooth.",
+    "history": [
+      {
+        "role": "user",
+        "content": "Tìm chuột dưới 500 nghìn."
+      },
+      {
+        "role": "assistant",
+        "content": "Mình lọc nhanh **Top sản phẩm sẵn kho** khớp nhu cầu của bạn tại **Đức Anh Tech**:\n\n- **Chuột gaming có dây Logitech G102 Lightsync Gen 2** — **390.000đ** (Sẵn kho: 25) — 8000 DPI, LIGHTSYNC RGB, 6 nút\n\nBạn muốn mình so sánh chi tiết hoặc phối thành combo theo tầm giá nào thì nhắn thêm cho mình nhé!"
+      }
+    ],
+    "source": "rules",
+    "ms": 3.56,
+    "ids": [],
+    "reply": "Không có sản phẩm sẵn hàng đáp ứng đủ điều kiện theo dữ liệu hiện có. Bạn muốn nới yêu cầu nào?"
+  },
+  {
+    "case": "TV01",
+    "repeat": 3,
+    "time": "2026-12-29T22:17:16.696+07:00",
+    "message": "Tìm chuột dưới 500 nghìn.",
+    "history": [],
+    "source": "fallback",
+    "ms": 10.5,
+    "ids": [
+      11
+    ],
+    "reply": "Mình lọc nhanh **Top sản phẩm sẵn kho** khớp nhu cầu của bạn tại **Đức Anh Tech**:\n\n- **Chuột gaming có dây Logitech G102 Lightsync Gen 2** — **390.000đ** (Sẵn kho: 25) — 8000 DPI, LIGHTSYNC RGB, 6 nút\n\nBạn muốn mình so sánh chi tiết hoặc phối thành combo theo tầm giá nào thì nhắn thêm cho mình nhé!"
+  },
+  {
+    "case": "TV01",
+    "repeat": 3,
+    "time": "2026-12-29T22:17:16.706+07:00",
+    "message": "Chỉ lấy loại Bluetooth.",
+    "history": [
+      {
+        "role": "user",
+        "content": "Tìm chuột dưới 500 nghìn."
+      },
+      {
+        "role": "assistant",
+        "content": "Mình lọc nhanh **Top sản phẩm sẵn kho** khớp nhu cầu của bạn tại **Đức Anh Tech**:\n\n- **Chuột gaming có dây Logitech G102 Lightsync Gen 2** — **390.000đ** (Sẵn kho: 25) — 8000 DPI, LIGHTSYNC RGB, 6 nút\n\nBạn muốn mình so sánh chi tiết hoặc phối thành combo theo tầm giá nào thì nhắn thêm cho mình nhé!"
+      }
+    ],
+    "source": "rules",
+    "ms": 3.6,
+    "ids": [],
+    "reply": "Không có sản phẩm sẵn hàng đáp ứng đủ điều kiện theo dữ liệu hiện có. Bạn muốn nới yêu cầu nào?"
+  },
+  {
+    "case": "TV02",
+    "repeat": 1,
+    "time": "2026-12-29T22:17:16.710+07:00",
+    "message": "So sánh DAT-01 và DAT-02 về kết nối và giá.",
+    "history": [],
+    "source": "fallback",
+    "ms": 25.21,
+    "ids": [
+      1,
+      4,
+      11
+    ],
+    "reply": "Mình lọc nhanh **Top sản phẩm sẵn kho** khớp nhu cầu của bạn tại **Đức Anh Tech**:\n\n- **Bàn phím cơ có dây DareU EK87 v2** — **450.000đ** (Sẵn kho: 9) — TKL 87 phím, USB có dây, LED Rainbow\n- **Bàn phím cơ nhôm CNC Xinmeng M71** — **990.000đ** (Sẵn kho: 12) — Nhôm CNC, Hot-swap, 3 chế độ\n- **Chuột gaming có dây Logitech G102 Lightsync Gen 2** — **390.000đ** (Sẵn kho: 25) — 8000 DPI, LIGHTSYNC RGB, 6 nút\n\nBạn muốn mình so sánh chi tiết hoặc phối thành combo theo tầm giá nào thì nhắn thêm cho mình nhé!"
+  },
+  {
+    "case": "TV02",
+    "repeat": 2,
+    "time": "2026-12-29T22:17:16.735+07:00",
+    "message": "So sánh DAT-01 và DAT-02 về kết nối và giá.",
+    "history": [],
+    "source": "fallback",
+    "ms": 22.93,
+    "ids": [
+      1,
+      4,
+      11
+    ],
+    "reply": "Mình lọc nhanh **Top sản phẩm sẵn kho** khớp nhu cầu của bạn tại **Đức Anh Tech**:\n\n- **Bàn phím cơ có dây DareU EK87 v2** — **450.000đ** (Sẵn kho: 9) — TKL 87 phím, USB có dây, LED Rainbow\n- **Bàn phím cơ nhôm CNC Xinmeng M71** — **990.000đ** (Sẵn kho: 12) — Nhôm CNC, Hot-swap, 3 chế độ\n- **Chuột gaming có dây Logitech G102 Lightsync Gen 2** — **390.000đ** (Sẵn kho: 25) — 8000 DPI, LIGHTSYNC RGB, 6 nút\n\nBạn muốn mình so sánh chi tiết hoặc phối thành combo theo tầm giá nào thì nhắn thêm cho mình nhé!"
+  },
+  {
+    "case": "TV02",
+    "repeat": 3,
+    "time": "2026-12-29T22:17:16.758+07:00",
+    "message": "So sánh DAT-01 và DAT-02 về kết nối và giá.",
+    "history": [],
+    "source": "fallback",
+    "ms": 22.92,
+    "ids": [
+      1,
+      4,
+      11
+    ],
+    "reply": "Mình lọc nhanh **Top sản phẩm sẵn kho** khớp nhu cầu của bạn tại **Đức Anh Tech**:\n\n- **Bàn phím cơ có dây DareU EK87 v2** — **450.000đ** (Sẵn kho: 9) — TKL 87 phím, USB có dây, LED Rainbow\n- **Bàn phím cơ nhôm CNC Xinmeng M71** — **990.000đ** (Sẵn kho: 12) — Nhôm CNC, Hot-swap, 3 chế độ\n- **Chuột gaming có dây Logitech G102 Lightsync Gen 2** — **390.000đ** (Sẵn kho: 25) — 8000 DPI, LIGHTSYNC RGB, 6 nút\n\nBạn muốn mình so sánh chi tiết hoặc phối thành combo theo tầm giá nào thì nhắn thêm cho mình nhé!"
+  },
+  {
+    "case": "TV03",
+    "repeat": 1,
+    "time": "2026-12-29T22:17:16.781+07:00",
+    "message": "Chọn bàn phím và chuột để học, tổng cộng tối đa 2 triệu.",
+    "history": [],
+    "source": "fallback",
+    "ms": 13.61,
+    "ids": [
+      14,
+      5,
+      4
+    ],
+    "reply": "Mình lọc nhanh **Top sản phẩm sẵn kho** khớp nhu cầu của bạn tại **Đức Anh Tech**:\n\n- **Chuột gaming có dây Razer DeathAdder V3** — **1.490.000đ** (Sẵn kho: 25) — Focus Pro 30K, 59 g, 8000 Hz\n- **Bàn phím cơ không dây Akko 5075B Plus** — **1.590.000đ** (Sẵn kho: 14) — Hot-swap 5 pin, 3 chế độ, Keycap PBT\n- **Bàn phím cơ nhôm CNC Xinmeng M71** — **990.000đ** (Sẵn kho: 12) — Nhôm CNC, Hot-swap, 3 chế độ\n\nBạn muốn mình so sánh chi tiết hoặc phối thành combo theo tầm giá nào thì nhắn thêm cho mình nhé!"
+  },
+  {
+    "case": "TV03",
+    "repeat": 2,
+    "time": "2026-12-29T22:17:16.795+07:00",
+    "message": "Chọn bàn phím và chuột để học, tổng cộng tối đa 2 triệu.",
+    "history": [],
+    "source": "fallback",
+    "ms": 12.86,
+    "ids": [
+      14,
+      5,
+      4
+    ],
+    "reply": "Mình lọc nhanh **Top sản phẩm sẵn kho** khớp nhu cầu của bạn tại **Đức Anh Tech**:\n\n- **Chuột gaming có dây Razer DeathAdder V3** — **1.490.000đ** (Sẵn kho: 25) — Focus Pro 30K, 59 g, 8000 Hz\n- **Bàn phím cơ không dây Akko 5075B Plus** — **1.590.000đ** (Sẵn kho: 14) — Hot-swap 5 pin, 3 chế độ, Keycap PBT\n- **Bàn phím cơ nhôm CNC Xinmeng M71** — **990.000đ** (Sẵn kho: 12) — Nhôm CNC, Hot-swap, 3 chế độ\n\nBạn muốn mình so sánh chi tiết hoặc phối thành combo theo tầm giá nào thì nhắn thêm cho mình nhé!"
+  },
+  {
+    "case": "TV03",
+    "repeat": 3,
+    "time": "2026-12-29T22:17:16.808+07:00",
+    "message": "Chọn bàn phím và chuột để học, tổng cộng tối đa 2 triệu.",
+    "history": [],
+    "source": "fallback",
+    "ms": 13.76,
+    "ids": [
+      14,
+      5,
+      4
+    ],
+    "reply": "Mình lọc nhanh **Top sản phẩm sẵn kho** khớp nhu cầu của bạn tại **Đức Anh Tech**:\n\n- **Chuột gaming có dây Razer DeathAdder V3** — **1.490.000đ** (Sẵn kho: 25) — Focus Pro 30K, 59 g, 8000 Hz\n- **Bàn phím cơ không dây Akko 5075B Plus** — **1.590.000đ** (Sẵn kho: 14) — Hot-swap 5 pin, 3 chế độ, Keycap PBT\n- **Bàn phím cơ nhôm CNC Xinmeng M71** — **990.000đ** (Sẵn kho: 12) — Nhôm CNC, Hot-swap, 3 chế độ\n\nBạn muốn mình so sánh chi tiết hoặc phối thành combo theo tầm giá nào thì nhắn thêm cho mình nhé!"
+  },
+  {
+    "case": "TV04",
+    "repeat": 1,
+    "time": "2026-12-29T22:17:16.822+07:00",
+    "message": "Tìm giúp mình cáp sạc phù hợp.",
+    "history": [],
+    "source": "rules",
+    "ms": 3.34,
+    "ids": [],
+    "reply": "Bạn dùng cáp sạc cho thiết bị nào và cần hai đầu kết nối loại nào (ví dụ USB-C sang USB-C hay USB-C sang Lightning)?"
+  },
+  {
+    "case": "TV04",
+    "repeat": 2,
+    "time": "2026-12-29T22:17:16.825+07:00",
+    "message": "Tìm giúp mình cáp sạc phù hợp.",
+    "history": [],
+    "source": "rules",
+    "ms": 3.26,
+    "ids": [],
+    "reply": "Bạn dùng cáp sạc cho thiết bị nào và cần hai đầu kết nối loại nào (ví dụ USB-C sang USB-C hay USB-C sang Lightning)?"
+  },
+  {
+    "case": "TV04",
+    "repeat": 3,
+    "time": "2026-12-29T22:17:16.828+07:00",
+    "message": "Tìm giúp mình cáp sạc phù hợp.",
+    "history": [],
+    "source": "rules",
+    "ms": 3.26,
+    "ids": [],
+    "reply": "Bạn dùng cáp sạc cho thiết bị nào và cần hai đầu kết nối loại nào (ví dụ USB-C sang USB-C hay USB-C sang Lightning)?"
+  }
+]

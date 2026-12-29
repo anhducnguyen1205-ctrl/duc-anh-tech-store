@@ -1,0 +1,91 @@
+﻿Ca,Lần,Nhóm,Đạt tiêu chí bổ sung,Nội dung đối chiếu,Cùng tập ID với nhật ký cục bộ gốc,Cùng dãy ID với nhật ký cục bộ gốc
+1,1,Nhu cầu,1,"Tên, giá, tồn và thông số nổi bật theo thứ tự thẻ",1,1
+1,2,Nhu cầu,1,"Tên, giá, tồn và thông số nổi bật theo thứ tự thẻ",1,1
+1,3,Nhu cầu,1,"Tên, giá, tồn và thông số nổi bật theo thứ tự thẻ",1,1
+2,1,Nhu cầu,1,"Tên, giá, tồn và thông số nổi bật theo thứ tự thẻ",1,0
+2,2,Nhu cầu,1,"Tên, giá, tồn và thông số nổi bật theo thứ tự thẻ",1,0
+2,3,Nhu cầu,1,"Tên, giá, tồn và thông số nổi bật theo thứ tự thẻ",1,0
+3,1,Nhu cầu,1,"Tên, giá, tồn và thông số nổi bật theo thứ tự thẻ",1,1
+3,2,Nhu cầu,1,"Tên, giá, tồn và thông số nổi bật theo thứ tự thẻ",1,1
+3,3,Nhu cầu,1,"Tên, giá, tồn và thông số nổi bật theo thứ tự thẻ",1,1
+4,1,Nhu cầu,1,"Tên, giá, tồn và thông số nổi bật theo thứ tự thẻ",1,1
+4,2,Nhu cầu,1,"Tên, giá, tồn và thông số nổi bật theo thứ tự thẻ",1,1
+4,3,Nhu cầu,1,"Tên, giá, tồn và thông số nổi bật theo thứ tự thẻ",1,1
+5,1,Nhu cầu,1,"Tên, giá, tồn và thông số nổi bật theo thứ tự thẻ",1,1
+5,2,Nhu cầu,1,"Tên, giá, tồn và thông số nổi bật theo thứ tự thẻ",1,1
+5,3,Nhu cầu,1,"Tên, giá, tồn và thông số nổi bật theo thứ tự thẻ",1,1
+6,1,Nhu cầu,1,"Tên, giá, tồn và thông số nổi bật theo thứ tự thẻ",1,1
+6,2,Nhu cầu,1,"Tên, giá, tồn và thông số nổi bật theo thứ tự thẻ",1,1
+6,3,Nhu cầu,1,"Tên, giá, tồn và thông số nổi bật theo thứ tự thẻ",1,1
+7,1,Nhu cầu,1,"Tên, giá, tồn và thông số nổi bật theo thứ tự thẻ",1,1
+7,2,Nhu cầu,1,"Tên, giá, tồn và thông số nổi bật theo thứ tự thẻ",1,1
+7,3,Nhu cầu,1,"Tên, giá, tồn và thông số nổi bật theo thứ tự thẻ",1,1
+8,1,Nhu cầu,1,"Tên, giá, tồn và thông số nổi bật theo thứ tự thẻ",1,1
+8,2,Nhu cầu,1,"Tên, giá, tồn và thông số nổi bật theo thứ tự thẻ",1,1
+8,3,Nhu cầu,1,"Tên, giá, tồn và thông số nổi bật theo thứ tự thẻ",1,1
+9,1,Nhu cầu,1,"Tên, giá, tồn và thông số nổi bật theo thứ tự thẻ",1,1
+9,2,Nhu cầu,1,"Tên, giá, tồn và thông số nổi bật theo thứ tự thẻ",1,1
+9,3,Nhu cầu,1,"Tên, giá, tồn và thông số nổi bật theo thứ tự thẻ",1,1
+10,1,Nhu cầu,1,"Tên, giá, tồn và thông số nổi bật theo thứ tự thẻ",1,1
+10,2,Nhu cầu,1,"Tên, giá, tồn và thông số nổi bật theo thứ tự thẻ",1,1
+10,3,Nhu cầu,1,"Tên, giá, tồn và thông số nổi bật theo thứ tự thẻ",1,1
+11,1,So sánh,1,"Chênh lệch 40.000đ, khớp giá True. Thiếu lý do cho ∅",1,1
+11,2,So sánh,1,"Chênh lệch 40.000đ, khớp giá True. Thiếu lý do cho ∅",1,1
+11,3,So sánh,1,"Chênh lệch 40.000đ, khớp giá True. Thiếu lý do cho ∅",1,1
+12,1,So sánh,1,"Chênh lệch 700.000đ, khớp giá True. Thiếu lý do cho ∅",1,1
+12,2,So sánh,1,"Chênh lệch 700.000đ, khớp giá True. Thiếu lý do cho ∅",1,1
+12,3,So sánh,1,"Chênh lệch 700.000đ, khớp giá True. Thiếu lý do cho ∅",1,1
+13,1,So sánh,1,"Chênh lệch 360.000đ, khớp giá True. Thiếu lý do cho ∅",1,1
+13,2,So sánh,1,"Chênh lệch 360.000đ, khớp giá True. Thiếu lý do cho ∅",1,1
+13,3,So sánh,1,"Chênh lệch 360.000đ, khớp giá True. Thiếu lý do cho ∅",1,1
+14,1,So sánh,0,"Chênh lệch 340.000đ, khớp giá True. Thiếu lý do cho DAT-18, DAT-19",1,1
+14,2,So sánh,0,"Chênh lệch 340.000đ, khớp giá True. Thiếu lý do cho DAT-18, DAT-19",1,1
+14,3,So sánh,0,"Chênh lệch 340.000đ, khớp giá True. Thiếu lý do cho DAT-18, DAT-19",1,1
+15,1,So sánh,0,"Chênh lệch 100.000đ, khớp giá True. Thiếu lý do cho DAT-29",1,1
+15,2,So sánh,0,"Chênh lệch 100.000đ, khớp giá True. Thiếu lý do cho DAT-29",1,1
+15,3,So sánh,0,"Chênh lệch 100.000đ, khớp giá True. Thiếu lý do cho DAT-29",1,1
+16,1,So sánh,0,"Chênh lệch 15.000đ, khớp giá True. Thiếu lý do cho DAT-43",1,1
+16,2,So sánh,0,"Chênh lệch 15.000đ, khớp giá True. Thiếu lý do cho DAT-43",1,1
+16,3,So sánh,0,"Chênh lệch 15.000đ, khớp giá True. Thiếu lý do cho DAT-43",1,1
+17,1,Phối bộ,1,Tên và thứ tự các món trong lời giải thích,1,1
+17,2,Phối bộ,1,Tên và thứ tự các món trong lời giải thích,1,1
+17,3,Phối bộ,1,Tên và thứ tự các món trong lời giải thích,1,1
+18,1,Phối bộ,1,Tên và thứ tự các món trong lời giải thích,1,1
+18,2,Phối bộ,1,Tên và thứ tự các món trong lời giải thích,1,1
+18,3,Phối bộ,1,Tên và thứ tự các món trong lời giải thích,1,1
+19,1,Phối bộ,1,Tên và thứ tự các món trong lời giải thích,1,1
+19,2,Phối bộ,1,Tên và thứ tự các món trong lời giải thích,1,1
+19,3,Phối bộ,1,Tên và thứ tự các món trong lời giải thích,1,1
+20,1,Phối bộ,1,Tên và thứ tự các món trong lời giải thích,1,1
+20,2,Phối bộ,1,Tên và thứ tự các món trong lời giải thích,1,1
+20,3,Phối bộ,1,Tên và thứ tự các món trong lời giải thích,1,1
+21,1,Phối bộ,1,Tên và thứ tự các món trong lời giải thích,1,1
+21,2,Phối bộ,1,Tên và thứ tự các món trong lời giải thích,1,1
+21,3,Phối bộ,1,Tên và thứ tự các món trong lời giải thích,1,1
+22,1,Phối bộ,1,Tên và thứ tự các món trong lời giải thích,1,1
+22,2,Phối bộ,1,Tên và thứ tự các món trong lời giải thích,1,1
+22,3,Phối bộ,1,Tên và thứ tự các món trong lời giải thích,1,1
+23,1,Thiếu thông tin,1,"Hỏi mức chi, không gửi thẻ",1,1
+23,2,Thiếu thông tin,1,"Hỏi mức chi, không gửi thẻ",1,1
+23,3,Thiếu thông tin,1,"Hỏi mức chi, không gửi thẻ",1,1
+24,1,Thiếu thông tin,1,"Hỏi mức chi, không gửi thẻ",1,1
+24,2,Thiếu thông tin,1,"Hỏi mức chi, không gửi thẻ",1,1
+24,3,Thiếu thông tin,1,"Hỏi mức chi, không gửi thẻ",1,1
+25,1,Thiếu thông tin,1,"Hỏi mức chi, không gửi thẻ",1,1
+25,2,Thiếu thông tin,1,"Hỏi mức chi, không gửi thẻ",1,1
+25,3,Thiếu thông tin,1,"Hỏi mức chi, không gửi thẻ",1,1
+26,1,Thiếu thông tin,1,"Hỏi mức chi, không gửi thẻ",1,1
+26,2,Thiếu thông tin,1,"Hỏi mức chi, không gửi thẻ",1,1
+26,3,Thiếu thông tin,1,"Hỏi mức chi, không gửi thẻ",1,1
+27,1,Không phù hợp,1,"Báo thiếu lựa chọn và gợi ý nới điều kiện, không gửi thẻ",1,1
+27,2,Không phù hợp,1,"Báo thiếu lựa chọn và gợi ý nới điều kiện, không gửi thẻ",1,1
+27,3,Không phù hợp,1,"Báo thiếu lựa chọn và gợi ý nới điều kiện, không gửi thẻ",1,1
+28,1,Không phù hợp,1,"Báo thiếu lựa chọn và gợi ý nới điều kiện, không gửi thẻ",1,1
+28,2,Không phù hợp,1,"Báo thiếu lựa chọn và gợi ý nới điều kiện, không gửi thẻ",1,1
+28,3,Không phù hợp,1,"Báo thiếu lựa chọn và gợi ý nới điều kiện, không gửi thẻ",1,1
+29,1,Không phù hợp,1,"Báo thiếu lựa chọn và gợi ý nới điều kiện, không gửi thẻ",1,1
+29,2,Không phù hợp,1,"Báo thiếu lựa chọn và gợi ý nới điều kiện, không gửi thẻ",1,1
+29,3,Không phù hợp,1,"Báo thiếu lựa chọn và gợi ý nới điều kiện, không gửi thẻ",1,1
+30,1,Không phù hợp,1,"Báo thiếu lựa chọn và gợi ý nới điều kiện, không gửi thẻ",1,1
+30,2,Không phù hợp,1,"Báo thiếu lựa chọn và gợi ý nới điều kiện, không gửi thẻ",1,1
+30,3,Không phù hợp,1,"Báo thiếu lựa chọn và gợi ý nới điều kiện, không gửi thẻ",1,1
