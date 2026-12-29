@@ -139,12 +139,41 @@ def _seed_if_empty():
     seed_database()
 
 
+def _sync_cloud_catalog_data():
+    """Đồng bộ bảng màu sản phẩm và phiếu tồn đầu kỳ cho DB cloud (chạy idempotent 1 lần)."""
+    if not database.DATABASE_URL and os.getenv("AUTO_SYNC_CATALOG", "0").strip() != "1":
+        return
+    try:
+        with get_db() as conn, conn.cursor() as cur:
+            cur.execute("SELECT COUNT(*) AS cnt FROM products WHERE colors <> '[]'::jsonb")
+            colored_cnt = int((cur.fetchone() or {}).get("cnt") or 0)
+            if colored_cnt == 0:
+                from scripts.seed_product_colors import seed as seed_colors
+                updated = seed_colors(cur, split_evenly=True)
+                logging.info("Đã đồng bộ bảng màu cho %s sản phẩm trên cloud DB.", updated)
+
+            cur.execute(
+                """SELECT EXISTS(SELECT 1 FROM receipts WHERE ref='PN-DK-01') AS has_opening,
+                          EXISTS(SELECT 1 FROM receipt_lines l JOIN receipts r ON r.id=l.receipt_id
+                                 JOIN products p ON p.id=l.product_id
+                                 WHERE r.ref LIKE 'PN-DK-%%' AND l.color_id='' AND p.colors <> '[]'::jsonb) AS has_legacy"""
+            )
+            st = cur.fetchone() or {}
+            if not st.get("has_opening") or st.get("has_legacy"):
+                from scripts.seed_opening_stock import seed as seed_opening
+                seed_opening(cur)
+                logging.info("Đã đồng bộ phiếu tồn đầu kỳ theo màu trên cloud DB.")
+    except Exception:
+        logging.exception("Không thể đồng bộ tự động màu sản phẩm / tồn đầu kỳ")
+
+
 @asynccontextmanager
 async def lifespan(_: FastAPI):
     if JWT_SECRET == DEFAULT_JWT_SECRET:
         logging.warning("Đang sử dụng JWT_SECRET mặc định. Hãy thiết lập JWT_SECRET riêng trong backend/.env trước khi triển khai!")
     await asyncio.to_thread(init_db)
     await asyncio.to_thread(_seed_if_empty)
+    await asyncio.to_thread(_sync_cloud_catalog_data)
     await asyncio.to_thread(commerce.expire, get_db, invalidate_ai_caches)
     stop = asyncio.Event()
 
