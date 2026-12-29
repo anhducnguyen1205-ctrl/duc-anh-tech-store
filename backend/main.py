@@ -37,7 +37,7 @@ from google import genai
 from google.genai import types as genai_types
 from psycopg2.extras import Json
 from pydantic import BaseModel, Field
-from backend import colors, guest, advice, chat_analytics, commerce, database, delivery, operations, videos, retail, discovery, seo
+from backend import colors, guest, advice, chat_analytics, commerce, database, delivery, operations, videos, retail, discovery, seo, warranty
 from backend.database import BASE_DIR, get_db
 from backend.search import search_products
 from backend.catalog import CATEGORIES, CATEGORY_MAP, parse_json_list, _format_vnd_dot
@@ -471,13 +471,17 @@ def attach_order_items(cur, orders: List[Dict[str, Any]]) -> List[Dict[str, Any]
     if not orders:
         return []
     result = [dict(o) for o in orders]
+    orders_by_id = {o["id"]: o for o in result}
     order_ids = [o["id"] for o in result]
     cur.execute(
         """
         SELECT oi.id, oi.order_id, oi.product_id,
                COALESCE(NULLIF(p.name, ''), NULLIF(oi.product_name, ''), 'Sản phẩm') AS product_name,
-               oi.price, oi.quantity, oi.warranty_snapshot AS warranty, oi.color_items,
-               COALESCE(p.image, '') AS product_image
+               oi.price, oi.quantity, oi.warranty_snapshot, oi.color_items,
+               COALESCE(p.image, '') AS product_image,
+               p.warranty_months AS product_warranty_months,
+               p.specs AS product_specs,
+               p.description AS product_description
         FROM order_items oi
         LEFT JOIN products p ON oi.product_id = p.id
         WHERE oi.order_id = ANY(%s)
@@ -488,12 +492,24 @@ def attach_order_items(cur, orders: List[Dict[str, Any]]) -> List[Dict[str, Any]
     items_map: Dict[int, List[Dict[str, Any]]] = {}
     for row in cur.fetchall():
         item = dict(row)
+        prod_wm = item.pop("product_warranty_months", None)
+        prod_specs = item.pop("product_specs", None)
+        prod_desc = item.pop("product_description", None)
+        snap = item.get("warranty_snapshot")
         if item["color_items"]:
             item["color_label"] = colors.label(item["product_id"], item["color_items"])
             item["product_name"] += " · " + item["color_label"]
             if len(item["color_items"]) == 1 and item["color_items"][0]["product_id"] == item["product_id"]:
                 item["product_image"] = item["color_items"][0]["image"]
         item["price"] = int(item["price"] or 0)
+        parent_order = orders_by_id.get(item["order_id"], {})
+        item["warranty"] = warranty.compute_item_warranty(
+            parent_order,
+            specs=prod_specs,
+            warranty_months=prod_wm,
+            warranty_snapshot=snap,
+            description=prod_desc,
+        )
         items_map.setdefault(item["order_id"], []).append(item)
 
     for order in result:
@@ -2433,11 +2449,14 @@ def admin_update_order_status(
 
         cur.execute("""UPDATE orders SET status=%s, payment_status=CASE
             WHEN %s='completed' AND payment_method='cod' THEN 'paid' ELSE payment_status END
-            WHERE id=%s RETURNING payment_status""", (new_status, new_status, order_id))
-        payment_status = cur.fetchone()["payment_status"]
+            WHERE id=%s RETURNING id, status, payment_status, created_at, delivery_method, shipping_type, delivery_by, total_amount, order_code, payment_method""",
+            (new_status, new_status, order_id))
+        updated_order = cur.fetchone()
+        payment_status = updated_order["payment_status"]
         if new_status == "cancelled":
             commerce.queue_refund(cur, order_id)
         conn.commit()
+        refreshed_items = attach_order_items(cur, [updated_order])[0]["items"]
         if new_status == "cancelled":
             invalidate_ai_caches()
         return {
@@ -2446,6 +2465,7 @@ def admin_update_order_status(
             "order_code": order["order_code"],
             "status": new_status,
             "payment_status": payment_status,
+            "items": refreshed_items,
         }
     except HTTPException:
         conn.rollback()

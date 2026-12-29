@@ -108,7 +108,7 @@ def router(db, current, invalidate):
                     CASE WHEN r.actor=0 THEN 'Tồn đầu kỳ' ELSE u.full_name END AS full_name,
                     sum(l.quantity) AS quantity, sum(l.quantity::bigint*l.cost)::bigint AS total,
                     json_agg(json_build_object('product_id',l.product_id,'product_name',l.product_name,
-                        'quantity',l.quantity,'cost',l.cost) ORDER BY l.id) AS items
+                        'color_id',l.color_id,'quantity',l.quantity,'cost',l.cost) ORDER BY l.id) AS items
                 FROM (SELECT * FROM receipts ORDER BY id DESC LIMIT 100) r
                 JOIN receipt_lines l ON l.receipt_id=r.id LEFT JOIN users u ON u.id=r.actor
                 GROUP BY r.id,r.ref,r.supplier,r.actor,r.created_at,u.full_name ORDER BY r.id DESC""")

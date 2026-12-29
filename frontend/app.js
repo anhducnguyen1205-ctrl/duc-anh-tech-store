@@ -1522,7 +1522,7 @@
           <div class="product-body">
             ${
               !outOfStock
-                ? `<div class="card-express-row"><span class="card-express-badge">${SVG_ICONS.expressTruck}<span>2H TÙY KHU VỰC</span></span></div>`
+                ? `<div class="card-express-row"><span class="card-express-badge">${SVG_ICONS.expressTruck}<span>HỎA TỐC 2H</span></span></div>`
                 : `<div class="card-express-row"><span class="card-express-badge is-out">TẠM HẾT HÀNG</span></div>`
             }
             <h3 class="product-name" data-open-detail="${p.id}" title="${escapeHtml(p.name)}">${escapeHtml(p.name)}</h3>
@@ -8234,6 +8234,16 @@
     searchQuery: "",
   };
 
+  function renderOrderItemWarranty(item) {
+    const w = item?.warranty;
+    if (w && typeof w === "object" && w.label) {
+      const st = ["active", "expired", "pending", "void", "policy"].includes(w.status) ? w.status : "policy";
+      return `<span class="order-item-warranty-wrap"><span class="order-item-warranty is-${st}"><span class="warranty-dot" aria-hidden="true"></span>${escapeHtml(w.label)}</span></span>`;
+    }
+    const fallback = typeof w === "string" ? w : item?.warranty_snapshot;
+    return fallback ? `<span class="order-item-warranty-wrap"><small class="order-item-warranty is-policy">${escapeHtml(fallback)}</small></span>` : "";
+  }
+
   function renderOrderTimeline(order) {
     if (order.status === "cancelled") {
       return `<div class="order-cancelled-banner">✕ Đơn hàng này đã bị hủy.</div>`;
@@ -8472,7 +8482,7 @@
                     onerror="this.onerror=null;this.src=window.getProductFallbackImg(this.dataset.name)"
                   />
                   <span class="order-item-name">${escapeHtml(itemName)} <span class="order-item-qty">× ${it.quantity}</span>
-                    ${it.warranty ? `<small class="order-item-warranty">${escapeHtml(it.warranty)}</small>` : ""}
+                    ${renderOrderItemWarranty(it)}
                   </span>
                 </div>
                 <strong class="order-item-price">${formatVND(Number(it.price) * Number(it.quantity))}</strong>
@@ -8588,6 +8598,20 @@
             target.status = "cancelled";
             target.payment_status = data.payment_status ?? target.payment_status;
             target.vietqr_url = null;
+            if (Array.isArray(target.items)) {
+              target.items.forEach((it) => {
+                if (it && typeof it.warranty === "object" && it.warranty !== null) {
+                  it.warranty = {
+                    ...it.warranty,
+                    start_date: null,
+                    expires_at: null,
+                    status: "void",
+                    remaining_days: null,
+                    label: "Không áp dụng bảo hành (đơn đã hủy)",
+                  };
+                }
+              });
+            }
           }
           renderTrackOrdersList();
           loadProducts(); // Đồng bộ lại số tồn kho ngoài trang chủ

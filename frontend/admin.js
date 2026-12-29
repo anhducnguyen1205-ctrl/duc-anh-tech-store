@@ -3179,6 +3179,9 @@
       const current = state.orders.find((o) => o.id === orderId) || order;
       current.status = res?.status || newStatus;
       current.payment_status = res?.payment_status ?? current.payment_status;
+      if (Array.isArray(res?.items)) {
+        current.items = res.items;
+      }
       renderRecentOrders();
       showToast(`Đã cập nhật đơn ${orderCode} sang ${newLabel}`, "success");
 
@@ -3212,8 +3215,17 @@
     }
   }
 
-  function orderWarrantyHtml(item) {
-    return item.warranty ? `<br><small>${escapeHtml(item.warranty).replaceAll("\n", "<br>")}</small>` : "";
+  function orderWarrantyHtml(item, { plain = false } = {}) {
+    const w = item?.warranty;
+    if (w && typeof w === "object" && w.label) {
+      if (plain) {
+        return `<br><small style="color:#475569;">${escapeHtml(w.label)}</small>`;
+      }
+      const st = ["active", "expired", "pending", "void", "policy"].includes(w.status) ? w.status : "policy";
+      return `<div class="order-item-warranty-wrap"><span class="order-item-warranty is-${st}"><span class="warranty-dot" aria-hidden="true"></span>${escapeHtml(w.label)}</span></div>`;
+    }
+    const fallback = typeof w === "string" ? w : item?.warranty_snapshot;
+    return fallback ? `<br><small>${escapeHtml(fallback).replaceAll("\n", "<br>")}</small>` : "";
   }
 
   function buildInvoiceHtml(order) {
@@ -3224,7 +3236,7 @@
         (it, idx) => `
           <tr>
             <td style="text-align:center;">${idx + 1}</td>
-            <td>${escapeHtml(it.product_name)}${orderWarrantyHtml(it)}</td>
+            <td>${escapeHtml(it.product_name)}${orderWarrantyHtml(it, { plain: true })}</td>
             <td style="text-align:right;">${formatVND(it.price)}</td>
             <td style="text-align:center;">${Number(it.quantity) || 1}</td>
             <td style="text-align:right;font-weight:700;">${formatVND((Number(it.price) || 0) * (Number(it.quantity) || 1))}</td>

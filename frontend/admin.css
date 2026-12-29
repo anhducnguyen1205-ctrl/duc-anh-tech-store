@@ -2423,6 +2423,95 @@ textarea {
   border-bottom: none;
 }
 
+.order-item-warranty-wrap {
+  margin-top: 5px;
+}
+
+.order-item-warranty {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  border: 1px solid #e2e8f0;
+  background: #f8fafc;
+  color: #475569;
+  font-size: 0.74rem;
+  font-weight: 500;
+  line-height: 1.35;
+  max-width: 100%;
+  white-space: normal;
+  word-break: break-word;
+}
+
+.order-item-warranty .warranty-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+  flex-shrink: 0;
+}
+
+.order-item-warranty.is-active {
+  background: #ecfdf5;
+  border-color: #a7f3d0;
+  color: #047857;
+}
+
+.order-item-warranty.is-expired {
+  background: #fef2f2;
+  border-color: #fecaca;
+  color: #b91c1c;
+}
+
+.order-item-warranty.is-pending {
+  background: #eff6ff;
+  border-color: #bfdbfe;
+  color: #1d4ed8;
+}
+
+.order-item-warranty.is-void {
+  background: #f1f5f9;
+  border-color: #cbd5e1;
+  color: #64748b;
+}
+
+.order-item-warranty.is-policy {
+  background: #f8fafc;
+  border-color: #e2e8f0;
+  color: #475569;
+}
+
+[data-theme="dark"] .order-item-warranty.is-active {
+  background: rgba(16, 185, 129, 0.14);
+  border-color: rgba(52, 211, 153, 0.32);
+  color: #34d399;
+}
+
+[data-theme="dark"] .order-item-warranty.is-expired {
+  background: rgba(239, 68, 68, 0.14);
+  border-color: rgba(248, 113, 113, 0.32);
+  color: #fca5a5;
+}
+
+[data-theme="dark"] .order-item-warranty.is-pending {
+  background: rgba(59, 130, 246, 0.15);
+  border-color: rgba(147, 197, 253, 0.32);
+  color: #93c5fd;
+}
+
+[data-theme="dark"] .order-item-warranty.is-void {
+  background: rgba(148, 163, 184, 0.12);
+  border-color: rgba(148, 163, 184, 0.28);
+  color: #94a3b8;
+}
+
+[data-theme="dark"] .order-item-warranty.is-policy {
+  background: rgba(148, 163, 184, 0.12);
+  border-color: rgba(148, 163, 184, 0.25);
+  color: #cbd5e1;
+}
+
 .order-cost-summary {
   width: min(100%, 350px);
   margin: 0 0 0 auto;

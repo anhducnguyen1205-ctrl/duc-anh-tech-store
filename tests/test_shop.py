@@ -202,11 +202,17 @@ class Shop(unittest.TestCase):
         self.q.execute("UPDATE products SET warranty_months=6 WHERE id=1")
         for orders in (m.get_my_orders(self.user), m.admin_get_orders(None,None,self.admin),
                        m.track_orders(result["order_code"],self.user)):
-            self.assertEqual(orders[0]["items"][0]["warranty"], "Bảo hành 24 tháng")
+            item = orders[0]["items"][0]
+            self.assertEqual(item["warranty_snapshot"], "Bảo hành 24 tháng")
+            self.assertEqual(item["warranty"]["months"], 24)
+            self.assertEqual(item["warranty"]["status"], "pending")
+            self.assertEqual(item["warranty"]["label"], "Bảo hành 24 tháng · Tự kích hoạt khi nhận hàng")
         for body in tasks.tasks[0].args[2:]:
             self.assertIn("Bảo hành 24 tháng", body)
         self.q.execute("UPDATE order_items SET warranty_snapshot=NULL")
-        self.assertIsNone(m.get_my_orders(self.user)[0]["items"][0]["warranty"])
+        item_after = m.get_my_orders(self.user)[0]["items"][0]
+        self.assertIsNone(item_after["warranty_snapshot"])
+        self.assertEqual(item_after["warranty"]["months"], 6)
 
     def test_kit_warranty_follows_parts_until_purchase(self):
         self.make_kit()
@@ -219,9 +225,66 @@ class Shop(unittest.TestCase):
         self.q.execute("UPDATE products SET warranty_months=18 WHERE id=1")
         parts = m.get_product_detail(4)["warranty_parts"]
         self.assertEqual([p["warranty"] for p in parts], ["18 tháng","Bao test 7 ngày","24 tháng"])
-        stored = m.get_my_orders(self.user)[0]["items"][0]["warranty"]
+        item = m.get_my_orders(self.user)[0]["items"][0]
+        stored = item["warranty_snapshot"]
         for term in ("DAT-01) — 12 tháng","DAT-09) — Bao test 7 ngày","DAT-11) — 24 tháng"):
             self.assertIn(term, stored)
+        self.assertIsNone(item["warranty"]["months"])
+        self.assertEqual(item["warranty"]["label"], "Bảo hành theo chính sách cửa hàng")
+
+    def test_electronic_warranty_status_and_expiry(self):
+        from datetime import date
+        from backend import warranty as wmod
+
+        # Month-end calendar math
+        self.assertEqual(wmod.add_calendar_months(date(2026, 1, 31), 1), date(2026, 2, 28))
+        self.assertEqual(wmod.add_calendar_months(date(2024, 1, 31), 1), date(2024, 2, 29))
+
+        # Pending -> completed (active) -> expired -> cancelled (void) + policy fallback
+        self.q.execute("UPDATE products SET warranty_months=12 WHERE id=1")
+        self.q.execute("UPDATE products SET warranty_months=NULL, specs='[]'::jsonb, description='' WHERE id=2")
+        created = self.order(items=[dict(product_id=1, quantity=1), dict(product_id=2, quantity=1)])
+        oid = created["order_id"]
+
+        # Pending order across member, track, and admin APIs
+        for orders in (
+            m.get_my_orders(self.user),
+            m.track_orders(created["order_code"], self.user),
+            m.admin_get_orders(None, None, self.admin),
+        ):
+            ord_row = next(o for o in orders if o["id"] == oid)
+            by_pid = {it["product_id"]: it["warranty"] for it in ord_row["items"]}
+            self.assertEqual(by_pid[1]["status"], "pending")
+            self.assertEqual(by_pid[1]["months"], 12)
+            self.assertEqual(by_pid[1]["label"], "Bảo hành 12 tháng · Tự kích hoạt khi nhận hàng")
+            self.assertEqual(by_pid[2]["status"], "policy")
+            self.assertIsNone(by_pid[2]["months"])
+            self.assertEqual(by_pid[2]["label"], "Bảo hành theo chính sách cửa hàng")
+
+        # Complete order -> active warranty
+        self.q.execute("UPDATE orders SET status='completed' WHERE id=%s", (oid,))
+        ord_done = next(o for o in m.get_my_orders(self.user) if o["id"] == oid)
+        w1 = next(it["warranty"] for it in ord_done["items"] if it["product_id"] == 1)
+        self.assertEqual(w1["status"], "active")
+        self.assertIsNotNone(w1["start_date"])
+        self.assertIsNotNone(w1["expires_at"])
+        self.assertGreaterEqual(w1["remaining_days"], 0)
+        self.assertIn("Còn hạn đến", w1["label"])
+
+        # Backdate created_at -> expired warranty
+        self.q.execute("UPDATE orders SET created_at='2024-01-31 10:00:00' WHERE id=%s", (oid,))
+        ord_old = next(o for o in m.admin_get_orders(None, None, self.admin) if o["id"] == oid)
+        w_exp = next(it["warranty"] for it in ord_old["items"] if it["product_id"] == 1)
+        self.assertEqual(w_exp["status"], "expired")
+        self.assertEqual(w_exp["expires_at"], "2025-01-31")
+        self.assertEqual(w_exp["label"], "Hết hạn bảo hành từ 31/01/2025")
+
+        # Cancelled order -> void
+        self.q.execute("UPDATE orders SET status='cancelled' WHERE id=%s", (oid,))
+        ord_void = next(o for o in m.track_orders(created["order_code"], self.user) if o["id"] == oid)
+        for it in ord_void["items"]:
+            self.assertEqual(it["warranty"]["status"], "void")
+            self.assertEqual(it["warranty"]["label"], "Không áp dụng bảo hành (đơn đã hủy)")
 
     def test_catalog_warranties_match_original_models_once(self):
         from backend import database
