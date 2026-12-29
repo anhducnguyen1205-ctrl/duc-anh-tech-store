@@ -1582,6 +1582,8 @@
                 <div>
                   <div class="prod-name">${escapeHtml(p.name)}</div>
                   <div class="prod-meta">
+                    ${p.pending_color_stock ? `<strong class="prod-sku color-pending">${p.pending_color_stock} hàng hoàn cần chia màu</strong>` : ""}
+                    ${p.colors?.length ? `<span class="prod-sku" title="${escapeHtml(p.colors.map(c => c.name + ' · ' + c.stock).join(' / '))}">${p.colors.length} màu</span>` : ""}
                     <span class="cat-tag">${escapeHtml(p.category_name || p.category)}</span>
                     <span class="prod-sku">${escapeHtml(getProductSku(p))}${p.video_id ? " · ▶ Video" : ""}</span>
                     <span class="prod-sku">${escapeHtml(p.component_ids?.length ? "BH từng món" : warrantySummary(p))}</span>
@@ -1694,6 +1696,7 @@
   }
 
   function renderProductImageSlots() {
+    refreshColorInfo();
     const grid = document.getElementById("prodImageSlotsGrid");
     const progressEl = document.getElementById("prodImageProgress");
     if (!grid) return;
@@ -1837,7 +1840,9 @@
     if (pasteZone) pasteZone.disabled = true;
 
     try {
+      const targetSlots = state.productImageSlots;
       const savedUrl = await uploadProductImageToBackend({ file, imageUrl, slotIndex });
+      if (targetSlots !== state.productImageSlots) return false;
       if (!savedUrl) {
         throw new Error("Không nhận được đường dẫn ảnh từ máy chủ!");
       }
@@ -1977,6 +1982,138 @@
     }).join("");
   }
 
+  // The image studio always edits the active color's three slots by reference.
+  let colorDraft = null;
+
+  function setupColors(product, kit) {
+    const rows = (product?.colors || []).map(c => ({
+      id: c.id, name: c.name, stock: c.stock, images: [...c.images, "", ""].slice(0, 3),
+    }));
+    colorDraft = { rows, initial: JSON.stringify(rows), active: 0, kit, revision: product?.color_revision ?? 0,
+      pending: product?.pending_color_stock || 0,
+      splitting: Boolean(product && !kit && (!rows.length || product.pending_color_stock)),
+      original: (product?.stock || 0) + (product?.pending_color_stock || 0) };
+    document.getElementById("prodColors").hidden = kit;
+    if (rows.length) state.productImageSlots = rows[0].images;
+    renderColorRows();
+  }
+
+  function refreshColorInfo() {
+    if (!colorDraft) return;
+    const { rows, active, splitting, original } = colorDraft;
+    const stock = document.getElementById("prodStock");
+    const total = rows.reduce((sum, row) => sum + (Number(row.stock) || 0), 0);
+    if (rows.length) stock.value = total;
+    const summary = document.getElementById("prodColorSummary");
+    const gap = original - total;
+    summary.classList.toggle("is-pending", Boolean(splitting && gap && rows.length));
+    summary.textContent = !rows.length ? "Dùng chung giá bán. Mỗi màu có kho riêng và từ 1 đến 3 ảnh."
+      : splitting && gap ? (gap > 0 ? `Còn ${gap} sản phẩm cần chia vào các màu.` : `Đang vượt ${-gap} sản phẩm so với tồn kho.`)
+      : `Tổng ${total} sản phẩm · Màu đầu dùng làm ảnh bìa. Chọn nút ảnh để chỉnh từng màu.`;
+    if (colorDraft.pending) {
+      summary.textContent = `Có ${colorDraft.pending} hàng hoàn từ đơn cũ cần xác định màu. ` + summary.textContent;
+    }
+    const row = rows[active];
+    document.querySelector("#prodImageStudio .image-studio-title").textContent =
+      row ? "Ảnh · " + (row.name.trim() || `Màu ${active+1}`) : "Thư viện ảnh sản phẩm (3 ảnh)";
+    const button = document.querySelector(`#prodColorRows [data-edit-images="${active}"]`);
+    if (row && button) {
+      const images = row.images.filter(Boolean);
+      button.innerHTML = (images.length ? `<img src="${escapeHtml(images[0])}" alt="">` : "") + `Ảnh ${images.length}/3`;
+    }
+  }
+
+  function renderColorRows() {
+    const { rows, active, kit } = colorDraft;
+    document.getElementById("prodStock").readOnly = kit || rows.length > 0;
+    document.getElementById("prodColorRows").innerHTML = rows.map((c, index) => `
+      <div class="color-row" data-color-row="${index}">
+        <label>Tên màu<input class="form-input" data-color-name maxlength="50" value="${escapeHtml(c.name)}" placeholder="VD: Trắng xanh"></label>
+        <label>Số lượng<input class="form-input" data-color-stock type="number" inputmode="numeric" min="0" step="1" value="${c.stock}"></label>
+        <button type="button" class="btn btn-secondary" data-edit-images="${index}" aria-pressed="${index === active}">
+          ${c.images.find(Boolean) ? `<img src="${escapeHtml(c.images.find(Boolean))}" alt="">` : ""}Ảnh ${c.images.filter(Boolean).length}/3
+        </button>
+        <button type="button" class="btn btn-secondary" data-drop-color aria-label="Xóa màu ${index+1}">×</button>
+      </div>`).join("");
+    refreshColorInfo();
+  }
+
+  function selectColorRow(index) {
+    colorDraft.active = index;
+    const row = colorDraft.rows[index];
+    if (row) state.productImageSlots = row.images;
+    const empty = getFirstEmptyImageSlot();
+    state.activeImageSlot = Math.max(0, empty);
+    state.imageAutoFill = empty !== -1;
+    document.getElementById("prodImageUrlInput").value = "";
+    renderColorRows();
+    renderProductImageSlots();
+    updateDefaultImageStatus();
+  }
+
+  function initColorControls() {
+    const editor = document.getElementById("prodColors");
+    editor.addEventListener("input", e => {
+      const line = e.target.closest("[data-color-row]");
+      if (!line) return;
+      const c = colorDraft.rows[Number(line.dataset.colorRow)];
+      if (e.target.hasAttribute("data-color-name")) c.name = e.target.value;
+      else c.stock = e.target.value === "" ? "" : Number(e.target.value);
+      refreshColorInfo();
+    });
+    editor.addEventListener("click", e => {
+      const button = e.target.closest("button");
+      if (!button || !colorDraft || colorDraft.kit) return;
+      if (state.imageUploadingSlot !== -1) return showToast("Hãy chờ tải ảnh xong.", "info");
+      const { rows, active } = colorDraft;
+      const index = Number(button.closest("[data-color-row]")?.dataset.colorRow);
+      if (button.id === "addProductColor") {
+        const first = !rows.length;
+        rows.push({name:"", stock:first ? Number(document.getElementById("prodStock").value) : 0,
+          images:first ? state.productImageSlots : ["","",""]});
+        selectColorRow(rows.length - 1);
+        editor.querySelector(`[data-color-row="${rows.length - 1}"] [data-color-name]`).focus();
+      } else if (button.hasAttribute("data-drop-color")) {
+        if (rows.length === 1 && colorDraft.pending) return showToast("Hãy chia kho hàng hoàn trước khi gỡ màu.", "error");
+        if (rows.length > 1 && rows[index].id && rows[index].stock > 0) {
+          return showToast("Hãy phân bổ hết số lượng của màu này trước khi xóa.", "error");
+        }
+        if (rows[index].id && !window.confirm("Gỡ màu này khỏi sản phẩm? Thay đổi có hiệu lực khi lưu.")) return;
+        rows.splice(index, 1);
+        if (!rows.length && colorDraft.splitting) document.getElementById("prodStock").value = colorDraft.original;
+        selectColorRow(Math.max(0, Math.min(rows.length-1, active - (index < active ? 1 : 0))));
+      } else if (button.hasAttribute("data-edit-images")) {
+        selectColorRow(index);
+        document.getElementById("prodImageStudio").scrollIntoView({block:"nearest"});
+      }
+    });
+  }
+
+  function colorPayload(isEdit, originalStock) {
+    const { rows, initial, revision, splitting, original } = colorDraft;
+    if (state.imageUploadingSlot !== -1) throw Error("Hãy chờ tải ảnh xong trước khi lưu.");
+    if (initial === JSON.stringify(rows)) return {};
+    const names = new Set();
+    const colors = rows.map((row, i) => {
+      const name = row.name.trim().replace(/\s+/g, " ");
+      const images = [...new Set(row.images.filter(Boolean))];
+      const duplicate = names.has(name.toLocaleLowerCase("vi"));
+      const invalid = !Number.isInteger(row.stock) || row.stock < 0;
+      if (!name || duplicate || invalid || !images.length) {
+        selectColorRow(i);
+        document.querySelector(`[data-color-row="${i}"] ${invalid ? "[data-color-stock]" : "[data-color-name]"}`).focus();
+        throw Error(!name || duplicate ? "Hãy nhập tên riêng cho từng màu." : invalid
+          ? "Số lượng từng màu phải là số nguyên từ 0." : `Hãy thêm ít nhất một ảnh cho màu ${name}.`);
+      }
+      names.add(name.toLocaleLowerCase("vi"));
+      return {id:row.id, name, stock:row.stock, images};
+    });
+    if (splitting && colors.length && colors.reduce((n,c) => n+c.stock,0) !== original) {
+      throw Error(`Hãy phân bổ đúng ${original} sản phẩm trước khi lưu.`);
+    }
+    return {colors, ...(isEdit ? {expected_stock:originalStock, color_revision:revision} : {})};
+  }
+
   function openProductModal(product = null) {
     const isEdit = Boolean(product);
     resetVideoSearch();
@@ -2028,6 +2165,7 @@
       existingImages[1] || "",
       existingImages[2] || "",
     ];
+    setupColors(product, kit);
     const firstEmpty = getFirstEmptyImageSlot();
     state.activeImageSlot = firstEmpty !== -1 ? firstEmpty : 0;
     state.imageAutoFill = firstEmpty !== -1;
@@ -2122,11 +2260,14 @@
     const stockInput = document.getElementById("prodStock");
     const stock = parseInt(stockInput.value, 10);
     const originalStock = Number(stockInput.dataset.original);
+    let colorChanges;
+    try { colorChanges = colorPayload(isEdit, originalStock); }
+    catch (err) { showToast(err.message, "error"); return; }
     const description = document.getElementById("prodDescription").value.trim();
     const is_featured = document.getElementById("prodFeatured").checked;
 
     const orderedImages = [];
-    for (const rawImg of state.productImageSlots || []) {
+    for (const rawImg of colorDraft.rows[0]?.images || state.productImageSlots || []) {
       const clean = String(rawImg || "").trim();
       if (clean && !orderedImages.includes(clean)) {
         orderedImages.push(clean);
@@ -2184,6 +2325,7 @@
       price,
       original_price,
       ...warranty,
+      ...colorChanges,
       ...(!isEdit ? { stock } : stock !== originalStock ? { stock, expected_stock: originalStock } : {}),
       image: primaryImage,
       image_url: primaryImage,
@@ -2236,7 +2378,7 @@
       if (isEdit && err.status === 409 && "expected_stock" in payload) {
         await loadProducts().catch(() => {});
         const fresh = state.products.find((p) => p.id === Number(idRaw));
-        if (fresh && document.getElementById("prodId").value === idRaw) {
+        if (fresh && !payload.colors && document.getElementById("prodId").value === idRaw) {
           stockInput.value = fresh.stock;
           stockInput.dataset.original = stockInput.value;
           stockInput.focus();
@@ -2401,6 +2543,7 @@
     document.getElementById("prodVideo").addEventListener("input", resetVideoSearch);
     document.getElementById("addProductBtn").addEventListener("click", () => openProductModal(null));
     document.getElementById("aiGenerateBtn").addEventListener("click", handleAIGenerateProduct);
+    initColorControls();
     document.getElementById("productForm").addEventListener("submit", handleSaveProduct);
 
     // Quick image search buttons (Google Ảnh, Shopee, GearVN)

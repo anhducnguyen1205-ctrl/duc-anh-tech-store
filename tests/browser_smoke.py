@@ -75,6 +75,7 @@ window.fetch = async (url, options={}) => {
     window.reconciled=JSON.parse(options.body);
     return new Response(JSON.stringify({status:"cancelled",payment_status:window.reconciled.received?"paid":"unpaid"}));
  }
+ if(key==="/api/admin/products/upload-image") return new Response(JSON.stringify({url:"images/products/black.jpg"}));
  if(key.startsWith("/api/admin/products/") && options.method==="PUT"){
     window.productUpdate=JSON.parse(options.body);
     return new Response(JSON.stringify({product:{...demo,...window.productUpdate}}));
@@ -193,6 +194,25 @@ window.addEventListener("load",async ()=>{
      await wait();
      assert(productUpdate.stock===initialStock+1 && productUpdate.expected_stock===initialStock,"stock edit includes original");
      assert(productUpdate.warranty_months===null && productUpdate.warranty_test_days===7,"test days replace months");
+     elem(".js-edit-product").click();
+     elem("#addProductColor").click();
+     assert(elem("#prodStock").readOnly && elem("[data-color-stock]").value==="4","first color inherits inventory");
+     setValue(elem("[data-color-name]"),"Trắng xanh");
+     setValue(elem("[data-color-stock]"),"3");
+     elem("#addProductColor").click();
+     setValue(elem('[data-color-row="1"] [data-color-name]'),"Đen");
+     setValue(elem('[data-color-row="1"] [data-color-stock]'),"1");
+     elem("#productForm").requestSubmit();
+     assert(!productUpdate.colors && elem("#productModal.open"),"require color photo");
+     elem("#prodImageUrlInput").value="https://example.test/black.jpg";
+     elem("#applyImageUrlBtn").click();
+     await wait();
+     elem("[data-edit-images]").click();
+     assert(elem("#prodImageProgress").textContent==="3/3","return to original images");
+     elem("#productForm").requestSubmit();
+     await wait();
+     assert(productUpdate.colors?.length===2 && productUpdate.colors[1].images[0]==="images/products/black.jpg"
+       && productUpdate.colors[0].images.length===3 && productUpdate.expected_stock===4,"save two colors");
      elem("[data-tab=orders]").click();
      await wait();
      assert(elem('#ordersTableBody [data-order-id="3"]').textContent.includes("11:00 ngày 29/12/2026"),"morning handoff visible to staff");
@@ -288,8 +308,9 @@ window.addEventListener("load",async ()=>{
      assert(firstThumb.left >= thumbs.left - 1 && reviewThumb.right <= thumbs.right + 1
        && Math.abs(firstThumb.left - thumbs.left - (thumbs.right - reviewThumb.right)) < 2, "centered thumbnails");
      const commitments = elem(".detail-commitments").getBoundingClientRect();
-     assert(elem("#insightTitle").innerText.trim()==="Tóm tắt sản phẩm", "fallback label");
-     assert(elem(".product-insight").innerText.includes("Học tập"),"usage label");
+     const summaryTitle=elem("#insightTitle").textContent.trim();
+     assert(summaryTitle==="Tóm tắt sản phẩm", "fallback label "+summaryTitle);
+     assert(elem(".product-insight").textContent.includes("Học tập"),"usage label");
      assert(elem(".product-insight").getBoundingClientRect().top >= commitments.bottom,"summary position");
      if (innerWidth <= 768) {
        assert(commitments.top > elem("#detailBuyNowBtn").getBoundingClientRect().bottom, "mobile commitments below purchase");
@@ -325,7 +346,8 @@ window.addEventListener("load",async ()=>{
      assert(elem("#reviewPlayer iframe")?.src.endsWith("abcdefghijk?autoplay=1&rel=0"),"video player");
      const dialog = elem("#reviewPlayer");
      const size = elem("#reviewPlayer iframe").getBoundingClientRect();
-     assert(dialog.open && size.width >= Math.min(innerWidth * .94, 1199)
+     const videoWidth = Math.min(innerWidth * .96, 1200, (innerHeight - 80) * 16/9);
+     assert(dialog.open && Math.abs(size.width - videoWidth) < 1
        && Math.abs(size.height - size.width * 9/16) < 1 && dialog.offsetHeight <= innerHeight,"video size "+size.width+"x"+size.height);
      assert(elem("#detailImgBox").offsetWidth && elem("#reviewToggle img"),"gallery remains");
      elem("#reviewPlayer button").click();
@@ -465,15 +487,51 @@ window.addEventListener("load",async ()=>{
      elem("#closeCartBtn").click();
      localStorage.clear();
      window.dispatchEvent(new Event("dat-account"));
+     demo.colors=[{id:"blue",name:"Trắng xanh",stock:2,images:demo.images},
+        {id:"black",name:"Đen",stock:1,images:["black.jpg"]},{id:"red",name:"Đỏ",stock:0,images:["red.jpg"]}];
+     window.openProductDetail(1);
+     await waitForOpen('[data-color="black"]');
+     elem('[data-color="black"]').click();
+     elem("#detailHoldBtn").click();
+     await waitForOpen("#showroomModal.open");
+     assert(elem("#holdColors select")?.value==="black" && elem('#holdColors option[value="red"]').disabled,
+       "hold keeps chosen color and disables sold-out colors");
+     elem('#showroomModal [data-close-modal="showroomModal"]').click();
      for(let attempt=0;attempt<2;attempt++){
        window.openProductDetail(1);
        await wait();
        if(!attempt){
+         assert(elem('[data-color="red"]').disabled && elem('[data-color="blue"]').getAttribute("aria-pressed")==="true","color defaults");
+         elem("#detailAddCartBtn").click();
+         elem("#detailQtyInc").click();
+         elem('[data-color="black"]').click();
+         assert(elem("#detailQtyVal").textContent==="1" && elem("#detailGalleryCounter").hidden &&
+           document.querySelectorAll("[data-gallery-idx]").length===1 && elem("#detailMainImg").getAttribute("src")==="black.jpg","switch gallery and cap qty");
+         elem("#detailAddCartBtn").click();
+         window.openCartDrawer();
+         await wait();
+         assert(window.getCart().length===2 && elem("#cartDrawerBody .color-select"),"cart splits colors");
+         elem("[data-cart-action=increase]").click();
+         assert(window.getCart()[0].quantity===2 && window.getCart()[1].quantity===1,"stepper scoped by color");
+         elem("[data-cart-action=remove]").click();
+         assert(window.getCart()[0].colorIds[1]==="black","remove one color");
+         const switchCartColor=value=>{
+           const select=elem("#cartDrawerBody [data-color-part]");
+           select.value=value;
+           select.dispatchEvent(new Event("change",{bubbles:true}));
+           assert(window.getCart()[0].colorIds[1]===value,"change color in cart "+value);
+         };
+         switchCartColor("blue");
+         switchCartColor("black");
+         elem("#closeCartBtn").click();
+         elem('[data-color="blue"]').click();
+         assert(!elem("#detailGalleryCounter").hidden && document.querySelectorAll("[data-gallery-idx]").length===3,"restore gallery");
          assert(elem("#detailAreaAction").textContent==="Chọn khu vực","no previous account area");
          elem("#detailAreaBtn").click();
          await pickArea("Hồ Chí Minh");
          await pickArea("Phường Thủ Đức");
        }
+       elem('[data-color="black"]').click();
        elem("#detailBuyNowBtn").click();
        await waitForOpen("#authModal.open");
        assert(elem("#authModal.open") && JSON.parse(localStorage.getItem("dat_cart"))[0].quantity===1,"retry buy now "+attempt);
@@ -515,6 +573,7 @@ window.addEventListener("load",async ()=>{
      elem("#coPhone").value="0900000000";
      elem("#checkoutFormView").requestSubmit();
      await wait();
+     assert(placedOrder.items.length===1 && placedOrder.items[0].color_ids[1]==="black","checkout keeps color");
      assert(placedOrder.shipping_type==="express_morning" && placedOrder.expected_delivery_date==="2026-12-29"
        && elem("#checkoutDeliveryNotice").textContent.includes("11:00 ngày 29/12/2026"),"morning deadline at submit and confirmation");
    }
@@ -537,7 +596,7 @@ def run(name,width,role="admin"):
     with tempfile.TemporaryDirectory() as tmp:
         page = Path(tmp)/name
         page.write_text(html,"utf8")
-        result = subprocess.run([BROWSER,"--headless","--disable-gpu","--disable-background-networking",
+        result = subprocess.run([BROWSER,"--headless","--disable-gpu","--disable-background-networking","--host-resolver-rules=MAP * ~NOTFOUND",
             "--no-first-run","--user-data-dir="+tmp+"/profile","--window-size="+str(width)+",900",
             "--virtual-time-budget=34000","--dump-dom",page.as_uri()],capture_output=True,
             encoding="utf8",errors="replace",timeout=35)

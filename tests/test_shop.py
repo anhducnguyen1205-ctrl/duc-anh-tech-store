@@ -310,6 +310,98 @@ class Shop(unittest.TestCase):
         self.assertIn("<loc>https://ducanhtech.vn/store/</loc>", sitemap.text)
         self.assertIn("<loc>https://ducanhtech.vn/store/san-pham/ban-phim-co-dareu-ek87-v2-1</loc>", sitemap.text)
 
+    def configure_colors(self, options=None, **changes):
+        p = m.get_product_detail(1)
+        default = [dict(name=name,stock=1,images=[f"https://example.test/{image}.jpg"])
+                   for name,image in [("Trắng xanh","blue"),("Đen","black")]]
+        data = dict(name=p["name"],category=p["category"],price=p["price"],
+                    expected_stock=p["stock"],color_revision=p["color_revision"],
+                    colors=default if options is None else options)
+        return m.admin_update_product(1,m.ProductPayload(**(data | changes)),self.admin)["product"]
+
+    def test_color_creation_validation_and_stale_edit(self):
+        attrs = dict(name="F75",category="ban-phim-co",price=450000)
+        color = dict(name="Đen",stock=3,images=["https://example.test/black.jpg"])
+        with self.assertRaises(ValueError):
+            m.ProductPayload(**attrs,colors=[dict(color, images=[])])
+        self.reject(400,m.admin_create_product,m.ProductPayload(**attrs,colors=[color,dict(color,name=" đen ")]),self.admin)
+        p = m.admin_create_product(m.ProductPayload(**attrs,colors=[color]),self.admin)["product"]
+        self.assertEqual((p["stock"],p["image"]),(3,color["images"][0]))
+        self.reject(400,self.configure_colors,[color])
+        p = self.configure_colors()
+        self.reject(409,self.configure_colors,expected_stock=3)
+        self.reject(409,self.configure_colors,p["colors"],color_revision=0)
+        self.reject(409,self.configure_colors,[dict(color,id="a"*32,stock=2)])
+        self.reject(409,m.admin_update_product,1,m.ProductPayload(**attrs,stock=9,expected_stock=2),self.admin)
+        self.assertEqual(self.stock(),2)
+        self.assertEqual(m.admin_update_product(1,m.ProductPayload(**attrs),self.admin)["product"]["colors"],p["colors"])
+
+    def test_legacy_return_needs_color_before_resale(self):
+        placed = self.order()
+        options = [dict(name=name,stock=n,images=["https://example.test/photo.jpg"])
+                   for name,n in [("Xanh",1),("Đen",0)]]
+        configured = self.configure_colors(options)
+        m.cancel_order(placed["order_id"],self.user)
+        product=m.get_product_detail(1)
+        self.assertEqual((product["stock"],product["pending_color_stock"]),(1,1))
+        self.assertEqual(product["colors"],configured["colors"])
+        self.reject(400,self.configure_colors,product["colors"])
+        product["colors"][1]["stock"]=1
+        assigned=self.configure_colors(product["colors"])
+        self.assertEqual((assigned["stock"],assigned["pending_color_stock"]),(2,0))
+
+    def test_color_lines_and_cancel(self):
+        p = self.configure_colors()
+        a,b = p["colors"]
+        row = dict(product_id=1,quantity=1)
+        self.reject(409,self.order)
+        self.reject(409,self.order,items=[dict(row,color_ids={1:"wrong"})])
+        self.reject(409,self.order,items=[dict(row,color_ids={1:a["id"],2:b["id"]})])
+        self.reject(409,self.order,items=[dict(row,color_ids={1:a["id"]},quantity=2)])
+        self.assertEqual(self.stock(),2)
+        placed = self.order(items=[dict(row,color_ids={1:c["id"]}) for c in (a,b)])
+        self.assertEqual(self.stock(),0)
+        items=m.get_my_orders(self.user)[0]["items"]
+        self.assertEqual([i["color_label"] for i in items],["Trắng xanh","Đen"])
+        self.assertEqual(items[1]["product_image"],b["images"][0])
+        self.reject(409,self.configure_colors,[])
+        m.cancel_order(placed["order_id"],self.user)
+        self.assertEqual(m.get_product_detail(1)["colors"],p["colors"])
+
+    def test_color_kit_shared_stock_and_refund(self):
+        self.make_kit()
+        a,b = self.configure_colors()["colors"]
+        self.assertEqual(m.get_product_detail(4)["color_parts"][0]["colors"],[a,b])
+        kit=dict(product_id=4,quantity=1,color_ids={1:a["id"]})
+        self.reject(409,self.order,items=[kit,dict(kit,product_id=1)])
+        self.assertEqual(self.stock(),2)
+        self.order(delivery_method="pickup",items=[kit,dict(product_id=1,quantity=1,color_ids={1:b["id"]})])
+        self.assertEqual(self.stock(),0)
+        self.assertIn("Trắng xanh",m.get_my_orders(self.user)[0]["items"][0]["product_name"])
+        self.change("confirmed")
+        self.change("completed")
+        self.handlers["request_service"](1,operations.ServiceRequest(kind="refund",reason="Test"),self.user)
+        self.handlers["resolve"](1,operations.Resolution(status="resolved",restock=True),self.admin)
+        self.assertEqual(m.get_product_detail(1)["colors"],[a,b])
+
+    def test_color_hold_and_warehouse_receipt(self):
+        a,b = self.configure_colors()["colors"]
+        self.reject(409,self.hold)
+        m.create_showroom_reservation(m.ShowroomReservePayload(customer_name="Demo",phone="0900000000",
+                                      product_id=1,color_ids={1:b["id"]}))
+        self.assertEqual([c["stock"] for c in m.get_product_detail(1)["colors"]],[1,0])
+        self.q.execute("UPDATE showroom_reservations SET expires_at=now()-interval '1 minute'")
+        m.commerce.expire(m.get_db,m.invalidate_ai_caches)
+        self.assertEqual(m.get_product_detail(1)["colors"],[a,b])
+        api = self.retail_api()
+        self.reject(409,api["receive"],m.retail.Receipt(ref="test",supplier="Shop",product_id=1,quantity=1,cost=100),self.admin)
+        receipt = m.retail.Receipt(ref="colors",supplier="Shop",items=[
+            dict(product_id=1,color_id=c["id"],quantity=n,cost=100) for n,c in enumerate([a,b],1)])
+        result=api["receive"](receipt,self.admin)
+        self.assertEqual(result["stocks"],{1:5})
+        self.assertEqual([c["stock"] for c in m.get_product_detail(1)["colors"]],[2,3])
+        self.assertIn("Đen",api["receipts"](self.admin)[0]["items"][1]["product_name"])
+
     def test_product_video(self):
         payload = m.ProductPayload(name="Aula F75", category="ban-phim-co", price=450000,
                                    video_url="https://youtu.be/abcdefghijk?t=2")
@@ -1136,6 +1228,69 @@ class Shop(unittest.TestCase):
         self.assertEqual(data["cart_abandon_rate"], 33.3)
         self.assertEqual(data["checkout_abandon_rate"], 50.0)
         self.assertEqual(data["overall_conversion_rate"], 25.0)
+
+    def test_sepay_webhook_auto_payment_and_guards(self):
+        from starlette.requests import Request
+
+        def make_req(auth_header=""):
+            headers = [(b"authorization", auth_header.encode())] if auth_header else []
+            return Request({"type": "http", "method": "POST", "path": "/api/webhooks/sepay", "headers": headers})
+
+        created = self.order(payment_method="vietqr", delivery_method="pickup")
+        order_id = created["order_id"]
+        order_code = created["order_code"]
+        amount = created["total_amount"]
+        bg = m.BackgroundTasks()
+
+        # 503 when secret is unconfigured
+        with patch.dict("os.environ", {"SEPAY_WEBHOOK_SECRET": ""}):
+            self.reject(503, m.sepay_payment_webhook, {"id": "tx0"}, make_req("Apikey abc"), bg)
+
+        with patch.dict("os.environ", {"SEPAY_WEBHOOK_SECRET": "sec_test_123"}):
+            # 401 on wrong key
+            self.reject(401, m.sepay_payment_webhook, {"id": "tx0"}, make_req("Apikey wrong"), bg)
+
+            # Outgoing transfer ignored
+            out_res = m.sepay_payment_webhook(
+                {"id": "tx_out", "transferType": "out", "transferAmount": amount, "content": order_code},
+                make_req("Apikey sec_test_123"), bg,
+            )
+            self.assertEqual(out_res["status"], "ignored_out")
+
+            # Underpaid transfer does NOT confirm order
+            under = m.sepay_payment_webhook(
+                {"id": "tx_under", "transferType": "in", "transferAmount": amount - 1000, "content": f"CK {order_code}"},
+                make_req("Apikey sec_test_123"), bg,
+            )
+            self.assertEqual(under["status"], "underpaid")
+            self.assertEqual(m.get_my_orders(self.user)[0]["payment_status"], "unpaid")
+
+            # Valid full transfer marks paid & confirmed
+            paid = m.sepay_payment_webhook(
+                {"id": "tx_ok_1", "transferType": "in", "transferAmount": amount, "content": f"Thanh toan {order_code}"},
+                make_req("Apikey sec_test_123"), bg,
+            )
+            self.assertEqual(paid["status"], "paid")
+            self.assertEqual(paid["order_id"], order_id)
+            ord_after = m.get_my_orders(self.user)[0]
+            self.assertEqual(ord_after["payment_status"], "paid")
+            self.assertEqual(ord_after["status"], "confirmed")
+
+            # Duplicate webhook tx ID is idempotent
+            dup = m.sepay_payment_webhook(
+                {"id": "tx_ok_1", "transferType": "in", "transferAmount": amount, "content": order_code},
+                make_req("Apikey sec_test_123"), bg,
+            )
+            self.assertEqual(dup["status"], "duplicate")
+
+            # Cancelled order is never auto-confirmed
+            c2 = self.order(payment_method="vietqr", delivery_method="pickup")
+            m.cancel_order(c2["order_id"], self.user)
+            canc_res = m.sepay_payment_webhook(
+                {"id": "tx_canc", "transferType": "in", "transferAmount": c2["total_amount"], "content": c2["order_code"]},
+                make_req("Apikey sec_test_123"), bg,
+            )
+            self.assertEqual(canc_res["status"], "cancelled_order")
 
     def test_setup_reason_uses_final_products(self):
         self.q.execute("UPDATE products SET use_cases='[\"gaming-pc\"]'")

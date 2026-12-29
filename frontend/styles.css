@@ -3475,6 +3475,58 @@ body.product-detail-open .floating-actions {
 }
 
 .detail-right > .shop-tools { margin: 0; }
+#detailGalleryThumbs[hidden], .detail-img-box [hidden] { display: none; }
+.detail-colors { display:grid; gap:12px; min-width:0; }
+.detail-colors fieldset { border:0; padding:0; margin:0; min-width:0; }
+.detail-colors legend {
+  margin:0 0 7px;
+  padding:0;
+  font-size:.86rem;
+  font-weight:650;
+  color:var(--text-secondary);
+  overflow-wrap:anywhere;
+}
+.color-choices {display:flex; flex-wrap:wrap; gap:8px}
+.color-choice {
+  display:flex; gap:8px; align-items:center;
+  min-height:48px; max-width:100%;
+  border:1px solid var(--border);
+  border-radius:10px;
+  padding:5px 12px 5px 6px;
+  font:inherit; font-size:.85rem; font-weight:600;
+  background:var(--bg-card); color:var(--text-primary);
+  cursor:pointer; text-align:left; overflow-wrap:anywhere;
+}
+.color-choice img {
+  width:52px; height:36px; object-fit:contain;
+  background:#fff; border-radius:5px; flex:none;
+}
+.color-choice:hover:enabled {border-color:var(--text-muted)}
+.color-choice[aria-pressed=true]:enabled {
+  border-color:var(--accent);
+  box-shadow:inset 0 0 0 .5px var(--accent);
+  background:color-mix(in srgb,var(--accent) 5%,var(--bg-card));
+}
+.color-choice:focus-visible {outline:2px solid var(--accent);outline-offset:3px}
+.color-choice:disabled {color:var(--text-muted);cursor:not-allowed;background:var(--bg-muted)}
+.color-choice:disabled img {opacity:.48}
+.color-choice small {display:block;font-size:.7rem;font-weight:500}
+.color-caption, .color-select {
+  display:block; margin:4px 0; font-size:.8rem; font-weight:600;
+  color:var(--text-secondary); overflow-wrap:anywhere;
+}
+.color-select select {
+  display:block; width:100%; max-width:100%; margin:4px 0;
+  padding:7px 8px; border:1px solid var(--border); border-radius:8px;
+  font:inherit; color:var(--text-primary); background:var(--bg-card);
+}
+.cart-item-info {min-width:0}
+#holdColors:empty {display:none}
+@media(max-width:600px) {
+  .color-choices {gap:6px}
+  .color-choice {font-size:12px;gap:5px;padding:4px 8px 4px 4px;min-height:44px}
+  .color-choice img {width:40px;height:32px}
+}
 .detail-right > .assist { margin: 0; }
 
 .detail-header-block {

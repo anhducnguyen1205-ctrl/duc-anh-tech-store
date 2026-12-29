@@ -37,7 +37,7 @@ from google import genai
 from google.genai import types as genai_types
 from psycopg2.extras import Json
 from pydantic import BaseModel, Field
-from backend import guest, advice, chat_analytics, commerce, database, delivery, operations, videos, retail, discovery, seo
+from backend import colors, guest, advice, chat_analytics, commerce, database, delivery, operations, videos, retail, discovery, seo
 from backend.database import BASE_DIR, get_db
 from backend.search import search_products
 from backend.catalog import CATEGORIES, CATEGORY_MAP, parse_json_list, _format_vnd_dot
@@ -433,6 +433,10 @@ def format_product(row: Dict[str, Any]) -> Dict[str, Any]:
         "original_price": int(row.get("original_price") or 0),
         "stock": int(row.get("stock") or 0),
         "component_ids": row.get("component_ids") or [],
+        "colors": row.get("colors") or [],
+        "color_revision": row.get("color_revision", 0),
+        "pending_color_stock": row.get("pending_color_stock", 0),
+        "color_parts": row.get("color_parts") or [],
         "warranty_months": row.get("warranty_months"),
         "warranty_test_days": row.get("warranty_test_days"),
         "warranty": warranty_term(row),
@@ -472,7 +476,7 @@ def attach_order_items(cur, orders: List[Dict[str, Any]]) -> List[Dict[str, Any]
         """
         SELECT oi.id, oi.order_id, oi.product_id,
                COALESCE(NULLIF(p.name, ''), NULLIF(oi.product_name, ''), 'Sản phẩm') AS product_name,
-               oi.price, oi.quantity, oi.warranty_snapshot AS warranty,
+               oi.price, oi.quantity, oi.warranty_snapshot AS warranty, oi.color_items,
                COALESCE(p.image, '') AS product_image
         FROM order_items oi
         LEFT JOIN products p ON oi.product_id = p.id
@@ -484,6 +488,11 @@ def attach_order_items(cur, orders: List[Dict[str, Any]]) -> List[Dict[str, Any]
     items_map: Dict[int, List[Dict[str, Any]]] = {}
     for row in cur.fetchall():
         item = dict(row)
+        if item["color_items"]:
+            item["color_label"] = colors.label(item["product_id"], item["color_items"])
+            item["product_name"] += " · " + item["color_label"]
+            if len(item["color_items"]) == 1 and item["color_items"][0]["product_id"] == item["product_id"]:
+                item["product_image"] = item["color_items"][0]["image"]
         item["price"] = int(item["price"] or 0)
         items_map.setdefault(item["order_id"], []).append(item)
 
@@ -1319,14 +1328,18 @@ def admin_create_product(
     clean_use_cases = [u.strip().lower() for u in payload.use_cases if u and u.strip().lower() in ALLOWED_USE_CASES]
     video = videos.video_id(payload.video_url) if payload.video_url is not None else None
     primary_image, clean_gallery = _resolve_payload_product_images(payload)
+    options = colors.prepare(payload)
+    stock = sum(c["stock"] for c in options) if options else payload.stock
+    if options:
+        primary_image, *clean_gallery = options[0]["images"]
 
     conn = get_db(current_admin)
     cur = conn.cursor()
     try:
         cur.execute(
             """
-            INSERT INTO products (name, category, price, original_price, stock, image, image_url, gallery_images, description, specs, highlights, use_cases, is_featured, video_id, warranty_months, warranty_test_days)
-            VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s)
+            INSERT INTO products (name, category, price, original_price, stock, image, image_url, gallery_images, description, specs, highlights, use_cases, is_featured, video_id, warranty_months, warranty_test_days, colors)
+            VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s)
             RETURNING id
             """,
             (
@@ -1334,7 +1347,7 @@ def admin_create_product(
                 category,
                 payload.price,
                 original_price,
-                payload.stock,
+                stock,
                 primary_image,
                 primary_image,
                 json.dumps(clean_gallery, ensure_ascii=False),
@@ -1346,6 +1359,7 @@ def admin_create_product(
                 video,
                 payload.warranty_months,
                 payload.warranty_test_days,
+                Json(options),
             ),
         )
         product = format_product(_select_product_row(cur, cur.fetchone()["id"]))
@@ -1407,13 +1421,18 @@ def admin_update_product(
             if payload.expected_stock != stock and payload.stock != stock:
                 raise HTTPException(409, f"Tồn kho hiện là {stock}. Hãy kiểm tra lại số lượng trước khi lưu.")
             stock = payload.stock
+        options = colors.prepare(payload, cur, kit)
+        if options:
+            stock = sum(c["stock"] for c in options)
+            primary_image, *clean_gallery = options[0]["images"]
         cur.execute(
             """
             UPDATE products
             SET name = %s, category = %s, price = %s, original_price = %s,
                 stock = %s, image = %s, image_url = %s, gallery_images = %s, description = %s, specs = %s,
                 highlights = COALESCE(%s::jsonb, highlights), use_cases = %s, is_featured = %s,
-                video_id = COALESCE(%s, video_id), warranty_months = %s, warranty_test_days = %s
+                video_id = COALESCE(%s, video_id), warranty_months = %s, warranty_test_days = %s,
+                colors = %s, color_revision = color_revision + %s, pending_color_stock = %s
             WHERE id = %s
             RETURNING id
             """,
@@ -1434,6 +1453,8 @@ def admin_update_product(
                 video,
                 payload.warranty_months if change_warranty else kit["warranty_months"],
                 payload.warranty_test_days if change_warranty else kit["warranty_test_days"],
+                Json(options), int(options != kit["colors"]),
+                0 if payload.colors is not None else kit["pending_color_stock"],
                 product_id,
             ),
         )
@@ -1817,20 +1838,24 @@ def create_order(
             challenge = guest.checkout(cur, current_user["access"], customer_email, customer_phone)
         verified_items: List[Dict[str, Any]] = []
 
-        # Gộp số lượng nếu cùng product_id xuất hiện nhiều lần
-        merged_qty: Dict[int, int] = {}
+        # Merge identical selections only. Different colors share a price, not a balance.
+        merged_qty = {}
         for item in payload.items:
-            merged_qty[item.product_id] = merged_qty.get(item.product_id, 0) + item.quantity
+            key = (item.product_id, tuple(sorted(item.color_ids.items())))
+            merged_qty[key] = merged_qty.get(key, 0) + item.quantity
 
         products = commerce.take_stock(cur, merged_qty)
-        for pid, qty in sorted(merged_qty.items()):
-            product = products[pid]
+        for key, qty in merged_qty.items():
+            product = products[key]
             unit_price = int(product["price"])
             subtotal += unit_price * qty
             verified_items.append(
                 {
                     "product_id": product["id"],
-                    "product_name": product["name"],
+                    "product_name": product["display_name"],
+                    "base_name": product["name"],
+                    "stock_parts": product["component_ids"],
+                    "color_items": product["color_items"],
                     "warranty": warranty_snapshot(product),
                     "price": unit_price,
                     "quantity": qty,
@@ -1915,15 +1940,15 @@ def create_order(
             if not cur.fetchone():
                 raise HTTPException(status_code=400, detail="Mã giảm giá đã hết lượt sử dụng.")
 
-        costs = retail.unit_costs(cur, merged_qty)
+        costs = retail.unit_costs(cur, {pid for pid, _ in merged_qty})
         for v_item in verified_items:
             cur.execute(
                 """
-                INSERT INTO order_items (order_id, product_id, product_name, price, quantity, estimated_unit_cost, stock_parts, warranty_snapshot)
-                VALUES (%s, %s, %s, %s, %s, %s, %s, %s)
+                INSERT INTO order_items (order_id, product_id, product_name, price, quantity, estimated_unit_cost, stock_parts, warranty_snapshot, color_items)
+                VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s)
                 """,
-                (order_id, v_item["product_id"], v_item["product_name"], v_item["price"], v_item["quantity"],
-                 costs[v_item["product_id"]], products[v_item["product_id"]]["component_ids"], v_item["warranty"]),
+                (order_id, v_item["product_id"], v_item["base_name"], v_item["price"], v_item["quantity"],
+                 costs[v_item["product_id"]], v_item["stock_parts"], v_item["warranty"], Json(v_item["color_items"])),
             )
 
         chat_analytics.link_order(cur, order_id, payload.items)
@@ -2459,6 +2484,181 @@ def reconcile_cancelled_transfer(
         conn.close()
 
 
+def _queue_payment_confirmed_email(background_tasks: BackgroundTasks, order: Dict[str, Any]) -> None:
+    customer_email = (order.get("customer_email") or "").strip()
+    if not customer_email:
+        return
+    order_id = int(order["id"])
+    order_code = order.get("order_code") or f"DA{1000 + order_id}"
+    total_amount = int(order.get("total_amount") or 0)
+    customer_name = order.get("customer_name") or "Quý khách"
+    delivery_note = (
+        "Đơn hàng của bạn đã được xác nhận và giữ hàng tại Cửa hàng Thủ Đức."
+        if order.get("delivery_method") == "pickup"
+        else delivery.fast_order_label(order.get("shipping_type"), order.get("delivery_by"))
+        or "Đội ngũ Đức Anh Tech đang tiến hành đóng gói và chuẩn bị giao hàng đến bạn."
+    )
+    html_body = f"""
+    <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto; color: #111827;">
+        <h2 style="color: #16a34a;">Đức Anh Tech — Đã nhận thanh toán đơn hàng #{order_code}</h2>
+        <p>Xin chào <strong>{escape_html(customer_name)}</strong>,</p>
+        <p>Chúng tôi đã nhận được khoản thanh toán chuyển khoản VietQR cho đơn hàng <strong>#{order_code}</strong> với số tiền <strong>{total_amount:,}đ</strong>.</p>
+        <p>{delivery_note}</p>
+        <p style="color: #6b7280; font-size: 13px; margin-top: 20px;">
+            Cảm ơn bạn đã tin tưởng mua sắm tại Đức Anh Tech! Cần hỗ trợ thêm vui lòng liên hệ Zalo/Hotline hoặc ghé Cửa hàng Thủ Đức (8:00 – 21:00).
+        </p>
+    </div>
+    """
+    text_body = (
+        f"Đức Anh Tech - Đã nhận thanh toán đơn hàng #{order_code}\n"
+        f"Xin chào {customer_name},\n"
+        f"Chúng tôi đã nhận được thanh toán VietQR cho đơn #{order_code} với số tiền {total_amount:,}đ.\n"
+        f"{delivery_note}"
+    )
+    background_tasks.add_task(
+        send_email_smtp,
+        customer_email,
+        f"[Đức Anh Tech] Đã nhận thanh toán đơn hàng #{order_code}",
+        html_body,
+        text_body,
+    )
+
+
+def _extract_sepay_token(request: Request) -> str:
+    auth = (request.headers.get("authorization") or "").strip()
+    for prefix in ("apikey ", "bearer "):
+        if auth.lower().startswith(prefix):
+            return auth[len(prefix):].strip()
+    return (request.headers.get("x-sepay-secret") or "").strip()
+
+
+@app.post("/api/webhooks/sepay")
+def sepay_payment_webhook(
+    payload: Dict[str, Any],
+    request: Request,
+    background_tasks: BackgroundTasks,
+):
+    secret = os.getenv("SEPAY_WEBHOOK_SECRET", "").strip()
+    if not secret:
+        raise HTTPException(status_code=503, detail="Chưa cấu hình SEPAY_WEBHOOK_SECRET.")
+    provided = _extract_sepay_token(request)
+    if not provided or not hmac.compare_digest(provided, secret):
+        raise HTTPException(status_code=401, detail="API Key webhook không hợp lệ.")
+
+    external_id = str(payload.get("id") or payload.get("referenceCode") or "").strip()
+    if not external_id:
+        raise HTTPException(status_code=400, detail="Thiếu mã giao dịch SePay.")
+
+    transfer_type = str(payload.get("transferType") or "").strip().lower()
+    if transfer_type != "in":
+        return {"success": True, "status": "ignored_out"}
+
+    acct = re.sub(r"\s+", "", str(payload.get("accountNumber") or ""))
+    expected_acct = re.sub(r"\s+", "", os.getenv("VIETQR_ACCOUNT_NO", VIETQR_ACCOUNT_NO))
+    if acct and expected_acct and acct != expected_acct:
+        return {"success": True, "status": "ignored_account"}
+
+    try:
+        amount = int(round(float(payload.get("transferAmount") or 0)))
+    except (TypeError, ValueError):
+        amount = 0
+    if amount <= 0:
+        return {"success": True, "status": "ignored_amount"}
+
+    text_blob = " ".join(
+        str(payload.get(k) or "") for k in ("code", "content", "description")
+    ).strip()
+    code_match = re.search(r"\b(DA\d{3,})\b", text_blob, re.IGNORECASE)
+    order_code = code_match.group(1).upper() if code_match else None
+
+    conn = get_db()
+    cur = conn.cursor()
+    try:
+        cur.execute(
+            """
+            INSERT INTO payment_transactions (provider, external_id, order_code, amount, content, status, raw_payload)
+            VALUES ('sepay', %s, %s, %s, %s, 'received', %s)
+            ON CONFLICT (provider, external_id) DO NOTHING
+            RETURNING id
+            """,
+            (external_id, order_code, amount, text_blob[:500], Json(payload)),
+        )
+        tx_row = cur.fetchone()
+        if not tx_row:
+            conn.commit()
+            return {"success": True, "status": "duplicate"}
+        tx_id = tx_row["id"]
+
+        if not order_code:
+            cur.execute("UPDATE payment_transactions SET status = 'unmatched' WHERE id = %s", (tx_id,))
+            conn.commit()
+            return {"success": True, "status": "unmatched"}
+
+        cur.execute(
+            """
+            SELECT id, order_code, customer_name, customer_email, delivery_method, shipping_type, delivery_by,
+                   payment_method, COALESCE(payment_status, 'unpaid') AS payment_status,
+                   total_amount, status
+            FROM orders
+            WHERE UPPER(order_code) = %s
+            FOR UPDATE
+            """,
+            (order_code,),
+        )
+        order = cur.fetchone()
+        if not order:
+            cur.execute("UPDATE payment_transactions SET status = 'unmatched' WHERE id = %s", (tx_id,))
+            conn.commit()
+            return {"success": True, "status": "unmatched"}
+
+        tx_status = "matched"
+        if order["payment_method"] != "vietqr":
+            tx_status = "ignored_method"
+        elif order["payment_status"] == "paid":
+            tx_status = "already_paid"
+        elif order["status"] == "cancelled":
+            tx_status = "cancelled_order"
+        elif amount < int(order["total_amount"] or 0):
+            tx_status = "underpaid"
+        else:
+            new_status = "confirmed" if order["status"] == "pending" else order["status"]
+            cur.execute(
+                "UPDATE orders SET payment_status = 'paid', status = %s WHERE id = %s",
+                (new_status, order["id"]),
+            )
+
+        cur.execute(
+            "UPDATE payment_transactions SET order_id = %s, status = %s WHERE id = %s",
+            (order["id"], tx_status, tx_id),
+        )
+        conn.commit()
+
+        if tx_status == "matched":
+            invalidate_ai_caches()
+            _queue_payment_confirmed_email(background_tasks, order)
+            return {
+                "success": True,
+                "status": "paid",
+                "order_id": order["id"],
+                "order_code": order["order_code"],
+            }
+        return {
+            "success": True,
+            "status": tx_status,
+            "order_id": order["id"],
+            "order_code": order["order_code"],
+        }
+    except HTTPException:
+        conn.rollback()
+        raise
+    except Exception as exc:
+        conn.rollback()
+        raise HTTPException(status_code=500, detail=f"Lỗi xử lý webhook SePay: {exc}")
+    finally:
+        cur.close()
+        conn.close()
+
+
 @app.patch("/api/admin/orders/{order_id}/confirm-payment")
 def admin_confirm_order_payment(
     order_id: int,
@@ -2495,42 +2695,7 @@ def admin_confirm_order_payment(
             (new_status, order_id),
         )
         conn.commit()
-
-        customer_email = (order.get("customer_email") or "").strip()
-        if customer_email:
-            order_code = order["order_code"] or f"DA{1000 + order_id}"
-            total_amount = int(order["total_amount"] or 0)
-            customer_name = order["customer_name"] or "Quý khách"
-            delivery_note = (
-                "Đơn hàng của bạn đã được xác nhận và giữ hàng tại Cửa hàng Thủ Đức."
-                if order["delivery_method"] == "pickup"
-                else delivery.fast_order_label(order["shipping_type"], order["delivery_by"])
-                or "Đội ngũ Đức Anh Tech đang tiến hành đóng gói và chuẩn bị giao hàng đến bạn."
-            )
-            html_body = f"""
-            <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto; color: #111827;">
-                <h2 style="color: #16a34a;">Đức Anh Tech — Đã nhận thanh toán đơn hàng #{order_code}</h2>
-                <p>Xin chào <strong>{escape_html(customer_name)}</strong>,</p>
-                <p>Chúng tôi đã nhận được khoản thanh toán chuyển khoản VietQR cho đơn hàng <strong>#{order_code}</strong> với số tiền <strong>{total_amount:,}đ</strong>.</p>
-                <p>{delivery_note}</p>
-                <p style="color: #6b7280; font-size: 13px; margin-top: 20px;">
-                    Cảm ơn bạn đã tin tưởng mua sắm tại Đức Anh Tech! Cần hỗ trợ thêm vui lòng liên hệ Zalo/Hotline hoặc ghé Cửa hàng Thủ Đức (8:00 – 21:00).
-                </p>
-            </div>
-            """
-            text_body = (
-                f"Đức Anh Tech - Đã nhận thanh toán đơn hàng #{order_code}\n"
-                f"Xin chào {customer_name},\n"
-                f"Chúng tôi đã nhận được thanh toán VietQR cho đơn #{order_code} với số tiền {total_amount:,}đ.\n"
-                f"{delivery_note}"
-            )
-            background_tasks.add_task(
-                send_email_smtp,
-                customer_email,
-                f"[Đức Anh Tech] Đã nhận thanh toán đơn hàng #{order_code}",
-                html_body,
-                text_body,
-            )
+        _queue_payment_confirmed_email(background_tasks, order)
 
         return {
             "message": f"Đã xác nhận nhận thanh toán cho đơn {order['order_code']}!",
@@ -3744,6 +3909,9 @@ def _build_recommended_products(raw_ids: List[Any], products_by_id: Dict[int, Di
                     "price": p["price"],
                     "original_price": p["original_price"],
                     "image": p["image"],
+                    "colors": p.get("colors", []),
+                    "color_parts": p.get("color_parts", []),
+                    "component_ids": p.get("component_ids", []),
                     "stock": p["stock"],
                     "category": p["category"],
                 }
@@ -4587,7 +4755,7 @@ Trả về ĐÚNG JSON:
             "description": (
                 f"{name} là sản phẩm nổi bật thuộc nhóm {cat_name} tại Đức Anh Tech với mức giá {payload.price:,}đ. "
                 f"Thiết kế hiện đại, hoàn thiện chắc chắn giúp nâng tầm trải nghiệm học tập, làm việc và giải trí mỗi ngày. "
-                f"Xem tồn kho và chính sách bảo hành theo từng nhóm sản phẩm tại Đức Anh Tech."
+                f"Xem tồn kho và thời hạn bảo hành trên trang sản phẩm tại Đức Anh Tech."
             ),
             "specs": [],
             "highlights": [],
@@ -4602,6 +4770,7 @@ ALLOWED_RESERVATION_STATUSES = {"Đang giữ 24h", "Đã đến Showroom", "Đã
 
 
 class ShowroomReservePayload(BaseModel):
+    color_ids: Dict[int, str] = Field(default_factory=dict)
     product_id: int = Field(gt=0)
     customer_name: str
     phone: str
@@ -4615,6 +4784,8 @@ class ReservationStatusUpdatePayload(BaseModel):
 
 def _format_reservation_row(row: Dict[str, Any]) -> Dict[str, Any]:
     item = dict(row)
+    if item.get("color_items"):
+        item["product_name"] += " · " + colors.label(item["product_id"], item["color_items"])
     item["code"] = f"#SR-{int(item['id']):03d}"
     return item
 
@@ -4644,14 +4815,14 @@ def create_showroom_reservation(payload: ShowroomReservePayload):
     conn = get_db()
     cur = conn.cursor()
     try:
-        product = commerce.reserve(cur, payload.product_id, visit_date, time_slot)
+        product = commerce.reserve(cur, payload.product_id, visit_date, time_slot, payload.color_ids)
         cur.execute(
             """
-            INSERT INTO showroom_reservations (product_id, stock_parts, expires_at, customer_name, phone, product_name, visit_date, time_slot, status)
-            VALUES (%s, %s, now()+interval '24 hours', %s, %s, %s, %s, %s, 'Đang giữ 24h')
-            RETURNING id, product_id, expires_at, customer_name, phone, product_name, visit_date, time_slot, status, created_at
+            INSERT INTO showroom_reservations (product_id, stock_parts, color_items, expires_at, customer_name, phone, product_name, visit_date, time_slot, status)
+            VALUES (%s, %s, %s, now()+interval '24 hours', %s, %s, %s, %s, %s, 'Đang giữ 24h')
+            RETURNING id, product_id, color_items, expires_at, customer_name, phone, product_name, visit_date, time_slot, status, created_at
             """,
-            (payload.product_id, product["component_ids"], customer_name, digits_phone, product["name"], visit_date, time_slot),
+            (payload.product_id, product["component_ids"], Json(product["color_items"]), customer_name, digits_phone, product["name"], visit_date, time_slot),
         )
         row = cur.fetchone()
         conn.commit()
@@ -4676,7 +4847,7 @@ def admin_get_reservations(current_admin: Dict[str, Any] = Depends(require_sales
     try:
         cur.execute(
             """
-            SELECT id, product_id, expires_at, customer_name, phone, product_name, visit_date, time_slot, status, created_at
+            SELECT id, product_id, color_items, expires_at, customer_name, phone, product_name, visit_date, time_slot, status, created_at
             FROM showroom_reservations
             ORDER BY created_at DESC, id DESC
             """

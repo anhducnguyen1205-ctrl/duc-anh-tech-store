@@ -100,6 +100,15 @@ erDiagram
 | otp_codes, newsletter_subscribers | Phục vụ khôi phục tài khoản và đăng ký nhận ưu đãi. |
 | guest_access | Lưu thử thách OTP 6 số và phiên xác minh cho khách mua không cần đăng nhập, tách riêng khỏi mã đặt lại mật khẩu. |
 
+## Màu sắc và tồn kho
+
+1. Trong Admin, mở **Sản phẩm → Chỉnh sửa → Màu sắc & tồn kho → + Thêm màu**. Dòng đầu lấy sẵn ảnh và số lượng hiện có. Nhập tên màu tương ứng với ảnh.
+2. Thêm từng màu còn lại. Bấm **Ảnh** trên dòng cần chỉnh để tải từ 1 đến 3 ảnh. Ảnh đầu tiên của màu đầu tiên là ảnh bìa. Các màu dùng chung giá bán.
+3. Khi chia kho lần đầu, giảm số lượng ở dòng đầu và chuyển số đó sang các dòng khác. Kiểm tra tổng khớp với tồn hiện tại rồi lưu. Những lần nhập hàng sau, chọn đúng màu trên phiếu nhập.
+4. Trang sản phẩm hiện lựa chọn khi có ít nhất hai màu. Đặt số lượng một màu bằng 0 để tạm ngừng bán màu đó. Với combo, chỉnh màu trên từng món lẻ.
+
+Đơn hàng và phiếu giữ lưu màu đã chọn. Khi hủy hoặc hoàn, hệ thống trả hàng về đúng màu. Nếu đơn cũ chưa ghi màu và sản phẩm hiện có nhiều màu, Admin báo lượng hàng chờ xác định. Kiểm tra hàng thực tế rồi cộng số lượng đó vào các màu tương ứng để bán lại.
+
 ## Cách tính tồn combo
 
 DAT-49 đến DAT-56 ghép từ hàng lẻ, mỗi mã thành phần một chiếc theo `components` trong `backend/seed.py`. Nhập hàng, kiểm kê và điều chỉnh tồn trên **từng món lẻ**. Không cộng số bộ có thể ghép vào tổng tồn vật lý.

@@ -236,6 +236,7 @@ def initialize(connect):
         cur.execute("ALTER TABLE products ADD COLUMN IF NOT EXISTS gallery_images TEXT DEFAULT '[]'")
         cur.execute("ALTER TABLE products ADD COLUMN IF NOT EXISTS video_id VARCHAR(11)")
         cur.execute("ALTER TABLE products ADD COLUMN IF NOT EXISTS sku VARCHAR(80)")
+        cur.execute("ALTER TABLE products ADD COLUMN IF NOT EXISTS colors JSONB NOT NULL DEFAULT '[]'::jsonb")
         cur.execute("ALTER TABLE products ADD COLUMN IF NOT EXISTS brand VARCHAR(255)")
         cur.execute("ALTER TABLE products ADD COLUMN IF NOT EXISTS highlights JSONB NOT NULL DEFAULT '[]'::jsonb")
         cur.execute("ALTER TABLE products ADD COLUMN IF NOT EXISTS tags JSONB NOT NULL DEFAULT '[]'::jsonb")
@@ -281,7 +282,7 @@ def initialize(connect):
             cur.execute("UPDATE products SET image = COALESCE(image_url, '') WHERE (image IS NULL OR image = '') AND image_url IS NOT NULL")
             cur.execute("UPDATE products SET image_url = COALESCE(image, '') WHERE (image_url IS NULL OR image_url = '') AND image IS NOT NULL")
         # Discover existing SKU files without rewriting or moving any image.
-        cur.execute("SELECT id, to_jsonb(products)->>'sku' AS sku, image, image_url, gallery_images FROM products")
+        cur.execute("SELECT id, to_jsonb(products)->>'sku' AS sku, image, image_url, gallery_images FROM products WHERE colors='[]'::jsonb")
         for product in cur.fetchall():
             if not product.get("image") and not product.get("image_url") and managed_image_path(product).is_file():
                 url = managed_image_url(product)
@@ -549,6 +550,10 @@ def initialize_storefront(cur):
         ALTER TABLE products ADD COLUMN IF NOT EXISTS warranty_test_days SMALLINT
             CHECK (warranty_test_days IS NULL OR (warranty_test_days > 0 AND warranty_months IS NULL));
         ALTER TABLE order_items ADD COLUMN IF NOT EXISTS warranty_snapshot TEXT;
+        ALTER TABLE products ADD COLUMN IF NOT EXISTS color_revision BIGINT NOT NULL DEFAULT 0;
+        ALTER TABLE products ADD COLUMN IF NOT EXISTS pending_color_stock INTEGER NOT NULL DEFAULT 0;
+        ALTER TABLE order_items ADD COLUMN IF NOT EXISTS color_items JSONB NOT NULL DEFAULT '[]'::jsonb;
+        ALTER TABLE showroom_reservations ADD COLUMN IF NOT EXISTS color_items JSONB NOT NULL DEFAULT '[]'::jsonb;
 
         -- NULL identifies legacy/individual stock. Never restore today's kit recipe
         -- for an order or hold that was issued directly from pre-packed stock.
@@ -579,6 +584,21 @@ def initialize_storefront(cur):
         );
         CREATE INDEX IF NOT EXISTS idx_funnel_created_type ON store_funnel_events(created_at DESC, event_type);
         CREATE INDEX IF NOT EXISTS idx_funnel_session ON store_funnel_events(session_id, event_type);
+
+        CREATE TABLE IF NOT EXISTS payment_transactions (
+            id BIGSERIAL PRIMARY KEY,
+            provider TEXT NOT NULL DEFAULT 'sepay',
+            external_id TEXT NOT NULL,
+            order_id INTEGER REFERENCES orders(id) ON DELETE SET NULL,
+            order_code TEXT,
+            amount BIGINT NOT NULL DEFAULT 0,
+            content TEXT,
+            status TEXT NOT NULL DEFAULT 'ignored',
+            raw_payload JSONB,
+            created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+            UNIQUE (provider, external_id)
+        );
+        CREATE INDEX IF NOT EXISTS idx_payment_tx_order ON payment_transactions(order_id);
     """)
     if migrating_warranty:
         seed_warranties(cur)
@@ -591,6 +611,9 @@ def initialize_storefront(cur):
         WITH kits AS (
             SELECT recipe.key AS sku,
                    array_agg(part.id ORDER BY part.id) AS component_ids,
+                   jsonb_agg(jsonb_build_object(
+                       'product_id',part.id,'name',part.name,'colors',part.colors
+                   ) ORDER BY part.id) FILTER (WHERE part.colors <> '[]'::jsonb) AS color_parts,
                    jsonb_agg(jsonb_build_object(
                        'sku', part.sku, 'name', part.name,
                        'warranty_months', part.warranty_months, 'warranty_test_days', part.warranty_test_days
@@ -606,6 +629,7 @@ def initialize_storefront(cur):
                coalesce(k.available,p.stock) AS stock,k.component_ids,
                p.image,p.image_url,p.gallery_images,p.description,p.specs,p.use_cases,
                p.is_featured,p.rating_avg,p.review_count,p.created_at,p.brand,p.highlights,p.tags,p.video_id,
-               p.warranty_months,k.warranty_parts,p.warranty_test_days
+               p.warranty_months,k.warranty_parts,p.warranty_test_days,
+               p.colors,p.color_revision,k.color_parts,p.pending_color_stock
         FROM products p LEFT JOIN kits k ON p.category='combo-setup' AND k.sku=p.sku
     """, (json.dumps(recipes),))

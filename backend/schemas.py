@@ -65,7 +65,16 @@ class ResetPasswordRequest(BaseModel):
     new_password: str
 
 
+class ProductColor(BaseModel):
+    id: Optional[str] = Field(default=None, pattern=r"^[0-9a-f]{32}$")
+    name: str = Field(min_length=1, max_length=50)
+    stock: int = Field(strict=True, ge=0, le=2147483647)
+    images: List[str] = Field(min_length=1, max_length=3)
+
+
 class ProductPayload(BaseModel):
+    colors: Optional[List[ProductColor]] = None
+    color_revision: Optional[int] = Field(default=None, ge=0)
     name: str
     category: str
     price: int = Field(ge=0)
@@ -102,6 +111,7 @@ class ReviewCreateRequest(BaseModel):
 
 
 class OrderItemInput(BaseModel):
+    color_ids: Dict[int, str] = Field(default_factory=dict)
     product_id: int
     quantity: int = Field(gt=0)
     chat_event_id: Optional[str] = None

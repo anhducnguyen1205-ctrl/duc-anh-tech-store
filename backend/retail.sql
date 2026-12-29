@@ -11,9 +11,11 @@ CREATE TABLE IF NOT EXISTS receipt_lines (
     product_id INTEGER REFERENCES products ON DELETE SET NULL,
     product_name TEXT NOT NULL,
     quantity INTEGER NOT NULL CHECK(quantity>0),
-    cost INTEGER NOT NULL CHECK(cost>0),
-    UNIQUE(receipt_id,product_id)
+    cost INTEGER NOT NULL CHECK(cost>0)
 );
+ALTER TABLE receipt_lines ADD COLUMN IF NOT EXISTS color_id TEXT NOT NULL DEFAULT '';
+ALTER TABLE receipt_lines DROP CONSTRAINT IF EXISTS receipt_lines_receipt_id_product_id_key;
+CREATE UNIQUE INDEX IF NOT EXISTS receipt_line_color ON receipt_lines(receipt_id,product_id,color_id);
 CREATE INDEX IF NOT EXISTS receipt_lines_latest ON receipt_lines(product_id,receipt_id DESC);
 
 -- Preserve original single-item receipts, including deleted products.

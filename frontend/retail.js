@@ -19,7 +19,10 @@ window.installRetail = async (api, esc, money, date, notify, products, reload, a
   const day = new Intl.DateTimeFormat('sv-SE',{timeZone:'Asia/Ho_Chi_Minh'}).format(new Date());
   const ref = 'PN-'+day.replaceAll('-','')+'-'+crypto.getRandomValues(new Uint32Array(1))[0].toString(36).toUpperCase().padStart(6,'0');
   const label = p => (p.sku || 'SP-'+p.id)+' · '+p.name;
-  const receivable = list => Array.isArray(list) ? list.filter(p => !p.component_ids?.length) : [];
+  const receivable = list => Array.isArray(list) ? list.filter(p => !p.component_ids?.length)
+    .flatMap(p => p.colors?.length ? p.colors.map(c => ({
+      ...p, name:p.name+' · '+c.name, stock:c.stock, color_id:c.id,
+    })) : [p]) : [];
   let productList = receivable(products);
   const options = new Map(productList.map(p=>[label(p),p]));
   const metric = (symbol, title, key, hint) => `<div class="stock-metric">
@@ -68,8 +71,8 @@ window.installRetail = async (api, esc, money, date, notify, products, reload, a
     rows.forEach(line=>{
       const p = getProduct(line);
       const name = line.querySelector('.stock-name');
-      name.setCustomValidity(!p?'Chọn sản phẩm trong danh sách.':used.has(p.id)?'Sản phẩm đã có trong phiếu. Hãy sửa số lượng ở dòng trước.':'');
-      if(p) used.add(p.id);
+      name.setCustomValidity(!p?'Chọn sản phẩm trong danh sách.':used.has(label(p))?'Sản phẩm đã có trong phiếu. Hãy sửa số lượng ở dòng trước.':'');
+      if(p) used.add(label(p));
       const count=Number(line.querySelector('.stock-qty').value);
       const cost=Number(line.querySelector('.stock-cost').value);
       const hint=line.querySelector('.stock-balance');
@@ -120,7 +123,7 @@ window.installRetail = async (api, esc, money, date, notify, products, reload, a
     if(!form.reportValidity()) return;
     const data={
       ref:form.elements.ref.value.trim().toUpperCase(), supplier:form.elements.supplier.value.trim(),
-      items:lines().map(line=>({product_id:getProduct(line).id,quantity:Number(line.querySelector('.stock-qty').value),cost:Number(line.querySelector('.stock-cost').value)}))
+      items:lines().map(line=>({product_id:getProduct(line).id,color_id:getProduct(line).color_id,quantity:Number(line.querySelector('.stock-qty').value),cost:Number(line.querySelector('.stock-cost').value)}))
     };
     if(!data.ref || !data.supplier) return notify('Vui lòng nhập mã phiếu và nhà cung cấp.','error');
     const button=form.querySelector('[type=submit]');

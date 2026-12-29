@@ -4,6 +4,8 @@ from contextlib import closing
 from fastapi import APIRouter, Depends, HTTPException
 from pydantic import BaseModel, Field, model_validator
 
+from backend import colors
+
 
 def unit_costs(cur, product_ids, *, opening=False):
     from backend.seed import PRODUCTS_DATA
@@ -16,7 +18,7 @@ def unit_costs(cur, product_ids, *, opening=False):
         LEFT JOIN LATERAL (
             SELECT l.cost FROM receipt_lines l JOIN receipts r ON r.id=l.receipt_id
             WHERE l.product_id=p.id AND (NOT %s OR (r.actor=0 AND r.ref LIKE 'PN-DK-%%'))
-            ORDER BY l.receipt_id DESC LIMIT 1
+            ORDER BY l.receipt_id DESC,l.id DESC LIMIT 1
         ) latest ON true WHERE p.id=ANY(%s) OR p.sku=ANY(%s)""",
         (opening,list(product_ids),component_skus))
     rows = cur.fetchall()
@@ -29,6 +31,7 @@ def unit_costs(cur, product_ids, *, opening=False):
 
 
 class ReceiptLine(BaseModel):
+    color_id: str | None = None
     product_id: int = Field(gt=0)
     quantity: int = Field(gt=0, le=100000)
     cost: int = Field(gt=0, le=2000000000)
@@ -134,13 +137,13 @@ def router(db, current, invalidate):
         if not ref or not supplier:
             raise HTTPException(400, "Thiếu mã phiếu hoặc nhà cung cấp.")
         ids = sorted({item.product_id for item in data.items})
-        if len(ids) != len(data.items):
-            raise HTTPException(400, "Mỗi sản phẩm chỉ được ghi một dòng.")
+        if len({(item.product_id, item.color_id) for item in data.items}) != len(data.items):
+            raise HTTPException(400, "Mỗi sản phẩm và màu chỉ được ghi một dòng.")
         total = sum(item.quantity * item.cost for item in data.items)
         if total > 9007199254740991:
             raise HTTPException(400, "Tổng tiền quá lớn. Hãy tách phiếu.")
         with closing(db(user)) as conn, conn, conn.cursor() as cur:
-            cur.execute("SELECT id,name,stock FROM products WHERE id=ANY(%s) ORDER BY id FOR UPDATE", (ids,))
+            cur.execute("SELECT id,name,stock,colors FROM products WHERE id=ANY(%s) ORDER BY id FOR UPDATE", (ids,))
             products = {p["id"]: p for p in cur.fetchall()}
             if len(products) != len(ids):
                 raise HTTPException(409, "Sản phẩm không còn trong danh mục. Hãy kiểm tra lại phiếu.")
@@ -153,16 +156,20 @@ def router(db, current, invalidate):
             if not row:
                 raise HTTPException(409, "Mã phiếu đã dùng. Hãy kiểm tra lịch sử nhập kho.")
             stocks = {}
+            used = set()
             for item in data.items:
                 product = products[item.product_id]
-                if product["stock"] + item.quantity > 2147483647:
-                    raise HTTPException(400, "Số lượng vượt giới hạn tồn kho.")
-                cur.execute("""INSERT INTO receipt_lines(receipt_id,product_id,product_name,quantity,cost)
-                               VALUES(%s,%s,%s,%s,%s)""",
-                            (row["id"],item.product_id,product["name"],item.quantity,item.cost))
-                cur.execute("UPDATE products SET stock=stock+%s WHERE id=%s RETURNING stock",
-                            (item.quantity,item.product_id))
-                stocks[item.product_id] = cur.fetchone()["stock"]
+                color = colors.resolve(product, item.color_id)
+                cid = color["id"] if color else None
+                key = (product["id"], cid)
+                if key in used:
+                    raise HTTPException(400, "Mỗi sản phẩm và màu chỉ được ghi một dòng.")
+                used.add(key)
+                name = product["name"] + (" · " + color["name"] if color else "")
+                cur.execute("""INSERT INTO receipt_lines(receipt_id,product_id,product_name,quantity,cost,color_id)
+                               VALUES(%s,%s,%s,%s,%s,%s)""",
+                            (row["id"],item.product_id,name,item.quantity,item.cost,cid or ""))
+                stocks[item.product_id] = colors.change(cur, product, {cid: item.quantity})
         invalidate()
         return {"id":row["id"],"ref":ref,"total":total,"stocks":stocks,
                 "stock":stocks[ids[0]] if len(ids)==1 else None}

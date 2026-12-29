@@ -1,8 +1,10 @@
 """Order and showroom invariants. All inventory changes use the caller's transaction."""
-from collections import Counter
+from collections import Counter, defaultdict
 from datetime import datetime, timedelta, timezone
 
 from fastapi import HTTPException
+
+from backend import colors
 
 VN = timezone(timedelta(hours=7))
 ACTIVE = "Đang giữ 24h"
@@ -21,10 +23,13 @@ def check_transition(order, target):
         raise HTTPException(409, "Cần xác nhận đã nhận tiền VietQR trước khi giao hoặc hoàn tất.")
 
 
-def take_stock(cur, quantities, *, hold=False):
-    """Lock all affected rows in one order before reading fresh prices and quantities."""
-    ids = list(quantities)
-    cur.execute("""SELECT id, name, stock FROM products
+def take_stock(cur, lines, *, hold=False):
+    """Lock retail and kit products in one order. Each line is keyed by product and selections."""
+    totals = Counter()
+    for (pid, _), qty in lines.items():
+        totals[pid] += qty
+    ids = list(totals)
+    cur.execute("""SELECT id, name, stock, colors FROM products
         WHERE id=ANY(%s) OR id IN (
             SELECT unnest(component_ids) FROM shop_products WHERE id=ANY(%s)
         ) ORDER BY id FOR UPDATE""", (ids, ids))
@@ -32,36 +37,53 @@ def take_stock(cur, quantities, *, hold=False):
     cur.execute("""SELECT id,name,price,stock,component_ids,warranty_months,warranty_test_days,warranty_parts
                    FROM shop_products WHERE id=ANY(%s)""", (ids,))
     products = {row["id"]: row for row in cur.fetchall()}
-    required = Counter()
-    for pid, qty in quantities.items():
+    required = defaultdict(Counter)
+    result = {}
+    for key, qty in lines.items():
+        pid, entries = key
+        selected = dict(entries)
         row = products.get(pid)
         if not row:
             raise HTTPException(409 if hold else 404, "Sản phẩm không còn trong danh mục.")
-        if qty > row["stock"]:
+        if totals[pid] > row["stock"]:
             raise HTTPException(409 if hold else 400, f"'{row['name']}' chỉ còn {row['stock']} sản phẩm trong kho.")
+        snapshots = []
         for part in row["component_ids"] or [pid]:
-            required[part] += qty
-    for pid, qty in sorted(required.items()):
-        if pid not in locked:
-            raise HTTPException(409, "Thành phần combo vừa thay đổi. Vui lòng kiểm tra lại.")
-        if qty > locked[pid]["stock"]:
+            if part not in locked:
+                raise HTTPException(409, "Thành phần combo vừa thay đổi. Vui lòng kiểm tra lại.")
+            product = locked[part]
+            color = colors.resolve(product, selected.pop(part, None))
+            if color:
+                snapshots.append(dict(product_id=part, product_name=product["name"],
+                                      id=color["id"], name=color["name"], image=color["images"][0]))
+            required[part][color["id"] if color else None] -= qty
+        if selected:
+            raise HTTPException(409, "Lựa chọn màu không khớp sản phẩm.")
+        label = colors.label(pid, snapshots)
+        result[key] = dict(row, color_items=snapshots, display_name=row["name"] + (f" · {label}" if label else ""))
+    for pid, changes in sorted(required.items()):
+        if -sum(changes.values()) > locked[pid]["stock"]:
             raise HTTPException(409, f"Không đủ {locked[pid]['name']} cho cả combo và các món khác trong giỏ.")
-        cur.execute("UPDATE products SET stock=stock-%s WHERE id=%s", (qty, pid))
-    return products
+        colors.change(cur, locked[pid], changes)
+    return result
 
 
 def restore_stock(cur, rows):
-    quantities = Counter()
+    quantities = defaultdict(Counter)
     for row in rows:
+        selected = {c["product_id"]: c["id"] for c in row.get("color_items") or []}
         for pid in row["stock_parts"] or [row["product_id"]]:
             if pid is not None:
-                quantities[pid] += row.get("quantity", 1)
-    for pid, qty in sorted(quantities.items()):
-        cur.execute("UPDATE products SET stock=stock+%s WHERE id=%s", (qty, pid))
+                quantities[pid][selected.get(pid)] += row.get("quantity", 1)
+    if quantities:
+        cur.execute("SELECT id,name,stock,colors FROM products WHERE id=ANY(%s) ORDER BY id FOR UPDATE",
+                    (list(quantities),))
+        for product in cur.fetchall():
+            colors.change(cur, product, quantities[product["id"]])
 
 
 def order_lines(cur, ids):
-    cur.execute("SELECT product_id,quantity,stock_parts FROM order_items WHERE order_id=ANY(%s)", (ids,))
+    cur.execute("SELECT product_id,quantity,stock_parts,color_items FROM order_items WHERE order_id=ANY(%s)", (ids,))
     return cur.fetchall()
 
 
@@ -75,7 +97,7 @@ def release_order(cur, order):
     return_vouchers(cur, [order.get("voucher_code")])
 
 
-def reserve(cur, product_id, visit_date, slot):
+def reserve(cur, product_id, visit_date, slot, color_ids=None):
     now = datetime.now(VN)
     if visit_date:
         windows = {"08:00 – 12:00": (8, 12), "13:00 – 17:00": (13, 17), "17:00 – 21:00": (17, 21)}
@@ -85,7 +107,8 @@ def reserve(cur, product_id, visit_date, slot):
         day = datetime.strptime(visit_date, "%Y-%m-%d").replace(tzinfo=VN)
         if day.replace(hour=end) <= now or day.replace(hour=start) >= now + timedelta(hours=24):
             raise HTTPException(400, "Chọn khung giờ còn hiệu lực trong 24 giờ tới.")
-    return take_stock(cur, {product_id: 1}, hold=True)[product_id]
+    key = (product_id, tuple(sorted((color_ids or {}).items())))
+    return take_stock(cur, {key: 1}, hold=True)[key]
 
 
 def expire(get_db, invalidate):
@@ -94,7 +117,7 @@ def expire(get_db, invalidate):
         with conn, conn.cursor() as cur:
             cur.execute("""UPDATE showroom_reservations SET status='Hết hạn'
                 WHERE status='Đang giữ 24h' AND expires_at <= now()
-                RETURNING product_id,stock_parts""")
+                RETURNING product_id,stock_parts,color_items""")
             holds = cur.fetchall()
             cur.execute("""UPDATE orders SET status='cancelled'
                 WHERE delivery_method='pickup' AND status IN ('pending','confirmed')

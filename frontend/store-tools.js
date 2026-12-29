@@ -1,6 +1,6 @@
 // Keep personal lists separate on shared browsers, including guest sessions.
 // Logged-in users sync favorites ("likes") with PostgreSQL across devices.
-window.installStoreTools = function ({user, open, toast, auth, reloadOrders, money, escape}) {
+window.installStoreTools = function ({user, open, toast, auth, reloadOrders, money, escape, colorDropdowns}) {
   const key = name => "dat_" + name + "_" + (user()?.id ?? "guest");
   const readRaw = storageKey => {
     try {
@@ -126,6 +126,17 @@ window.installStoreTools = function ({user, open, toast, auth, reloadOrders, mon
   }
 
   let refreshId = 0;
+  const holdPicker = document.getElementById("holdProduct");
+  const holdBox = document.getElementById("holdColors");
+  const selectedHoldColors = () => Object.fromEntries(Array.from(
+    holdBox.querySelectorAll("select[data-color-part]"), el => [el.dataset.colorPart, el.value]
+  ).filter(([,id]) => id));
+  function holdColors(ids = {}) {
+    const product = catalog.find(p => String(p.id) === holdPicker.value);
+    holdBox.innerHTML = product ? colorDropdowns(product, ids) : "";
+  }
+  holdPicker.addEventListener("change", () => holdColors());
+
   async function refresh() {
     const requestId = ++refreshId;
     try {
@@ -139,6 +150,7 @@ window.installStoreTools = function ({user, open, toast, auth, reloadOrders, mon
       picker.replaceChildren(new Option("Chọn sản phẩm còn hàng", ""));
       for (const p of catalog.filter(p => p.stock > 0)) picker.add(new Option(p.name, p.id));
       picker.value = previous;
+      holdColors(selectedHoldColors());
       checkAlerts();
       draw();
       return true;
@@ -226,7 +238,7 @@ window.installStoreTools = function ({user, open, toast, auth, reloadOrders, mon
   refresh();
   syncFavoritesWithServer();
   return {
-    refresh,
+    refresh, holdColors, selectedHoldColors,
     detail(p, policyTitle) {
       if (!catalog.some(item => item.id === p.id)) catalog.push(p);
       save("recent", [p.id,...read("recent").filter(id => id !== p.id)].slice(0,12));
