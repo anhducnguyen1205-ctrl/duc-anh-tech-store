@@ -2,6 +2,7 @@
 
 Chạy thử bằng py -3 -X utf8 -m scripts.seed_product_colors
 Thêm --split-evenly để chia đều kho mẫu, kể cả bảng màu vừa nhập chưa chỉnh.
+Hoặc dùng --refresh-galleries để chỉ bổ sung ảnh cho các màu chưa đổi bộ ảnh.
 Thêm --apply để ghi. Không chạy tự động khi khởi động cửa hàng.
 """
 import argparse
@@ -17,7 +18,7 @@ from psycopg2.extras import Json
 from backend import colors
 from backend.catalog import parse_json_list
 from backend.database import get_db
-from backend.product_images import GALLERY_SLOTS, managed_image_path, managed_image_url
+from backend.product_images import GALLERY_SLOTS, available_image_url, managed_image_path, managed_image_url
 from backend.schemas import ProductPayload
 
 
@@ -68,7 +69,38 @@ def split_initial_stock(cur, product, rows):
     return True
 
 
-def seed(cur, *, split_evenly=False):
+def refresh_gallery(cur, product, rows):
+    """Extend matching original galleries, preserving manual edits, color IDs and stock."""
+    options = product["colors"]
+    if not options or any(row["Tên sản phẩm"] != product["name"] for row in rows):
+        return False
+    targets = {row["Màu sắc"]: row_images(row) for row in rows}
+    gallery = parse_json_list(product["gallery_images"])
+    changed = False
+    for index, option in enumerate(options):
+        target = targets.get(option["name"], [])
+        original = [url for url in target if "-gallery-" not in url]
+        if not original or target == original or option["images"] != original:
+            continue
+        if index == 0:
+            if (product["image"] != original[0] or product["image_url"] != original[0]
+                    or gallery != original[1:]):
+                continue
+            gallery = target[1:]
+        for url in target[len(original):]:
+            if not url.startswith(f"images/products/{product['sku']}-gallery-") or not available_image_url(url):
+                raise ValueError(f"Ảnh không hợp lệ cho {product['sku']}.")
+        option["images"] = target
+        changed = True
+    if changed:
+        cur.execute("""UPDATE products SET colors=%s, color_revision=color_revision+1, gallery_images=%s
+                       WHERE id=%s RETURNING stock""", (Json(options), json.dumps(gallery), product["id"]))
+        if cur.fetchone()["stock"] != product["stock"]:
+            raise ValueError(f"Sai tổng tồn của {product['sku']}.")
+    return changed
+
+
+def seed(cur, *, split_evenly=False, refresh_galleries=False):
     groups = read_table()
     cur.execute("SELECT id FROM products WHERE sku=ANY(%s) ORDER BY id FOR UPDATE", (list(groups),))
     cur.execute("""SELECT id, sku, name, category, price, stock, component_ids, image, image_url,
@@ -81,6 +113,9 @@ def seed(cur, *, split_evenly=False):
     for p in products:
         sku = p["sku"]
         rows = groups[sku]
+        if refresh_galleries:
+            count += int(refresh_gallery(cur, p, rows))
+            continue
         # An empty list with an advanced revision can mean the shop removed its colors.
         if p["colors"] or p["color_revision"] or p["pending_color_stock"]:
             if split_evenly and split_initial_stock(cur, p, rows):
@@ -119,11 +154,13 @@ def seed(cur, *, split_evenly=False):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--apply", action="store_true", help="Ghi vào cơ sở dữ liệu của cửa hàng")
-    parser.add_argument("--split-evenly", action="store_true", help="Chia đều tồn ban đầu cho từng màu theo thứ tự trong bảng")
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--split-evenly", action="store_true", help="Chia đều tồn ban đầu cho từng màu theo thứ tự trong bảng")
+    mode.add_argument("--refresh-galleries", action="store_true", help="Chỉ bổ sung ảnh, giữ nguyên tồn từng màu")
     args = parser.parse_args()
     with closing(get_db()) as conn:
         with conn.cursor() as cur:
-            updated = seed(cur, split_evenly=args.split_evenly)
+            updated = seed(cur, split_evenly=args.split_evenly, refresh_galleries=args.refresh_galleries)
         if args.apply:
             conn.commit()
             if updated:

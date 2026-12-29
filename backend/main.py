@@ -513,7 +513,7 @@ def attach_order_items(cur, orders: List[Dict[str, Any]]) -> List[Dict[str, Any]
         """
         SELECT oi.id, oi.order_id, oi.product_id,
                COALESCE(NULLIF(p.name, ''), NULLIF(oi.product_name, ''), 'Sản phẩm') AS product_name,
-               oi.price, oi.quantity, oi.warranty_snapshot, oi.color_items,
+               oi.price, oi.quantity, oi.returned_quantity, oi.warranty_snapshot, oi.color_items,
                COALESCE(p.image, '') AS product_image,
                p.warranty_months AS product_warranty_months,
                p.specs AS product_specs,
@@ -546,10 +546,14 @@ def attach_order_items(cur, orders: List[Dict[str, Any]]) -> List[Dict[str, Any]
             warranty_snapshot=snap,
             description=prod_desc,
         )
+        if parent_order.get("refunded") or item["returned_quantity"] == item["quantity"]:
+            item["warranty"].update(status="void",label="Đã hoàn tiền",remaining_days=None)
         items_map.setdefault(item["order_id"], []).append(item)
 
     for order in result:
         order["total_amount"] = int(order.get("total_amount") or 0)
+        if order.get("refunded"):
+            order["refunded_amount"] = order["total_amount"]
         order["items"] = items_map.get(order["id"], [])
         order["fast_label"] = delivery.fast_order_label(order.get("shipping_type"), order.get("delivery_by"))
         if (order.get("payment_method") == "vietqr" and order.get("order_code")
@@ -1992,15 +1996,14 @@ def create_order(
             if not cur.fetchone():
                 raise HTTPException(status_code=400, detail="Mã giảm giá đã hết lượt sử dụng.")
 
-        costs = retail.unit_costs(cur, {pid for pid, _ in merged_qty})
-        for v_item in verified_items:
+        for v_item, unit_cost in zip(verified_items, retail.order_costs(cur, verified_items), strict=True):
             cur.execute(
                 """
                 INSERT INTO order_items (order_id, product_id, product_name, price, quantity, estimated_unit_cost, stock_parts, warranty_snapshot, color_items)
                 VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s)
                 """,
                 (order_id, v_item["product_id"], v_item["base_name"], v_item["price"], v_item["quantity"],
-                 costs[v_item["product_id"]], v_item["stock_parts"], v_item["warranty"], Json(v_item["color_items"])),
+                 unit_cost, v_item["stock_parts"], v_item["warranty"], Json(v_item["color_items"])),
             )
 
         chat_analytics.link_order(cur, order_id, payload.items)
@@ -2144,6 +2147,15 @@ def require_user_for_track(
         raise HTTPException(status_code=401, detail="Vui lòng đăng nhập để tra cứu đơn hàng")
 
 
+_LATEST_SERVICE = """
+    LEFT JOIN LATERAL (
+        SELECT status AS service_status, kind AS service_kind, refund_info AS service_refund_info,
+               resolution_note AS service_resolution_note, items AS service_items, refund_amount AS service_amount
+        FROM service_requests WHERE order_id=orders.id ORDER BY id DESC LIMIT 1
+    ) sr ON true
+"""
+
+
 @app.get("/api/orders/track")
 def track_orders(
     query: str = Query(..., min_length=2),
@@ -2161,17 +2173,13 @@ def track_orders(
     try:
         if is_admin:
             cur.execute(
-                """
+                f"""
                 SELECT id, order_code, user_id, customer_name, customer_phone, customer_email,
                        delivery_method, shipping_type, shipping_address, payment_method,
                        COALESCE(payment_status, 'unpaid') AS payment_status,
                        voucher_code, COALESCE(discount_amount, 0) AS discount_amount,
-                       total_amount, status, note, created_at, refunded, delivery_by, pickup_expires_at,
-                       (SELECT status FROM service_requests WHERE order_id=orders.id ORDER BY id DESC LIMIT 1) AS service_status,
-                       (SELECT kind FROM service_requests WHERE order_id=orders.id ORDER BY id DESC LIMIT 1) AS service_kind,
-                       (SELECT refund_info FROM service_requests WHERE order_id=orders.id ORDER BY id DESC LIMIT 1) AS service_refund_info,
-                       (SELECT resolution_note FROM service_requests WHERE order_id=orders.id ORDER BY id DESC LIMIT 1) AS service_resolution_note
-                FROM orders
+                       total_amount, status, note, created_at, refunded, delivery_by, pickup_expires_at, refunded_amount, sr.*
+                FROM orders {_LATEST_SERVICE}
                 WHERE UPPER(order_code) = UPPER(%s)
                    OR order_code ILIKE %s
                    OR customer_phone = %s
@@ -2185,17 +2193,13 @@ def track_orders(
             )
         else:
             cur.execute(
-                """
+                f"""
                 SELECT id, order_code, user_id, customer_name, customer_phone, customer_email,
                        delivery_method, shipping_type, shipping_address, payment_method,
                        COALESCE(payment_status, 'unpaid') AS payment_status,
                        voucher_code, COALESCE(discount_amount, 0) AS discount_amount,
-                       total_amount, status, note, created_at, refunded, delivery_by, pickup_expires_at,
-                       (SELECT status FROM service_requests WHERE order_id=orders.id ORDER BY id DESC LIMIT 1) AS service_status,
-                       (SELECT kind FROM service_requests WHERE order_id=orders.id ORDER BY id DESC LIMIT 1) AS service_kind,
-                       (SELECT refund_info FROM service_requests WHERE order_id=orders.id ORDER BY id DESC LIMIT 1) AS service_refund_info,
-                       (SELECT resolution_note FROM service_requests WHERE order_id=orders.id ORDER BY id DESC LIMIT 1) AS service_resolution_note
-                FROM orders
+                       total_amount, status, note, created_at, refunded, delivery_by, pickup_expires_at, refunded_amount, sr.*
+                FROM orders {_LATEST_SERVICE}
                 WHERE user_id = %s
                   AND (
                       UPPER(order_code) = UPPER(%s)
@@ -2222,17 +2226,13 @@ def get_my_orders(current_user: Dict[str, Any] = Depends(get_current_user)):
     cur = conn.cursor()
     try:
         cur.execute(
-            """
+            f"""
             SELECT id, order_code, user_id, customer_name, customer_phone, customer_email,
                    delivery_method, shipping_type, shipping_address, payment_method,
                    COALESCE(payment_status, 'unpaid') AS payment_status,
                    voucher_code, COALESCE(discount_amount, 0) AS discount_amount,
-                   total_amount, status, note, created_at, refunded, delivery_by, pickup_expires_at,
-                   (SELECT status FROM service_requests WHERE order_id=orders.id ORDER BY id DESC LIMIT 1) AS service_status,
-                   (SELECT kind FROM service_requests WHERE order_id=orders.id ORDER BY id DESC LIMIT 1) AS service_kind,
-                   (SELECT refund_info FROM service_requests WHERE order_id=orders.id ORDER BY id DESC LIMIT 1) AS service_refund_info,
-                   (SELECT resolution_note FROM service_requests WHERE order_id=orders.id ORDER BY id DESC LIMIT 1) AS service_resolution_note
-            FROM orders
+                   total_amount, status, note, created_at, refunded, delivery_by, pickup_expires_at, refunded_amount, sr.*
+            FROM orders {_LATEST_SERVICE}
             WHERE user_id = %s OR (id = %s AND guest_checkout AND user_id IS NULL)
             ORDER BY created_at DESC, id DESC
             """,
@@ -2434,12 +2434,13 @@ def admin_get_orders(
                    COALESCE(o.payment_status, 'unpaid') AS payment_status,
                    o.voucher_code, COALESCE(o.discount_amount, 0) AS discount_amount,
                    o.total_amount, o.status, o.note, o.created_at, o.refunded, o.delivery_by, o.pickup_expires_at,
+                   o.refunded_amount, sr.items AS service_items, sr.refund_amount AS service_amount,
                    sr.id AS service_id, sr.status AS service_status, sr.kind AS service_kind,
                    sr.reason AS service_reason, sr.refund_info AS service_refund_info,
                    sr.resolution_note AS service_resolution_note, sr.created_at AS service_created_at
             FROM orders o
             LEFT JOIN LATERAL (
-                SELECT id, status, kind, reason, refund_info, resolution_note, created_at FROM service_requests
+                SELECT id, status, kind, reason, refund_info, resolution_note, created_at, items, refund_amount FROM service_requests
                 WHERE order_id = o.id ORDER BY id DESC LIMIT 1
             ) sr ON true
             {where_sql.replace("delivery_method", "o.delivery_method").replace("status", "o.status")}
@@ -2790,8 +2791,8 @@ def admin_dashboard(
         cur.execute(
             """
             SELECT
-                COALESCE(SUM(total_amount) FILTER (WHERE COALESCE(status, '') NOT IN ('Đã hủy', 'cancelled') AND NOT refunded AND (payment_status='paid' OR (payment_method='cod' AND status='completed'))), 0) AS total_revenue,
-                COALESCE(SUM(total_amount) FILTER (WHERE COALESCE(status, '') NOT IN ('Đã hủy', 'cancelled') AND NOT refunded AND NOT (payment_status='paid' OR (payment_method='cod' AND status='completed'))),0) AS pending_revenue,
+                COALESCE(SUM(total_amount-refunded_amount) FILTER (WHERE COALESCE(status, '') NOT IN ('Đã hủy', 'cancelled') AND NOT refunded AND (payment_status='paid' OR (payment_method='cod' AND status='completed'))), 0) AS total_revenue,
+                COALESCE(SUM(total_amount-refunded_amount) FILTER (WHERE COALESCE(status, '') NOT IN ('Đã hủy', 'cancelled') AND NOT refunded AND NOT (payment_status='paid' OR (payment_method='cod' AND status='completed'))),0) AS pending_revenue,
                 COUNT(*) AS total_orders,
                 COUNT(*) FILTER (WHERE COALESCE(status, '') NOT IN ('Đã hủy', 'cancelled') AND NOT refunded AND (payment_status='paid' OR (payment_method='cod' AND status='completed'))) AS revenue_order_count,
                 COUNT(*) FILTER (WHERE delivery_method = 'delivery') AS delivery_orders,
@@ -2802,22 +2803,18 @@ def admin_dashboard(
         )
         order_kpi = cur.fetchone()
 
-        # 2. KPI sản phẩm sắp hết hàng (stock < 5)
+        # 2. Đếm mỗi mã cần nhập một lần, kể cả khi nhiều màu cùng sắp hết.
         cur.execute(
             """
             SELECT
                 COUNT(*) AS total_products,
-                COUNT(*) FILTER (WHERE stock < 5) AS low_stock_count,
                 COUNT(*) FILTER (WHERE is_featured = TRUE) AS featured_count
             FROM shop_products
             """
         )
         prod_kpi = cur.fetchone()
 
-        cur.execute(
-            "SELECT id, name, category, stock, price FROM shop_products WHERE stock < 5 ORDER BY stock ASC, id ASC"
-        )
-        low_stock_products = [dict(r) for r in cur.fetchall()]
+        low_stock_products = retail.low_stock_products(cur)
 
         # Bổ sung từ kho có tồn thấp nhất nếu chưa có đủ 5 sản phẩm phát sinh doanh số.
         cur.execute(
@@ -2825,8 +2822,8 @@ def admin_dashboard(
             WITH product_sales AS (
                 SELECT oi.product_id,
                        CASE WHEN oi.product_id IS NULL THEN oi.product_name END AS historical_name,
-                       SUM(oi.quantity) AS units_sold,
-                       SUM(oi.price::bigint * oi.quantity)::bigint AS revenue
+                       SUM(oi.quantity-oi.returned_quantity) AS units_sold,
+                       SUM(oi.price::bigint * (oi.quantity-oi.returned_quantity))::bigint AS revenue
                 FROM order_items oi
                 JOIN orders o ON o.id = oi.order_id
                 WHERE COALESCE(o.status, '') NOT IN ('Đã hủy', 'cancelled') AND NOT o.refunded AND (o.payment_status='paid' OR (o.payment_method='cod' AND o.status='completed'))
@@ -2877,7 +2874,7 @@ def admin_dashboard(
                     FLOOR(
                         EXTRACT(HOUR FROM ((created_at AT TIME ZONE current_setting('TIMEZONE')) AT TIME ZONE 'Asia/Ho_Chi_Minh')) / 2
                     )::int AS bucket_slot,
-                    COALESCE(SUM(total_amount), 0) AS revenue,
+                    COALESCE(SUM(total_amount-refunded_amount), 0) AS revenue,
                     COUNT(*) AS order_count
                 FROM orders
                 WHERE COALESCE(status, '') NOT IN ('Đã hủy', 'cancelled') AND NOT refunded AND (payment_status='paid' OR (payment_method='cod' AND status='completed'))
@@ -2914,7 +2911,7 @@ def admin_dashboard(
                 """
                 SELECT
                     DATE(created_at) AS bucket_date,
-                    COALESCE(SUM(total_amount), 0) AS revenue,
+                    COALESCE(SUM(total_amount-refunded_amount), 0) AS revenue,
                     COUNT(*) AS order_count
                 FROM orders
                 WHERE COALESCE(status, '') NOT IN ('Đã hủy', 'cancelled') AND NOT refunded AND (payment_status='paid' OR (payment_method='cod' AND status='completed'))
@@ -2962,7 +2959,7 @@ def admin_dashboard(
                 """
                 SELECT
                     TO_CHAR(DATE_TRUNC('month', created_at), 'YYYY-MM') AS bucket_month,
-                    COALESCE(SUM(total_amount), 0) AS revenue,
+                    COALESCE(SUM(total_amount-refunded_amount), 0) AS revenue,
                     COUNT(*) AS order_count
                 FROM orders
                 WHERE COALESCE(status, '') NOT IN ('Đã hủy', 'cancelled') AND NOT refunded AND (payment_status='paid' OR (payment_method='cod' AND status='completed'))
@@ -2999,8 +2996,8 @@ def admin_dashboard(
                 """
                 SELECT
                     COALESCE(p.category, 'phu-kien-setup') AS category,
-                    COALESCE(SUM(oi.price * oi.quantity), 0) AS revenue,
-                    COALESCE(SUM(oi.quantity), 0) AS units_sold
+                    COALESCE(SUM(oi.price::bigint * (oi.quantity-oi.returned_quantity)), 0) AS revenue,
+                    COALESCE(SUM(oi.quantity-oi.returned_quantity), 0) AS units_sold
                 FROM order_items oi
                 JOIN orders o ON o.id = oi.order_id
                 LEFT JOIN products p ON p.id = oi.product_id
@@ -3015,8 +3012,8 @@ def admin_dashboard(
                 """
                 SELECT
                     COALESCE(p.category, 'phu-kien-setup') AS category,
-                    COALESCE(SUM(oi.price * oi.quantity), 0) AS revenue,
-                    COALESCE(SUM(oi.quantity), 0) AS units_sold
+                    COALESCE(SUM(oi.price::bigint * (oi.quantity-oi.returned_quantity)), 0) AS revenue,
+                    COALESCE(SUM(oi.quantity-oi.returned_quantity), 0) AS units_sold
                 FROM order_items oi
                 JOIN orders o ON o.id = oi.order_id
                 LEFT JOIN products p ON p.id = oi.product_id
@@ -3059,7 +3056,8 @@ def admin_dashboard(
                 "delivery_orders": int(order_kpi["delivery_orders"]),
                 "pickup_orders": int(order_kpi["pickup_orders"]),
                 "pending_orders": int(order_kpi["pending_orders"]),
-                "low_stock_count": int(prod_kpi["low_stock_count"]),
+                "low_stock_count": len(low_stock_products),
+                "low_stock_color_count": sum(len(p["low_stock_colors"]) for p in low_stock_products),
                 "total_products": int(prod_kpi["total_products"]),
                 "featured_count": int(prod_kpi["featured_count"]),
                 "total_customers": int(user_kpi["total_customers"]),
@@ -3106,21 +3104,21 @@ def admin_revenue_report(
         cur.execute(
             f"""
             SELECT
-                COALESCE(SUM(o.total_amount), 0) AS total_revenue,
+                COALESCE(SUM(o.total_amount-o.refunded_amount), 0) AS total_revenue,
                 COUNT(*) AS order_count,
-                COALESCE(SUM(o.total_amount) FILTER (
+                COALESCE(SUM(o.total_amount-o.refunded_amount) FILTER (
                     WHERE COALESCE(o.payment_status, 'unpaid') = 'paid' OR (o.status='completed' AND o.payment_method='cod')
                 ), 0) AS paid_revenue,
-                COALESCE(SUM(o.total_amount) FILTER (
+                COALESCE(SUM(o.total_amount-o.refunded_amount) FILTER (
                     WHERE COALESCE(o.payment_status, 'unpaid') <> 'paid' AND NOT (o.status='completed' AND o.payment_method='cod')
                 ), 0) AS pending_revenue,
-                COALESCE(SUM(o.total_amount) FILTER (WHERE o.payment_method = 'vietqr'), 0) AS vietqr_revenue,
+                COALESCE(SUM(o.total_amount-o.refunded_amount) FILTER (WHERE o.payment_method = 'vietqr'), 0) AS vietqr_revenue,
                 COUNT(*) FILTER (WHERE o.payment_method = 'vietqr') AS vietqr_count,
-                COALESCE(SUM(o.total_amount) FILTER (WHERE o.payment_method IS DISTINCT FROM 'vietqr'), 0) AS cod_revenue,
+                COALESCE(SUM(o.total_amount-o.refunded_amount) FILTER (WHERE o.payment_method IS DISTINCT FROM 'vietqr'), 0) AS cod_revenue,
                 COUNT(*) FILTER (WHERE o.payment_method IS DISTINCT FROM 'vietqr') AS cod_count,
-                COALESCE(SUM(o.total_amount) FILTER (WHERE COALESCE(o.delivery_method, 'delivery') = 'delivery'), 0) AS delivery_revenue,
+                COALESCE(SUM(o.total_amount-o.refunded_amount) FILTER (WHERE COALESCE(o.delivery_method, 'delivery') = 'delivery'), 0) AS delivery_revenue,
                 COUNT(*) FILTER (WHERE COALESCE(o.delivery_method, 'delivery') = 'delivery') AS delivery_count,
-                COALESCE(SUM(o.total_amount) FILTER (WHERE o.delivery_method = 'pickup'), 0) AS pickup_revenue,
+                COALESCE(SUM(o.total_amount-o.refunded_amount) FILTER (WHERE o.delivery_method = 'pickup'), 0) AS pickup_revenue,
                 COUNT(*) FILTER (WHERE o.delivery_method = 'pickup') AS pickup_count
             FROM orders o
             {where_sql}
@@ -3138,12 +3136,12 @@ def admin_revenue_report(
             SELECT
                 oi.product_id,
                 COALESCE(NULLIF(oi.product_name, ''), p.name, 'Sản phẩm') AS product_name,
-                COALESCE(SUM(oi.quantity), 0) AS units_sold,
-                COALESCE(SUM(oi.price::bigint * oi.quantity), 0) AS revenue
+                COALESCE(SUM(oi.quantity-oi.returned_quantity), 0) AS units_sold,
+                COALESCE(SUM(oi.price::bigint * (oi.quantity-oi.returned_quantity)), 0) AS revenue
             FROM order_items oi
             JOIN orders o ON o.id = oi.order_id
             LEFT JOIN products p ON p.id = oi.product_id
-            {where_sql}
+            {where_sql} AND oi.quantity > oi.returned_quantity
             GROUP BY oi.product_id, COALESCE(NULLIF(oi.product_name, ''), p.name, 'Sản phẩm')
             ORDER BY revenue DESC, units_sold DESC
             LIMIT 5
@@ -3173,7 +3171,7 @@ def admin_revenue_report(
                 o.payment_method,
                 COALESCE(o.payment_status, 'unpaid') AS payment_status,
                 o.status,
-                o.total_amount
+                o.total_amount-o.refunded_amount AS total_amount
             FROM orders o
             {where_sql}
             ORDER BY o.created_at DESC NULLS LAST, o.id DESC
@@ -3271,7 +3269,7 @@ def admin_get_users(
                 u.role,
                 u.created_at,
                 COUNT(o.id)::INTEGER AS order_count,
-                COALESCE(SUM(o.total_amount) FILTER (WHERE o.status <> 'cancelled' AND NOT o.refunded AND (o.payment_status='paid' OR (o.status='completed' AND o.payment_method='cod'))), 0)::INTEGER AS total_spent
+                COALESCE(SUM(o.total_amount-o.refunded_amount) FILTER (WHERE o.status <> 'cancelled' AND NOT o.refunded AND (o.payment_status='paid' OR (o.status='completed' AND o.payment_method='cod'))), 0)::INTEGER AS total_spent
             FROM users u
             LEFT JOIN orders o ON o.user_id = u.id
             {where_sql}
@@ -3895,7 +3893,7 @@ def ai_compare_products(payload: CompareRequest):
         '- "difference": Một hoặc hai câu mô tả khác biệt kỹ thuật đáng kể. Bỏ trống nếu bảng khác biệt rỗng. '
         'Hệ thống tự thêm chênh lệch giá, đừng lặp lại số tiền tại đây.\n'
         '- "recommendations": Một mục cho mỗi sản phẩm, dạng {"product_id": số ID, '
-        '"reasons": ["lý do thực tế"]}. Tối đa 3 lý do, dùng mảng rỗng nếu không có lý do riêng cho sản phẩm.\n'
+        '"reasons": ["lý do thực tế"]}. Nêu 1 đến 3 lý do dựa trên thông số, giá và tồn kho của từng mẫu.\n'
         '- "purchase_tip": Nếu giá khác nhau, gọi tên sản phẩm còn hàng rẻ nhất cho người ưu tiên ngân sách. '
         'Chỉ nêu tên sản phẩm đắt hơn khi giải thích được trải nghiệm cụ thể đáng trả thêm. Với cùng giá, '
         'chọn theo khác biệt đã xác nhận. Sản phẩm hết hàng chỉ dành cho khách có thể chờ.\n'
@@ -4104,6 +4102,53 @@ def _local_chat_product_reply(product: Dict[str, Any]) -> Dict[str, Any]:
     }
 
 
+def catalog_answer(products, message, *, compare=True):
+    """Bind explicit SKU comparisons and multi-item ceilings to actual catalog rows."""
+    def cards(picks, text):
+        ids, rows = _build_recommended_products([p["id"] for p in picks], {p["id"]:p for p in picks})
+        if len(rows) != len(picks):
+            text, ids, rows = "Tồn kho hoặc giá vừa thay đổi. Bạn thử lại giúp mình nhé.", [], []
+        return dict(source="rules",reply=text,recommended_product_ids=ids,recommended_products=rows,
+                    show_human_support=False)
+
+    text = advice.plain(message)
+    codes = list(dict.fromkeys("DAT-"+n.zfill(2) for n in re.findall(r"\bdat[- ]?(\d{1,6})\b",text)))
+    if compare and len(codes)>=2 and re.search(r"\b(so sanh|vs|khac nhau|chon|hon)\b",text):
+        indexed = {p["sku"].upper():p for p in products}
+        if len(codes)>3:
+            return cards([], "Bạn chọn tối đa 3 mã để mình so sánh nhé.")
+        missing = [code for code in codes if code not in indexed]
+        if missing:
+            return cards([], "Mình chưa tìm thấy " + ", ".join(missing) + " trong danh mục.")
+        picks = [indexed[code] for code in codes]
+        groups = {get_product_compare_group(p)["key"] for p in picks}
+        if len(groups)>1:
+            return cards([], "Bạn chọn các sản phẩm cùng loại để so sánh thông số nhé.")
+        rows = _build_compare_rows(picks,groups.pop())
+        facts = sorted(_compare_differences(rows),key=lambda row: row["key"]!="connection")
+        lines = []
+        for i,p in enumerate(picks):
+            connection = next((r["cells"][i]["value"] for r in rows if r["key"]=="connection"),None)
+            detail = next((r["values"][i] for r in facts if r["values"][i]),p["short_specs"])
+            if connection and "ket noi" in text:
+                detail = "Kết nối " + connection
+            status = "" if p["stock"]>0 else " · Hết hàng"
+            lines.append(f"- **{p['sku']} · {p['name']}** — {_compare_price(p['price'])} · {detail}{status}")
+        named = [dict(p,compare_name=p["sku"]) for p in picks]
+        lines.append(_compare_price_summary(named))
+        return cards([p for p in picks if p["stock"]>0], "\n".join(lines))
+
+    _,ceiling = advice.budget_limits(message)
+    selected = advice.bundle(products,message,ceiling,get_product_compare_group)
+    if selected is None:
+        return None
+    if not selected:
+        return cards([], "Không có đủ các món sẵn hàng trong tổng ngân sách này. Bạn muốn nới ngân sách hay đổi yêu cầu?")
+    total = sum(p["price"] for p in selected)
+    parts = [f"- **{p['name']}** — {_compare_price(p['price'])}" for p in selected]
+    return cards(selected,"\n".join(parts)+f"\n\n**Tổng tiền hàng {_compare_price(total)}** trước phí giao hàng.")
+
+
 def smart_local_fallback(
     user_message: str, db=None, focused_product: Optional[Dict[str, Any]] = None,
     compared_products: Optional[List[Dict[str, Any]]] = None,
@@ -4153,6 +4198,9 @@ def smart_local_fallback(
         if own_conn:
             conn.close()
 
+    exact = catalog_answer(products,user_message)
+    if exact is not None:
+        return exact
     focused_product = _find_named_chat_product(products, user_message)
     if focused_product is not None:
         return dict(_local_chat_product_reply(focused_product), source="fallback")
@@ -4583,6 +4631,18 @@ def _answer_chat(payload, started):
             raise HTTPException(status_code=400, detail="Chỉ hỗ trợ so sánh các sản phẩm cùng loại.")
     elif product_id is None:
         all_products, db_ms = get_cached_products(fresh=True)
+        exact = catalog_answer(all_products,user_message)
+        if (exact is None and payload.history and not advice.extract_kinds(user_message)
+                and advice.budget_limits(user_message)[0] is not None):
+            exact = catalog_answer(all_products,advice.merge_history_question(user_message,payload.history),compare=False)
+        if exact is not None:
+            if not payload.stream:
+                return exact
+            events = [
+                json.dumps({"type":"delta","text":exact["reply"]},ensure_ascii=False)+"\n",
+                json.dumps({"type":"done",**exact},ensure_ascii=False)+"\n",
+            ]
+            return StreamingResponse(operations.measured_stream(get_db,events,started),media_type="application/x-ndjson")
         named_product = _find_named_chat_product(all_products, user_message)
         if named_product is not None:
             product_id = named_product["id"]

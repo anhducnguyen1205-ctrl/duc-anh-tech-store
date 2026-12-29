@@ -172,6 +172,24 @@ window.installStoreTools = function ({user, open, toast, auth, reloadOrders, mon
     draw();
   });
 
+  function updateReturnAmount(form, target) {
+    const fields=form.querySelector(".return-items");
+    const inputs=Array.from(fields.querySelectorAll("[data-return-id]"));
+    const all=fields.querySelector("[data-return-all]");
+    if (target===all) inputs.forEach(i=>i.value=all.checked?i.max:"0");
+    all.checked=inputs.every(i=>i.value===i.max);
+    const {gross,returned,total,discount,paid}=fields.dataset;
+    const selected=inputs.reduce((sum,i)=>sum+Number(i.dataset.price)*Number(i.value),0);
+    const goods=Math.min(Number(total),Math.max(0,gross-discount));
+    const valid=inputs.every(i=>i.validity.valid) && inputs.some(i=>Number(i.value)>0);
+    const amount=valid ? (all.checked ? Number(total) :
+      Number(BigInt(goods)*BigInt(Number(returned)+selected)/BigInt(Math.max(1,gross))))-paid : 0;
+    form.querySelector(".refund-estimate").textContent=valid ? "Dự kiến hoàn "+money(amount) : "Chọn số lượng để xem tiền hoàn";
+  }
+  document.addEventListener("input",e=>{
+    if (e.target.matches("[data-return-id]")) updateReturnAmount(e.target.form,e.target);
+  });
+
   document.addEventListener("change", e => {
     const form = e.target.closest("[data-service]");
     if (!form) return;
@@ -179,6 +197,7 @@ window.installStoreTools = function ({user, open, toast, auth, reloadOrders, mon
     if (!refundBox) return;
     const isRefund = form.elements.kind?.value === "refund";
     refundBox.hidden = !isRefund;
+    updateReturnAmount(form,e.target);
     const acctInput = form.elements.refund_account;
     const isBank = form.elements.refund_method?.value === "bank";
     if (acctInput) {
@@ -193,7 +212,11 @@ window.installStoreTools = function ({user, open, toast, auth, reloadOrders, mon
     e.preventDefault();
     const submit = form.querySelector("button");
     const fd = Object.fromEntries(new FormData(form));
-    const payload = { kind: fd.kind, reason: fd.reason };
+    const items = Array.from(form.querySelectorAll("[data-return-id]"), input => ({
+      order_item_id:Number(input.dataset.returnId), quantity:Number(input.value)
+    })).filter(item=>item.quantity>0);
+    if (!items.length) return toast("Hãy nhập số lượng của ít nhất một món cần đổi hoặc trả.", "error");
+    const payload = { kind: fd.kind, reason: fd.reason, items };
     if (fd.kind === "refund") {
       if (fd.refund_method === "store") {
         payload.refund_info = "Nhận tiền mặt tại Cửa hàng Thủ Đức";
@@ -251,6 +274,7 @@ window.installStoreTools = function ({user, open, toast, auth, reloadOrders, mon
     service(ord) {
       if (ord.status !== "completed") return "";
       const statuses = {pending:"Đang xử lý", rejected:"Từ chối", resolved:"Đã xử lý"};
+      let previous = "";
       if (ord.service_status) {
         const head = (ord.service_kind === "refund" ? "Hoàn tiền · " : "Đổi trả · ") + escape(ord.refunded ? "Đã hoàn tiền" : statuses[ord.service_status]);
         const refundLine = ord.service_refund_info
@@ -258,12 +282,30 @@ window.installStoreTools = function ({user, open, toast, auth, reloadOrders, mon
         const rejectLine = ord.service_status === "rejected"
           ? '<br><small>Lý do: ' + escape(ord.service_resolution_note || "Chưa đạt điều kiện đổi trả") + '. Cần hỗ trợ thêm vui lòng liên hệ Zalo/Hotline 0385 133 564.</small>'
           : "";
-        return "<p>" + head + refundLine + rejectLine + "</p>";
+        const chosen = (ord.service_items || []).map(i=>escape(i.name)+" × "+Number(i.quantity)).join("<br>");
+        previous = "<p>" + head + (ord.service_amount!=null ? " · "+money(ord.service_amount) : "")
+          + (chosen?"<br>"+chosen:"") + refundLine + rejectLine + "</p>";
+        if (ord.service_status==="pending" || ord.refunded) return previous;
       }
-      return '<details><summary>Yêu cầu đổi hàng hoặc hoàn tiền</summary><form class="shop-tools" data-service="'+Number(ord.id)+'">' +
-        '<select name="kind" aria-label="Hình thức hỗ trợ"><option value="exchange">Đổi hàng</option><option value="refund">Hoàn toàn bộ đơn</option></select>' +
+      const available=(ord.items||[]).filter(i=>i.id && i.quantity>(i.returned_quantity||0));
+      if (!available.length || ord.refunded) return previous;
+      const choices=available.map(i=>{
+        const max=i.quantity-(i.returned_quantity||0);
+        return `<label><span>${escape(i.product_name)}<small>${money(i.price)} × ${max} có thể trả</small></span>
+          <input aria-label="Số lượng trả ${escape(i.product_name)}" type="number" inputmode="numeric"
+           min="0" max="${max}" value="0" data-return-id="${i.id}" data-price="${i.price}"></label>`;
+      }).join("");
+      const gross=ord.items.reduce((s,i)=>s+i.price*i.quantity,0);
+      const returned=ord.items.reduce((s,i)=>s+i.price*(i.returned_quantity||0),0);
+      return previous+'<details><summary>Yêu cầu đổi hàng hoặc hoàn tiền</summary><form class="shop-tools" data-service="'+Number(ord.id)+'">' +
+        '<select name="kind" aria-label="Hình thức hỗ trợ"><option value="exchange">Đổi hàng</option><option value="refund">Hoàn tiền</option></select>' +
+        `<fieldset class="return-items" data-gross="${gross}" data-returned="${returned}" data-total="${ord.total_amount}"
+          data-discount="${ord.discount_amount||0}" data-paid="${ord.refunded_amount||0}">
+          <legend>Chọn số lượng cần đổi hoặc trả</legend>
+          <label><span>Chọn tất cả</span><input type="checkbox" data-return-all></label>${choices}</fieldset>` +
         '<input name="reason" aria-label="Lý do" placeholder="Nhập lý do" minlength="3" maxlength="500" required>' +
-        '<div class="refund-fields" hidden>' +
+        '<div class="refund-fields" hidden><output class="refund-estimate" aria-live="polite"></output>' +
+          '<small>Giảm giá được chia theo giá trị hàng trả. Phí giao được hoàn khi trả hết đơn.</small>' +
           '<select name="refund_method" aria-label="Hình thức nhận tiền hoàn"><option value="bank">Chuyển khoản ngân hàng</option><option value="store">Nhận tiền mặt tại Cửa hàng Thủ Đức</option></select>' +
           '<input name="refund_account" aria-label="Tài khoản nhận hoàn tiền" placeholder="Ngân hàng · Số tài khoản · Tên chủ tài khoản" maxlength="200" style="flex:1;min-width:220px;">' +
           '<small style="width:100%;opacity:.8;">Tiền hoàn được chuyển trong 1–3 ngày làm việc sau khi cửa hàng xác nhận nhận lại hàng.</small>' +

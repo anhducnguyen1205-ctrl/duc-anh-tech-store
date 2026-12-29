@@ -653,6 +653,14 @@ def _fallback_compare_analysis(products, differences):
                 reasons.append(f"Có {value} để tạo điểm nhấn cho góc máy.")
             elif key == "layout":
                 reasons.append(f"Bố cục {value} là điểm cần cân nhắc nếu bạn muốn giữ cách bố trí phím quen thuộc.")
+        if not reasons:
+            fact = next((f"{r['label']}: {r['values'][index]}" for r in differences
+                         if r["values"][index] and r["key"] not in {"price","stock"}), None)
+            details = product.get("highlights") or product.get("specs") or []
+            if fact or details:
+                reasons.append(fact or details[0])
+            else:
+                reasons.append(f"Giá {_compare_price(prices[index])}, còn {product['stock']} sản phẩm.")
         if product["stock"] <= 0 and available:
             reasons = ["Cần chờ sản phẩm về hàng.", *reasons[:2]]
         recommendations.append({"product_id": product["id"], "reasons": reasons})
@@ -713,6 +721,8 @@ def _validate_compare_analysis(result, products, differences):
         clean = [read_text(reason, 220) for reason in reasons]
         if len({_normalize_compare_text(reason) for reason in clean}) != len(clean):
             raise ValueError("Duplicate recommendation reasons")
+        if not clean:
+            raise ValueError("Missing comparison reason")
         reasons_by_id[pid] = clean
 
     purchase_tip = read_text(result.get("purchase_tip"), 320)

@@ -7,27 +7,63 @@ from pydantic import BaseModel, Field, model_validator
 from backend import colors
 
 
-def unit_costs(cur, product_ids, *, opening=False):
-    from backend.seed import PRODUCTS_DATA
-    combos = {p["sku"]: p["components"] for p in PRODUCTS_DATA if p.get("components")}
-    cur.execute("SELECT id,sku,category FROM products WHERE id=ANY(%s)", (list(product_ids),))
-    parts = {p["id"]: combos[p["sku"]] for p in cur.fetchall()
-             if p["category"] == "combo-setup" and p["sku"] in combos}
-    component_skus = sorted({sku for group in parts.values() for sku in group})
-    cur.execute("""SELECT p.id,p.sku,latest.cost FROM products p
-        LEFT JOIN LATERAL (
-            SELECT l.cost FROM receipt_lines l JOIN receipts r ON r.id=l.receipt_id
-            WHERE l.product_id=p.id AND (NOT %s OR (r.actor=0 AND r.ref LIKE 'PN-DK-%%'))
-            ORDER BY l.receipt_id DESC,l.id DESC LIMIT 1
-        ) latest ON true WHERE p.id=ANY(%s) OR p.sku=ANY(%s)""",
-        (opening,list(product_ids),component_skus))
-    rows = cur.fetchall()
-    result = {p["id"]:p["cost"] for p in rows if p["id"] in product_ids}
-    by_sku = {p["sku"]:p["cost"] for p in rows}
-    for pid, components in parts.items():
-        costs = [by_sku.get(sku) for sku in components]
-        result[pid] = sum(costs) if None not in costs else None
-    return result
+def low_stock_products(cur):
+    """Only independently receivable stock counts. Uncolored products use their own balance."""
+    cur.execute("""
+        SELECT p.id, p.sku, p.name, p.category, p.price, p.stock,
+               c->>'id' AS color_id, c->>'name' AS color_name,
+               COALESCE((c->>'stock')::int, p.stock) AS balance
+        FROM shop_products p
+        LEFT JOIN LATERAL jsonb_array_elements(p.colors) c ON true
+        WHERE p.component_ids IS NULL AND COALESCE((c->>'stock')::int, p.stock) < 5
+        ORDER BY balance, p.id, color_name
+    """)
+    products = {}
+    for row in cur.fetchall():
+        if row["id"] not in products:
+            product = {key: row[key] for key in ("id", "sku", "name", "category", "price", "stock")}
+            products[row["id"]] = dict(product, low_stock_colors=[])
+        if row["color_id"] is not None:
+            products[row["id"]]["low_stock_colors"].append({
+                "id": row["color_id"], "name": row["color_name"], "stock": row["balance"]
+            })
+    return list(products.values())
+
+
+def latest_costs(cur, ids=None):
+    """The latest receipt for each exact variant, including receipts outside the history page."""
+    cur.execute("""SELECT DISTINCT ON (product_id,color_id) product_id,color_id,cost
+        FROM receipt_lines WHERE product_id IS NOT NULL AND (%s::int[] IS NULL OR product_id=ANY(%s))
+        ORDER BY product_id,color_id,receipt_id DESC,id DESC""", (ids,ids))
+    return {(r["product_id"],r["color_id"]):r["cost"] for r in cur.fetchall()}
+
+
+def order_costs(cur, items):
+    keys = []
+    for item in items:
+        chosen = {c["product_id"]:c["id"] for c in item["color_items"]}
+        parts = item["stock_parts"] or [item["product_id"]]
+        keys.append([(pid,chosen.get(pid,"")) for pid in parts])
+    costs = latest_costs(cur, sorted({pid for group in keys for pid,_ in group}))
+    return [sum(costs[key] for key in group) if all(key in costs for key in group) else None
+            for group in keys]
+
+
+def combo_ranges(cur):
+    cur.execute("""SELECT id,sku,name,price,component_ids FROM shop_products
+                   WHERE category='combo-setup' ORDER BY sku""")
+    combos = cur.fetchall()
+    ids = sorted({pid for row in combos for pid in row["component_ids"] or [row["id"]] if pid})
+    costs = latest_costs(cur, ids)
+    cur.execute("SELECT id,colors FROM products WHERE id=ANY(%s)", (ids,))
+    variants = {r["id"]:[c["id"] for c in r["colors"]] or [""] for r in cur.fetchall()}
+    for row in combos:
+        parts = row.pop("component_ids") or [row["id"]]
+        groups = [[costs.get((pid,cid)) for cid in variants.get(pid, [""])] for pid in parts]
+        known = all(None not in group for group in groups)
+        row["cost"] = sum(map(min,groups)) if known else None
+        row["max_cost"] = sum(map(max,groups)) if known else None
+    return combos
 
 
 class ReceiptLine(BaseModel):
@@ -66,9 +102,9 @@ def profit_report(cur, period=None, timeline=None):
     cur.execute(f"""WITH sales AS (
         SELECT o.id,o.created_at,
             (o.created_at AT TIME ZONE current_setting('TIMEZONE')) AT TIME ZONE 'Asia/Ho_Chi_Minh' AS local_time,
-            bool_and(i.estimated_unit_cost IS NOT NULL) AS known,
-            sum(i.price::bigint*i.quantity)-coalesce(o.discount_amount,0) AS revenue,
-            sum(i.estimated_unit_cost::bigint*i.quantity) AS cost
+            bool_and(i.estimated_unit_cost IS NOT NULL OR i.quantity=i.returned_quantity) AS known,
+            greatest(0,sum(i.price::bigint*i.quantity)-coalesce(o.discount_amount,0))-o.refunded_amount AS revenue,
+            sum(i.estimated_unit_cost::bigint*(i.quantity-i.returned_quantity)) AS cost
         FROM orders o LEFT JOIN order_items i ON i.order_id=o.id
         WHERE o.status='completed' AND NOT o.refunded
         GROUP BY o.id
@@ -126,10 +162,13 @@ def router(db, current, invalidate):
         if user["role"] != "admin":
             raise HTTPException(403, "Cần quyền quản trị.")
         with closing(db()) as conn, conn.cursor() as cur:
-            cur.execute("SELECT id,sku,name,price FROM products WHERE category='combo-setup' ORDER BY sku")
-            rows = cur.fetchall()
-            costs = unit_costs(cur, [row["id"] for row in rows])
-            return [dict(row, cost=costs.get(row["id"])) for row in rows]
+            return combo_ranges(cur)
+
+    @api.get("/api/admin/latest-costs")
+    def receipt_costs(user=Depends(warehouse)):
+        with closing(db()) as conn, conn.cursor() as cur:
+            return [dict(product_id=pid,color_id=cid,cost=value)
+                    for (pid,cid),value in latest_costs(cur).items()]
 
     @api.post("/api/admin/receipts")
     def receive(data: Receipt, user=Depends(warehouse)):

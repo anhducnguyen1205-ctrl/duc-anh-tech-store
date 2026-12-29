@@ -465,6 +465,41 @@ class Shop(unittest.TestCase):
         self.assertEqual([c["stock"] for c in m.get_product_detail(1)["colors"]],[2,3])
         self.assertIn("Đen",api["receipts"](self.admin)[0]["items"][1]["product_name"])
 
+    def test_low_stock_by_color_and_receipt(self):
+        self.make_kit()
+        self.q.execute("UPDATE products SET stock=9 WHERE id=1")
+        options = [dict(name=name,stock=n,images=[f"https://example.test/{n}.jpg"])
+                   for name,n in [("Đen",5), ("Tím",4), ("Kem",0)]]
+        black, purple, cream = self.configure_colors(options)["colors"]
+        report = m.admin_dashboard("7d",self.admin)
+        self.assertEqual(report["kpi"]["low_stock_count"],3)  # 1 mã có màu + 2 mã thường, bỏ combo
+        self.assertEqual(report["kpi"]["low_stock_color_count"],2)
+        alerts = report["low_stock_products"]
+        self.assertEqual([p["id"] for p in alerts],[1,2,3])
+        self.assertEqual(alerts[0]["stock"],9)
+        self.assertEqual([c["id"] for c in alerts[0]["low_stock_colors"]],[cream["id"],purple["id"]])
+        self.assertEqual(alerts[1]["low_stock_colors"],[])
+
+        receipt = m.retail.Receipt(ref="PN-LOW",supplier="Shop",items=[
+            dict(product_id=1,color_id=purple["id"],quantity=1,cost=100),
+            dict(product_id=1,color_id=cream["id"],quantity=3,cost=100)])
+        self.retail_api()["receive"](receipt,self.admin)
+        report = m.admin_dashboard("1d",self.admin)
+        self.assertEqual(report["kpi"]["low_stock_color_count"],1)
+        mouse = next(p for p in report["low_stock_products"] if p["id"] == 1)
+        self.assertEqual(mouse["low_stock_colors"],[dict(id=cream["id"],name="Kem",stock=3)])
+        self.assertEqual(m.get_product_detail(1)["colors"][0],black)
+
+    def test_low_stock_clear_and_sale(self):
+        self.q.execute("UPDATE products SET stock=5")
+        report = m.admin_dashboard("7d",self.admin)
+        self.assertEqual((report["kpi"]["low_stock_count"],report["kpi"]["low_stock_color_count"]),(0,0))
+        self.assertEqual(report["low_stock_products"],[])
+        self.order()
+        self.assertEqual(m.admin_dashboard("7d",self.admin)["kpi"]["low_stock_count"],1)
+        self.change("cancelled")
+        self.assertEqual(m.admin_dashboard("7d",self.admin)["low_stock_products"],[])
+
     def test_product_video(self):
         payload = m.ProductPayload(name="Aula F75", category="ban-phim-co", price=450000,
                                    video_url="https://youtu.be/abcdefghijk?t=2")
@@ -1171,6 +1206,78 @@ class Shop(unittest.TestCase):
         self.assertEqual(dashboard["profit"]["cost"],600000)
         self.assertEqual(sum(p["profit"] for p in dashboard["revenue_by_day"]),350000)
 
+    def test_costs_follow_color_in_kit_and_retail(self):
+        self.make_kit()
+        blue,black=self.configure_colors()["colors"]
+        api=self.retail_api()
+        def receive(ref,items):
+            api["receive"](m.retail.Receipt(ref=ref,supplier="Test",items=[
+                dict(product_id=pid,quantity=2,cost=cost,color_id=color) for pid,color,cost in items
+            ]),self.admin)
+        receive("first",[(1,blue["id"],80000),(2,None,50000),(3,None,60000)])
+        self.assertIsNone(api["combo_costs"](self.admin)[0]["cost"])
+        receive("second",[(1,black["id"],90000),(1,blue["id"],70000)])
+        costs=api["combo_costs"](self.admin)[0]
+        self.assertEqual((costs["cost"],costs["max_cost"]),(180000,200000))
+        self.order(items=[dict(product_id=pid,color_ids={1:c["id"]},quantity=1)
+                          for pid in (1,4) for c in (blue,black)])
+        receive("later",[(1,black["id"],95000)])
+        self.q.execute("SELECT estimated_unit_cost FROM order_items ORDER BY id")
+        self.assertEqual([x["estimated_unit_cost"] for x in self.q.fetchall()],[70000,90000,180000,200000])
+        latest={(r["product_id"],r["color_id"]):r["cost"] for r in api["receipt_costs"](self.admin)}
+        self.assertEqual((latest[1,black["id"]],latest[1,blue["id"]]),(95000,70000))
+
+    def test_partial_return_by_color_discount_and_remaining_order(self):
+        blue,black=self.configure_colors()["colors"]
+        self.retail_api()["receive"](m.retail.Receipt(ref="R",supplier="Test",items=[
+            dict(product_id=1,color_id=c["id"],quantity=2,cost=v) for c,v in [(blue,80000),(black,90000)]
+        ]),self.admin)
+        self.order(items=[dict(product_id=1,color_ids={1:c["id"]},quantity=q) for c,q in [(blue,2),(black,1)]])
+        self.q.execute("UPDATE orders SET status='completed',discount_amount=100000,total_amount=500000")
+        def request(items):
+            return self.handlers["request_service"](1,operations.ServiceRequest(kind="refund",reason="Lỗi",items=items),self.user)
+        def resolve(rid,restock=True):
+            return self.handlers["resolve"](rid,operations.Resolution(status="resolved",restock=restock),self.admin)
+        one=dict(order_item_id=1,quantity=1)
+        for invalid in [[one,one],[dict(one,quantity=3)],[dict(one,order_item_id=99)]]:
+            self.reject(409,request,invalid)
+        self.assertEqual(request([one])["refund_amount"],166666)
+        self.reject(409,request,[one])
+        self.assertEqual(self.stock(),3)
+        resolve(1)
+        self.reject(409,resolve,1)
+        self.assertEqual([c["stock"] for c in m.get_product_detail(1)["colors"]],[2,2])
+        order=m.get_my_orders(self.user)[0]
+        self.assertFalse(order["refunded"])
+        self.assertEqual((order["total_amount"],order["refunded_amount"]),(500000,166666))
+        self.assertEqual([i["returned_quantity"] for i in order["items"]],[1,0])
+        self.assertIn(blue["name"],order["service_items"][0]["name"])
+        report=m.admin_dashboard("7d",self.admin)
+        self.assertEqual(report["kpi"]["total_revenue"],333334)
+        self.assertEqual((report["profit"]["revenue"],report["profit"]["cost"]),(333334,170000))
+        self.assertEqual(m.admin_revenue_report("all",self.admin)["orders"][0]["total_amount"],333334)
+        self.reject(409,request,[dict(one,quantity=2)])
+        second=request([dict(one,order_item_id=2)])
+        self.assertEqual(second["refund_amount"],166667)
+        resolve(second["id"],False)
+        self.assertEqual(self.stock(),4)
+        last=request(None)
+        self.assertEqual(last["refund_amount"],166667)
+        resolve(last["id"])
+        self.assertTrue(m.get_my_orders(self.user)[0]["refunded"])
+        self.assertEqual(self.stock(),5)
+        self.reject(409,request,[one])
+
+    def test_partial_return_keeps_shipping_until_last_item(self):
+        self.order(items=[dict(product_id=1,quantity=2)])
+        self.q.execute("UPDATE orders SET status='completed',total_amount=425000")
+        request=operations.ServiceRequest(kind="refund",reason="Lỗi",items=[dict(order_item_id=1,quantity=1)])
+        send=self.handlers["request_service"]
+        for i,amount in enumerate((200000,225000),1):
+            self.assertEqual(send(1,request,self.user)["refund_amount"],amount)
+            self.handlers["resolve"](i,operations.Resolution(status="resolved"),self.admin)
+        self.assertEqual(m.get_my_orders(self.user)[0]["refunded_amount"],425000)
+
     def test_receipt_migration(self):
         self.q.execute("""INSERT INTO receipts(ref,supplier,product_id,product_name,quantity,cost,actor)
                           VALUES('OLD','Test',1,'Mouse',2,50000,1)""")
@@ -1432,6 +1539,23 @@ class Shop(unittest.TestCase):
             self.assertIn("hai loại", result["reply"])
         ok = m.chat_with_ai(m.ChatRequest(message="Combo gaming tối đa 500k"))
         self.assertEqual(set(ok["recommended_product_ids"]), {1, 2})
+
+    def test_sku_comparison_and_explicit_bundle_budget(self):
+        self.q.execute("""INSERT INTO products(sku,name,category,price,stock) VALUES
+            ('DAT-03','Keyboard B','ban-phim-co',450000,1)""")
+        compare=m.chat_with_ai(m.ChatRequest(message="So sánh DAT-02 và DAT-03 về kết nối và giá"))
+        self.assertEqual(compare["recommended_product_ids"],[2,3])
+        self.assertIn("150.000đ",compare["reply"])
+        missing=m.chat_with_ai(m.ChatRequest(message="So sánh DAT-02 với DAT-99"))
+        self.assertFalse(missing["recommended_products"])
+        self.assertIn("DAT-99",missing["reply"])
+        for limit,expected in (("dưới 500k",[]),("tối đa 500k",[1,2])):
+            request=m.ChatRequest(message="Bàn phím và chuột để học, tổng cộng "+limit)
+            self.assertEqual(m.chat_with_ai(request)["recommended_product_ids"],expected)
+            async def events():
+                request.stream=True
+                return [json.loads(line) async for line in m.chat_with_ai(request).body_iterator]
+            self.assertEqual(asyncio.run(events())[-1]["recommended_product_ids"],expected)
 
     def test_clarify_tv04(self):
         result = m.chat_with_ai(m.ChatRequest(message="Tìm giúp mình cáp sạc phù hợp.", history=[]))

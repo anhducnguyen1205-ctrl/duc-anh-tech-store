@@ -92,7 +92,7 @@ erDiagram
 | orders.total_amount | Tổng giá hàng trừ ưu đãi, tối thiểu bằng 0, sau đó cộng phí giao hàng. |
 | vouchers | Quản lý mã, thời hạn, mức giảm, giới hạn và số lượt sử dụng. orders.voucher_code lưu mã đã áp dụng. |
 | showroom_reservations | Mỗi phiếu giữ một đơn vị. Mốc hết hạn tính từ lúc đăng ký. Phiếu cũ không liên kết sản phẩm sẽ không làm thay đổi kho. |
-| service_requests | Mỗi đơn có tối đa một yêu cầu. Loại exchange hoặc refund, trạng thái pending, resolved hoặc rejected. |
+| service_requests | Lưu lịch sử yêu cầu `exchange` hoặc `refund` theo đơn (tối đa một yêu cầu `pending` cùng lúc). Ghi nhận danh sách món trả (`items`), số tiền hoàn (`refund_amount`) và cờ nhập lại kho (`restocked`). |
 | activity_log | Lưu mã người quản trị nếu có, đối tượng, thao tác, số lượng trước và sau. Trình quản trị hiển thị 100 thay đổi gần nhất mỗi danh sách. |
 | chat_metrics | Mã lượt, nguồn, thời gian xử lý máy chủ, đánh giá +1 hoặc −1. Không lưu nội dung chat trong bảng này. |
 | chat_recommendations | Mỗi cặp lượt tư vấn và sản phẩm xuất hiện một lần. Lưu tên tại thời điểm gợi ý và thời điểm mở chi tiết, thêm giỏ lần đầu. |
@@ -121,8 +121,10 @@ Khi đặt hoặc giữ hàng, hệ thống cộng nhu cầu của từng món t
 
 - Quản trị viên cấp vai trò và xác nhận thanh toán VietQR. Nhân viên bán hàng được xem, chuyển trạng thái đơn và phiếu giữ. Thủ kho được tạo và xem phiếu nhập. Máy chủ đọc vai trò từ cơ sở dữ liệu khi xác thực.
 - Mã phiếu được chuẩn hóa thành chữ hoa và chống trùng. Tạo phiếu, cộng tồn và ghi nhật ký nằm trong cùng giao dịch. Phiếu giữ tên sản phẩm khi sản phẩm bị xóa.
-- Mỗi phiếu có 1–100 dòng, mỗi sản phẩm chỉ xuất hiện một lần. Tổng nhập bằng tổng số lượng nhân đơn giá của từng dòng. Phiếu cũ được chuyển thành phiếu một dòng và giữ nguyên tồn kho.
-- Khi đặt hàng, hệ thống lưu giá nhập gần nhất của từng sản phẩm vào chi tiết đơn. Lần nhập sau không thay đổi giá vốn đã lưu. Quản trị viên xem lãi gộp ước tính của các đơn hoàn tất chưa hoàn tiền, tính bằng tiền hàng sau giảm giá trừ giá vốn, không gồm vận chuyển và chi phí vận hành. Nếu bất kỳ dòng nào thiếu giá vốn, toàn bộ đơn được đếm riêng và loại khỏi phép tính. Ba đơn hoàn tất DA1003, DA1005, DA1015 đã được bổ sung giá vốn ước tính theo phiếu tồn đầu kỳ mẫu. Đơn cũ còn thiếu giá vốn vẫn được đếm riêng.
+- Mỗi phiếu có 1–100 dòng. Có thể nhập nhiều màu của cùng một mã trên một phiếu, mỗi cặp mã và màu chỉ xuất hiện một lần. Mã chưa chia màu chỉ có một dòng. Tổng nhập bằng tổng số lượng nhân đơn giá của từng dòng. Phiếu cũ được chuyển thành phiếu một dòng và giữ nguyên tồn kho.
+- **Sắp hết hàng** cảnh báo khi một màu còn dưới 5 chiếc, kể cả khi đã hết. Với mã chưa chia màu, hệ thống xét tổng tồn của mã. Combo ghép từ hàng lẻ không được tính thêm. Tổng quan đếm riêng số mã bị ảnh hưởng và số màu dưới ngưỡng. Bộ lọc trong Sản phẩm dùng cùng quy tắc.
+- Bấm thẻ cảnh báo trên Tổng quan hoặc mở **Nhập kho → Sắp hết hàng**. Tìm theo mã, tên hoặc màu rồi chọn **Thêm vào phiếu**. Chọn lại một màu sẽ đưa đến dòng đã có. Kiểm tra số lượng, giá nhập và nhà cung cấp trước khi xác nhận. Chỉ khi ghi phiếu thành công, hệ thống mới cộng tồn và cập nhật cảnh báo.
+- Khi đặt hàng, hệ thống lưu giá nhập gần nhất của từng sản phẩm theo đúng màu vào chi tiết đơn. Lần nhập sau không thay đổi giá vốn đã lưu. Quản trị viên xem lãi gộp ước tính của các đơn hoàn tất chưa hoàn tiền, tính bằng tiền hàng sau giảm giá trừ giá vốn, không gồm vận chuyển và chi phí vận hành. Nếu bất kỳ dòng nào thiếu giá vốn, toàn bộ đơn được đếm riêng và loại khỏi phép tính. Ba đơn hoàn tất DA1003, DA1005, DA1015 đã được bổ sung giá vốn ước tính theo phiếu tồn đầu kỳ mẫu. Đơn cũ còn thiếu giá vốn vẫn được đếm riêng.
 - Giá vốn combo DAT-49 đến DAT-56 là tổng giá nhập gần nhất của từng mã thành phần trong `backend/seed.py`. Thiếu giá một món thì cả combo chưa đủ giá vốn. Biên lãi gộp bằng lãi gộp chia doanh thu hàng hóa sau giảm giá của những đơn đủ giá vốn. Biểu đồ phân nhóm theo thời điểm đặt hàng. Thống kê tổng hợp dùng toàn bộ thời gian.
 - Máy chủ kiểm tra giá sản phẩm, mã giảm giá và phí vận chuyển. Khi tổng tiền thay đổi, khách cần kiểm tra lại trước khi đặt hàng.
 - Khi mở giỏ hoặc thanh toán, cửa hàng cập nhật số lượng còn bán. Nếu thiếu hàng, khách cần giảm số lượng hoặc xóa món đã hết trước khi đặt.
@@ -161,9 +163,9 @@ Sau khi khách báo chuyển khoản, giao diện ẩn mã QR để tránh chuy�
 
 Nếu hủy đơn VietQR lúc chờ kiểm tra chuyển khoản, quản trị viên đối soát trong **Đơn hàng**. Xác nhận nhận đủ tiền chuyển thanh toán sang `paid` và tạo một yêu cầu hoàn tiền. Xác nhận không nhận được tiền chuyển thanh toán sang `unpaid`. Cả hai thao tác giữ nguyên trạng thái hủy, tồn và lượt mã.
 
-Thực thu gồm đơn đã thanh toán hoặc COD hoàn tất, loại đơn hủy và đơn đã hoàn tiền. Chờ thu là phần giá trị còn lại của đơn hợp lệ. Báo cáo chia kỳ theo thời điểm tạo đơn, nên xác nhận tiền hôm nay có thể đổi số liệu của kỳ trước.
+Thực thu gồm đơn đã thanh toán hoặc COD hoàn tất trừ phần đã hoàn (`refunded_amount`), loại đơn hủy và đơn đã hoàn tiền toàn bộ. Chờ thu là phần giá trị còn lại của đơn hợp lệ. Báo cáo chia kỳ theo thời điểm tạo đơn, nên xác nhận tiền hôm nay có thể đổi số liệu của kỳ trước.
 
-Hoàn tiền là thao tác xác nhận sau khi đối soát bên ngoài hệ thống. Chỉ chọn nhập lại kho khi nhận lại đầy đủ hàng có thể bán. Đơn hủy không cộng lần nữa. Đổi hàng chỉ ghi nhận kết quả xử lý, cần điều chỉnh tồn riêng nếu đổi khác mẫu.
+Hoàn tiền là thao tác xác nhận sau khi đối soát bên ngoài hệ thống, hỗ trợ hoàn toàn bộ hoặc từng phần theo dòng hàng, màu và số lượng. Giảm giá được phân bổ theo tỷ lệ giá trị hàng trả; phí vận chuyển chỉ hoàn khi trả hết đơn. Chỉ chọn nhập lại kho khi nhận lại đúng số lượng và màu đủ điều kiện bán lại. Đơn hủy không cộng lần nữa. Đổi hàng chỉ ghi nhận kết quả xử lý, cần điều chỉnh tồn riêng nếu đổi khác mẫu.
 
 ### Mua không cần đăng nhập (Guest Checkout)
 

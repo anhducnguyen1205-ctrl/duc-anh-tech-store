@@ -572,6 +572,13 @@
     }
   }
 
+  function openStockAlerts(productId) {
+    const panel = document.getElementById("tab-retail");
+    if (!panel.openLowStock) return showToast("Danh sách nhập kho chưa sẵn sàng. Vui lòng thử lại.");
+    switchTab("retail");
+    panel.openLowStock(productId);
+  }
+
   function initNavigation() {
     document.querySelectorAll(".sidebar-nav .nav-item").forEach((btn) => {
       btn.addEventListener("click", () => switchTab(btn.dataset.tab));
@@ -624,25 +631,13 @@
       });
     }
 
-    // Click Low Stock KPI card -> jump to Products tab with low stock filter enabled
+    // Open the same stock list used by warehouse staff when preparing a receipt.
     const lowStockCard = document.getElementById("kpiLowStockCard");
-    const openLowStockProducts = () => {
-      state.productPage = 1;
-      state.productFilters.featuredOnly = false;
-      state.productFilters.lowStockOnly = true;
-      state.productFilters.category = "all";
-      state.productFilters.search = "";
-      document.getElementById("productCategoryFilter").value = "all";
-      document.getElementById("productSearchInput").value = "";
-      syncLowStockFilterButton();
-      renderProductsTable();
-      switchTab("products");
-    };
-    lowStockCard.addEventListener("click", openLowStockProducts);
+    lowStockCard.addEventListener("click", () => openStockAlerts());
     lowStockCard.addEventListener("keydown", (e) => {
       if (e.key === "Enter" || e.key === " ") {
         e.preventDefault();
-        openLowStockProducts();
+        openStockAlerts();
       }
     });
 
@@ -744,6 +739,7 @@
     const pickupOrders = Number(kpi.pickup_orders) || 0;
     const pendingOrders = Number(kpi.pending_orders) || 0;
     const lowStockCount = Number(kpi.low_stock_count) || 0;
+    const lowColorCount = Number(kpi.low_stock_color_count) || 0;
     const totalCustomers = Number(kpi.total_customers) || 0;
     const totalUsers = Number(kpi.total_users) || 0;
     const revenueOrderCount = Number(kpi.revenue_order_count) || 0;
@@ -763,7 +759,9 @@
     document.getElementById("kpiLowStock").textContent = lowStockCount.toLocaleString("vi-VN");
     const lowStockCard = document.getElementById("kpiLowStockCard");
     lowStockCard.classList.toggle("has-alert", lowStockCount > 0);
-    document.getElementById("kpiStockBadge").textContent = lowStockCount ? "Cần nhập thêm" : "Tồn kho ổn định";
+    document.getElementById("kpiStockBadge").textContent = lowColorCount
+      ? `${lowColorCount.toLocaleString("vi-VN")} màu dưới 5 chiếc`
+      : lowStockCount ? "Cần kiểm tra tồn" : "Tồn kho ổn định";
 
     document.getElementById("kpiCustomers").textContent = totalCustomers.toLocaleString("vi-VN");
     document.getElementById("kpiCustomerAccounts").textContent = `${totalUsers.toLocaleString("vi-VN")} tài khoản hệ thống`;
@@ -1494,13 +1492,14 @@
 
     const list = state.products.filter((p) => {
       if (cat !== "all" && p.category !== cat) return false;
-      if (lowOnly && Number(p.stock) >= 5) return false;
+      if (lowOnly && !window.stockOptions(p).some(window.isLowStock)) return false;
       if (state.productFilters.featuredOnly && !p.is_featured) return false;
       if (q && ![p.name, getProductSku(p)].some((value) => String(value || "").toLowerCase().includes(q))) return false;
       return true;
     });
+    const balance = p => lowOnly ? Math.min(...window.stockOptions(p).map(item => item.stock)) : Number(p.stock);
     const comparators = {
-      "stock-asc": (a, b) => Number(a.stock) - Number(b.stock),
+      "stock-asc": (a, b) => balance(a) - balance(b),
       "price-asc": (a, b) => Number(a.price) - Number(b.price),
       "price-desc": (a, b) => Number(b.price) - Number(a.price),
     };
@@ -1555,7 +1554,8 @@
       .slice(start, start + PRODUCT_PAGE_SIZE)
       .map((p) => {
         const reviewCount = Number(p.review_count || 0);
-        const isLow = Number(p.stock) < 5;
+        const lowItems = window.stockOptions(p).filter(window.isLowStock);
+        const isLow = window.isLowStock(p);
         const stockText =
           Number(p.stock) === 0
             ? `0 · Hết hàng`
@@ -1596,9 +1596,13 @@
               ${showOrig ? `<div class="price-orig">${formatVND(p.original_price)}</div>` : ""}
             </td>
             <td>
-              <span class="stock-badge ${isLow ? "stock-low" : "stock-ok"}">
+              ${lowItems.length ? `<button type="button" class="product-stock-alert" data-stock-alert="${p.id}"
+                title="Xem chi tiết và nhập kho" aria-label="Xem hàng sắp hết của ${escapeHtml(getProductSku(p))} và nhập kho">
+                <span>${p.colors?.length ? 'Tổng ' + p.stock + ' chiếc' : stockText}</span>
+                <strong>${p.colors?.length ? lowItems.length + ' màu dưới 5' : 'Nhập kho'} ${adminIcon("arrow-right")}</strong>
+              </button>` : `<span class="stock-badge ${isLow ? "stock-low" : "stock-ok"}">
                 ${adminIcon(isLow ? "triangle-alert" : "check")} ${stockText}
-              </span>
+              </span>`}
             </td>
             <td class="rating-cell${reviewCount === 0 ? " rating-empty" : ""}">
               <span class="star-icon">${adminIcon("star")}</span> ${reviewCount === 0 ? "—" : Number(p.rating_avg ?? 0).toFixed(1)}
@@ -2777,6 +2781,8 @@
     });
 
     document.getElementById("productsTableBody").addEventListener("click", (e) => {
+      const stockButton = e.target.closest("[data-stock-alert]");
+      if (stockButton) return openStockAlerts(Number(stockButton.dataset.stockAlert));
       const editBtn = e.target.closest(".js-edit-product");
       if (editBtn) {
         const prod = state.products.find((p) => p.id === Number(editBtn.dataset.id));
@@ -3013,7 +3019,7 @@
         const svcBadge = o.service_status === "pending"
           ? `<button type="button" class="order-service-tag is-pending js-open-order-service" data-id="${o.id}" title="${escapeHtml(o.service_reason || "Yêu cầu đổi trả đang chờ xử lý")}">${o.service_kind === "refund" ? "Yêu cầu hoàn tiền" : "Yêu cầu đổi hàng"}</button>`
           : o.service_status === "resolved"
-            ? `<span class="order-service-tag is-resolved">${o.refunded ? "Đã hoàn tiền" : "Đã đổi hàng"}</span>`
+            ? `<span class="order-service-tag is-resolved">${o.refunded ? "Đã hoàn tiền" : o.service_kind === "refund" ? "Hoàn một phần" : "Đã đổi hàng"}</span>`
             : o.service_status === "rejected"
               ? `<span class="order-service-tag is-rejected">Từ chối đổi trả</span>`
               : "";
@@ -3384,7 +3390,8 @@
           <tr>
             <td><strong>${escapeHtml(it.product_name)}</strong>${orderWarrantyHtml(it)}</td>
             <td class="text-right">${formatVND(it.price)}</td>
-            <td class="text-center">${Number(it.quantity) || 0}</td>
+            <td class="text-center">${Number(it.quantity) || 0}
+              ${it.returned_quantity ? `<br><small>Đã hoàn tiền ${Number(it.returned_quantity)} chiếc</small>` : ""}</td>
             <td class="text-right"><strong>${formatVND((Number(it.price) || 0) * (Number(it.quantity) || 0))}</strong></td>
           </tr>
         `
@@ -3396,7 +3403,7 @@
       const isRefund = order.service_kind === "refund";
       const isPending = order.service_status === "pending";
       const stateText = isPending ? "Chờ xử lý"
-        : order.service_status === "resolved" ? (order.refunded || isRefund ? "Đã hoàn tiền" : "Đã đổi hàng")
+        : order.service_status === "resolved" ? (order.refunded ? "Đã hoàn tiền" : isRefund ? "Đã hoàn một phần" : "Đã đổi hàng")
         : "Đã từ chối";
       const canResolve = isPending && state.currentUser.role === "admin" && order.service_id;
       const isCancelled = order.status === "cancelled";
@@ -3405,7 +3412,7 @@
           <div class="order-service-panel-head">
             <div>
               <span class="order-service-tag is-${escapeHtml(order.service_status)}">${isRefund ? "Yêu cầu hoàn tiền" : "Yêu cầu đổi hàng"}</span>
-              <strong style="margin-left:8px;">${isRefund ? formatVND(order.total_amount) : "Đổi sản phẩm"}</strong>
+              <strong style="margin-left:8px;">${isRefund ? formatVND(order.service_amount ?? order.total_amount) : "Đổi sản phẩm"}</strong>
               <span class="order-service-meta">· ${stateText}${order.service_created_at ? " · " + formatDateTimeVN(order.service_created_at) : ""}</span>
             </div>
             ${canResolve ? `
@@ -3421,6 +3428,7 @@
               </div>
             ` : ""}
           </div>
+          ${(order.service_items||[]).map(i=>`<div class="order-service-reason">${escapeHtml(i.name)} × ${Number(i.quantity)}</div>`).join("")}
           <div class="order-service-reason"><strong>Lý do khách gửi:</strong> ${escapeHtml(order.service_reason || "—")}</div>
           ${order.service_refund_info ? `<div class="order-service-reason"><strong>Thông tin nhận hoàn tiền:</strong> ${escapeHtml(order.service_refund_info)}</div>` : ""}
           ${order.service_resolution_note ? `<div class="order-service-reason"><strong>Ghi chú xử lý / Lý do từ chối:</strong> ${escapeHtml(order.service_resolution_note)}</div>` : ""}
@@ -3481,6 +3489,8 @@
         <div><dt>Tạm tính</dt><dd>${subtotal === null ? "—" : formatVND(subtotal)}</dd></div>
         <div><dt>Phí vận chuyển</dt><dd class="${shippingFee !== null && Number(shippingFee) === 0 ? "order-free-shipping" : ""}">${shippingFee === null ? "—" : Number(shippingFee) === 0 ? "Miễn phí" : formatVND(shippingFee)}</dd></div>
         <div><dt>Giảm giá${order.voucher_code ? ` (${escapeHtml(order.voucher_code)})` : ""}</dt><dd>${discount > 0 ? "−" : ""}${formatVND(discount)}</dd></div>
+        ${order.refunded_amount ? `<div><dt>Đã hoàn</dt><dd>${formatVND(order.refunded_amount)}</dd></div>
+          <div><dt>Thực thu</dt><dd>${formatVND(order.total_amount-order.refunded_amount)}</dd></div>` : ""}
         <div class="order-total-bar"><dt>Tổng cộng</dt><dd><strong>${formatVND(order.total_amount)}</strong></dd></div>
       </dl>
     `;
@@ -3567,12 +3577,12 @@
         const question = cancelled
           ? "Đã hoàn tiền toàn bộ cho khách bên ngoài hệ thống? Đơn đã hủy nên doanh thu và tồn kho giữ nguyên."
           : isRefund
-            ? `Xác nhận đã hoàn tiền ${formatVND(order?.total_amount || 0)} cho đơn ${code}? Thao tác này sẽ trừ doanh thu.`
+            ? `Xác nhận đã hoàn tiền ${formatVND(order?.service_amount ?? order?.total_amount ?? 0)} cho đơn ${code}? Thao tác này sẽ trừ doanh thu.`
             : `Xác nhận đã đổi hàng cho đơn ${code}?`;
         if (!confirm(question)) return;
       }
       const restock = !cancelled && result === "resolved" && isRefund
-        && confirm("Đã nhận lại đầy đủ hàng có thể bán? Chọn OK để cộng lại tồn kho, Hủy để giữ nguyên kho.");
+        && confirm("Đã nhận lại đúng số lượng và màu trong yêu cầu, đủ điều kiện bán lại? Chọn OK để cộng lại tồn kho, Hủy để giữ nguyên kho.");
       btn.disabled = true;
       try {
         await adminFetch(`/api/admin/service/${serviceId}`, {

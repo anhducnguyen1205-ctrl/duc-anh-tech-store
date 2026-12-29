@@ -550,10 +550,11 @@ a {
 .ssd-product-thumb {
   width: 48px;
   height: 48px;
+  padding: 4px;
   border-radius: 8px;
   border: 1px solid var(--border);
   background: var(--bg-thumb);
-  object-fit: cover;
+  object-fit: contain;
   flex-shrink: 0;
 }
 
@@ -12333,3 +12334,12 @@ body.dat-chat-open .floating-actions {
 
 .refund-fields { display: flex; flex-wrap: wrap; gap: 8px; width: 100%; }
 .refund-fields[hidden] { display: none !important; }
+.return-items { width:100%; min-width:0; margin:0; padding:10px 14px; border:1px solid var(--border); border-radius:12px; }
+.return-items legend, .refund-estimate { font-weight:700; }
+.return-items label { display:flex; align-items:center; justify-content:space-between; gap:12px; padding:8px 0; }
+.return-items label + label { border-top:1px solid var(--border); }
+.return-items span { overflow-wrap:anywhere; }
+.return-items small { display:block; opacity:.8; }
+.shop-tools .return-items input[type=number] { width:76px; flex:none; text-align:center; }
+.shop-tools .return-items input[type=checkbox] { width:20px; height:20px; min-height:0; accent-color:var(--accent); }
+.refund-estimate, .refund-fields small { width:100%; }

@@ -5,10 +5,19 @@ CREATE INDEX IF NOT EXISTS hold_deadline ON showroom_reservations(expires_at) WH
 ALTER TABLE orders ADD COLUMN IF NOT EXISTS refunded BOOLEAN NOT NULL DEFAULT false;
 
 CREATE TABLE IF NOT EXISTS service_requests (
-    id SERIAL PRIMARY KEY, order_id INTEGER UNIQUE NOT NULL REFERENCES orders(id),
+    id SERIAL PRIMARY KEY, order_id INTEGER NOT NULL REFERENCES orders(id),
     kind TEXT NOT NULL, reason TEXT NOT NULL, status TEXT NOT NULL DEFAULT 'pending',
     created_at TIMESTAMPTZ DEFAULT now()
 );
+ALTER TABLE orders ADD COLUMN IF NOT EXISTS refunded_amount BIGINT NOT NULL DEFAULT 0;
+ALTER TABLE order_items ADD COLUMN IF NOT EXISTS returned_quantity INTEGER NOT NULL DEFAULT 0
+    CHECK (returned_quantity BETWEEN 0 AND quantity);
+ALTER TABLE service_requests ADD COLUMN IF NOT EXISTS items JSONB;
+ALTER TABLE service_requests ADD COLUMN IF NOT EXISTS refund_amount BIGINT;
+ALTER TABLE service_requests ADD COLUMN IF NOT EXISTS restocked BOOLEAN NOT NULL DEFAULT false;
+ALTER TABLE service_requests DROP CONSTRAINT IF EXISTS service_requests_order_id_key;
+CREATE UNIQUE INDEX IF NOT EXISTS one_pending_service ON service_requests(order_id) WHERE status='pending';
+CREATE INDEX IF NOT EXISTS service_request_history ON service_requests(order_id,id DESC);
 CREATE TABLE IF NOT EXISTS activity_log (
     id BIGSERIAL PRIMARY KEY, actor INTEGER, entity TEXT NOT NULL, record_id INTEGER,
     action TEXT, label TEXT, before_qty INTEGER, after_qty INTEGER, created_at TIMESTAMPTZ DEFAULT now()

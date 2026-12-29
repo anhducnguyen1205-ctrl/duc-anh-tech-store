@@ -223,17 +223,17 @@
             id="kpiLowStockCard"
             role="button"
             tabindex="0"
-            title="Bấm để xem danh sách sản phẩm sắp hết hàng"
+            title="Xem hàng sắp hết theo màu và thêm vào phiếu nhập"
           >
             <div class="kpi-top">
               <span class="kpi-label">Sắp hết hàng (&lt; 5)</span>
               <span class="kpi-icon"><i data-lucide="triangle-alert" aria-hidden="true"></i></span>
             </div>
-            <div class="kpi-value" id="kpiLowStock">0</div>
+            <div class="kpi-value"><span id="kpiLowStock">—</span> mã hàng</div>
             <div class="kpi-o2o-split">
               <span class="o2o-pill kpi-context" id="kpiStockBadge">—</span>
             </div>
-            <div class="kpi-foot kpi-link-hint">Xem hàng sắp hết <i data-lucide="arrow-right" aria-hidden="true"></i></div>
+            <div class="kpi-foot kpi-link-hint">Xem chi tiết và nhập kho <i data-lucide="arrow-right" aria-hidden="true"></i></div>
           </article>
 
           <article
@@ -386,7 +386,8 @@
               <select id="productCategoryFilter" class="form-select" aria-label="Lọc theo danh mục">
                 <option value="all">Tất cả 7 danh mục</option>
               </select>
-              <button type="button" id="lowStockFilterBtn" class="btn btn-filter-alert" aria-pressed="false">
+              <button type="button" id="lowStockFilterBtn" class="btn btn-filter-alert" aria-pressed="false"
+                title="Lọc mã có ít nhất một màu dưới 5 chiếc, hoặc mã chưa chia màu dưới 5 chiếc">
                 <i data-lucide="triangle-alert" aria-hidden="true"></i> Sắp hết hàng (&lt; 5)
               </button>
               <label class="product-sort-control">

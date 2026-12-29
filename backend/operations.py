@@ -8,13 +8,53 @@ from uuid import UUID, uuid4
 
 from fastapi import APIRouter, Depends, HTTPException
 from pydantic import BaseModel, Field
-from backend import chat_analytics, commerce
+from psycopg2.extras import Json
+from backend import chat_analytics, colors, commerce
+
+
+class ReturnItem(BaseModel):
+    order_item_id: int = Field(gt=0, strict=True)
+    quantity: int = Field(gt=0, strict=True)
 
 
 class ServiceRequest(BaseModel):
     kind: Literal["exchange", "refund"]
     reason: str = Field(min_length=3, max_length=500)
     refund_info: Optional[str] = Field(default=None, max_length=250)
+    items: list[ReturnItem] | None = Field(default=None, min_length=1, max_length=100)
+
+
+def return_selection(cur, order, items):
+    """Caller holds the order lock. Compute cumulative discounts in whole đồng."""
+    cur.execute("""SELECT id, product_id, product_name, price, quantity, returned_quantity,
+                          stock_parts, color_items FROM order_items WHERE order_id=%s ORDER BY id""",
+                (order["id"],))
+    lines = cur.fetchall()
+    remaining = {r["id"]:r["quantity"]-r["returned_quantity"] for r in lines
+                 if r["quantity"]>r["returned_quantity"]}
+    selected = remaining if items is None else {i.order_item_id:i.quantity for i in items}
+    if not selected or (items is not None and len(selected)!=len(items)) or any(
+            qty>remaining.get(key,0) for key,qty in selected.items()):
+        raise HTTPException(409, "Dòng hàng hoặc số lượng trả không hợp lệ. Vui lòng kiểm tra lại đơn.")
+    subtotal = sum(r["price"]*r["quantity"] for r in lines)
+    returned = sum(r["price"]*(r["returned_quantity"]+selected.get(r["id"],0)) for r in lines)
+    full = selected == remaining
+    paid_goods = min(order["total_amount"], max(0,subtotal-(order["discount_amount"] or 0)))
+    # Shipping is included only when all items have been returned.
+    target = order["total_amount"] if full else paid_goods*returned//max(1,subtotal)
+    amount = target-order["refunded_amount"]
+    if amount < 0:
+        raise HTTPException(409, "Cần đối chiếu số tiền đã hoàn trước đó.")
+    picked, snapshot = [], []
+    for row in lines:
+        if row["id"] not in selected:
+            continue
+        qty = selected[row["id"]]
+        color = colors.label(row["product_id"],row["color_items"])
+        snapshot.append(dict(order_item_id=row["id"],quantity=qty,
+                             name=row["product_name"]+(" · "+color if color else "")))
+        picked.append(dict(row, quantity=qty))
+    return picked,snapshot,amount,full
 
 
 class Resolution(BaseModel):
@@ -155,33 +195,59 @@ def router(get_db, user, admin, invalidate):
         refund_info = (payload.refund_info or "").strip() if payload.kind == "refund" else None
         refund_info = refund_info or None
         with closing(get_db()) as db, db, db.cursor() as cur:
-            cur.execute("""INSERT INTO service_requests(order_id,kind,reason,refund_info)
-                SELECT id,%s,%s,%s FROM orders WHERE id=%s AND status='completed' AND NOT refunded
-                AND (user_id=%s OR (guest_checkout AND user_id IS NULL AND id=%s))
-                ON CONFLICT DO NOTHING RETURNING id""",
-                        (payload.kind, payload.reason.strip(), refund_info, order_id, actor["id"], actor.get("guest_order_id")))
-            if not cur.fetchone():
-                raise HTTPException(409, "Đơn chưa hoàn tất hoặc đã có yêu cầu.")
-        return {"ok": True}
+            cur.execute("""SELECT id,total_amount,discount_amount,refunded_amount FROM orders
+                WHERE id=%s AND status='completed' AND NOT refunded
+                AND (user_id=%s OR (guest_checkout AND user_id IS NULL AND id=%s)) FOR UPDATE""",
+                        (order_id,actor["id"],actor.get("guest_order_id")))
+            order = cur.fetchone()
+            if not order:
+                raise HTTPException(409, "Không thể xử lý yêu cầu cho đơn này.")
+            _,snapshot,amount,_ = return_selection(cur,order,payload.items)
+            if payload.kind != "refund":
+                amount = None
+            cur.execute("""INSERT INTO service_requests(order_id,kind,reason,refund_info,items,refund_amount)
+                VALUES(%s,%s,%s,%s,%s,%s) ON CONFLICT DO NOTHING RETURNING id""",
+                        (order_id,payload.kind,payload.reason.strip(),refund_info,Json(snapshot),amount))
+            request = cur.fetchone()
+            if not request:
+                raise HTTPException(409, "Đơn đang có yêu cầu chờ xử lý.")
+        return {"ok":True, "id":request["id"], "refund_amount":amount}
 
     @routes.patch("/admin/service/{rid}")
     def resolve(rid: int, payload: Resolution, actor=Depends(admin)):
         note = (payload.note or "").strip() or None
         with closing(get_db(actor)) as db, db, db.cursor() as cur:
+            cur.execute("""SELECT o.id,o.status,o.total_amount,o.refunded_amount,o.discount_amount,o.refunded
+                FROM orders o JOIN service_requests s ON s.order_id=o.id WHERE s.id=%s FOR UPDATE OF o""",(rid,))
+            order = cur.fetchone()
             cur.execute("""UPDATE service_requests SET status=%s, resolution_note=COALESCE(%s, resolution_note)
-                           WHERE id=%s AND status='pending'
-                           RETURNING order_id,kind""", (payload.status, note, rid))
+                           WHERE id=%s AND status='pending' RETURNING kind,items,refund_amount""",
+                        (payload.status,note,rid))
             row = cur.fetchone()
-            if not row:
+            if not row or not order or order["refunded"]:
                 raise HTTPException(409, "Yêu cầu không còn chờ xử lý.")
-            cur.execute("SELECT status FROM orders WHERE id=%s FOR UPDATE", (row["order_id"],))
-            cancelled = cur.fetchone()["status"] == "cancelled"
+            cancelled = order["status"] == "cancelled"
             if cancelled and payload.status != "resolved":
                 raise HTTPException(409, "Cần đối soát và hoàn tiền đơn đã hủy.")
             if payload.status == "resolved" and row["kind"] == "refund":
-                cur.execute("UPDATE orders SET refunded=true WHERE id=%s", (row["order_id"],))
-                if payload.restock and not cancelled:
-                    commerce.restore_stock(cur, commerce.order_lines(cur, [row["order_id"]]))
+                if cancelled:
+                    amount, full = order["total_amount"], True
+                else:
+                    if order["status"] != "completed":
+                        raise HTTPException(409, "Đơn chưa hoàn tất.")
+                    items = [ReturnItem(**i) for i in row["items"]] if row["items"] is not None else None
+                    picked,_,amount,full = return_selection(cur,order,items)
+                    if row["refund_amount"] is not None and row["refund_amount"] != amount:
+                        raise HTTPException(409, "Số tiền hoàn đã thay đổi. Hãy kiểm tra lại.")
+                    for item in picked:
+                        cur.execute("UPDATE order_items SET returned_quantity=returned_quantity+%s WHERE id=%s",
+                                    (item["quantity"],item["id"]))
+                    if payload.restock:
+                        commerce.restore_stock(cur,picked)
+                cur.execute("UPDATE orders SET refunded=%s, refunded_amount=refunded_amount+%s WHERE id=%s",
+                            (full,amount,order["id"]))
+                cur.execute("UPDATE service_requests SET refund_amount=%s,restocked=%s WHERE id=%s",
+                            (amount,payload.restock and not cancelled,rid))
         invalidate()
         return {"ok": True}
 
@@ -196,7 +262,7 @@ def router(get_db, user, admin, invalidate):
             cur.execute("""SELECT s.*,o.order_code,o.total_amount,o.status AS order_status FROM service_requests s JOIN orders o
                 ON o.id=s.order_id ORDER BY (s.status='pending') DESC,s.id DESC""")
             requests = cur.fetchall()
-            cur.execute("""SELECT p.name,p.stock,coalesce(sum(i.quantity) FILTER(WHERE NOT o.refunded AND
+            cur.execute("""SELECT p.name,p.stock,coalesce(sum(i.quantity-i.returned_quantity) FILTER(WHERE NOT o.refunded AND
                 o.status='completed' AND (o.payment_method='cod' OR o.payment_status='paid')),0) sold
                 FROM shop_products p LEFT JOIN order_items i ON i.product_id=p.id
                 LEFT JOIN orders o ON o.id=i.order_id GROUP BY p.id,p.name,p.stock ORDER BY sold DESC,p.id""")

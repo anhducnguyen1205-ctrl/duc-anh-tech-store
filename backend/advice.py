@@ -37,14 +37,43 @@ KIND_PATTERNS = {
 }
 
 
-def extract_kinds(text):
+def extract_kinds(text, *, include_bundle=False):
     q = plain(text)
     kinds = {key for key, pat in KIND_PATTERNS.items() if re.search(r"\b(?:" + pat + r")\b", q)}
     if "mousepad" in kinds:
         kinds.discard("mouse")
-    if re.search(r"\b(combo|setup|phoi bo|tron bo)\b", q):
+    if not include_bundle and re.search(r"\b(combo|setup|phoi bo|tron bo)\b", q):
         kinds.clear()
     return kinds
+
+
+def bundle(products, question, ceiling, group):
+    """Select one available item per requested category within the total ceiling."""
+    text = plain(question)
+    kinds = extract_kinds(question, include_bundle=True)
+    if (len(kinds)<2 or ceiling is None or re.search(r"\b(hoac|hay|so sanh|vs)\b",text)
+            or not re.search(r"\b(va|kem|cung|combo|tron bo|tong|voi)\b|[+&,]",text)):
+        return None
+    pools = {kind:[] for kind in KIND_PATTERNS if kind in kinds}
+    for product in candidates(products,question,ceiling,group):
+        key = group(product)["key"]
+        if key in pools:
+            pools[key].append(product)
+    if not all(pools.values()) or len(pools)>4:
+        return []
+    selected = [min(pool,key=lambda p:p["price"]) for pool in pools.values()]
+    spare = ceiling-sum(p["price"] for p in selected)
+    if spare < 0:
+        return []
+    purpose = "hoc-tap" if "hoc" in text else "gaming-pc" if "game" in text or "gaming" in text else None
+    if purpose:
+        for i,pool in enumerate(pools.values()):
+            limit = selected[i]["price"]+spare
+            matches = [p for p in pool if purpose in p.get("use_cases",[]) and p["price"]<=limit]
+            if matches:
+                selected[i] = min(matches,key=lambda p:p["price"])
+                spare = limit-selected[i]["price"]
+    return selected
 
 
 def merge_history_question(current, history):

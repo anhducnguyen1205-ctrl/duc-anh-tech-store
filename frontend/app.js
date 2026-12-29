@@ -8499,6 +8499,7 @@
                     onerror="this.onerror=null;this.src=window.getProductFallbackImg(this.dataset.name)"
                   />
                   <span class="order-item-name">${escapeHtml(itemName)} <span class="order-item-qty">× ${it.quantity}</span>
+                    ${it.returned_quantity ? `<small>Đã hoàn tiền ${Number(it.returned_quantity)} chiếc</small>` : ""}
                     ${renderOrderItemWarranty(it)}
                   </span>
                 </div>
@@ -8518,6 +8519,7 @@
               }
               <div>
                 Tổng tiền: <strong style="font-size:1.05rem; color:var(--accent);">${formatVND(ord.total_amount)}</strong>
+                ${ord.refunded_amount ? `<div>Đã hoàn ${formatVND(ord.refunded_amount)} · Còn lại ${formatVND(ord.total_amount-ord.refunded_amount)}</div>` : ""}
               </div>
             </div>
             <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">

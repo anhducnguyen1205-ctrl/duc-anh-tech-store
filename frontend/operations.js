@@ -54,9 +54,10 @@ window.installOperations = function (api, escape, date, money, reload) {
         item.innerHTML =
           '<div class="ops-service-top">' +
             '<div><strong>' + escape(r.order_code) + '</strong> · ' +
-            '<span class="order-service-tag is-' + escape(r.status) + '">' + (refund ? "Hoàn " + escape(money(r.total_amount)) : "Đổi hàng") + '</span> ' +
+            '<span class="order-service-tag is-' + escape(r.status) + '">' + (refund ? "Hoàn " + escape(money(r.refund_amount ?? r.total_amount)) : "Đổi hàng") + '</span> ' +
             '<span class="ops-service-status">' + escape(status[r.status] || r.status) + '</span></div>' +
           '</div>' +
+          (r.items||[]).map(i=>'<div class="ops-service-reason">'+escape(i.name)+' × '+Number(i.quantity)+'</div>').join('') +
           '<div class="ops-service-reason">Lý do: ' + escape(r.reason || "—") + '</div>' +
           (r.refund_info ? '<div class="ops-service-reason">Nhận hoàn tiền: <strong>' + escape(r.refund_info) + '</strong></div>' : '') +
           (r.resolution_note ? '<div class="ops-service-reason">Ghi chú xử lý: ' + escape(r.resolution_note) + '</div>' : '');
@@ -76,11 +77,11 @@ window.installOperations = function (api, escape, date, money, reload) {
                 note = input.trim();
               } else {
                 const question = cancelled ? "Đã hoàn tiền toàn bộ cho khách bên ngoài hệ thống? Đơn đã hủy nên doanh thu và tồn kho giữ nguyên."
-                  : refund ? "Đã hoàn tiền toàn bộ cho khách bên ngoài hệ thống? Thao tác này sẽ trừ doanh thu."
+                  : refund ? "Đã hoàn "+money(r.refund_amount ?? r.total_amount)+" cho khách bên ngoài hệ thống? Thao tác này sẽ trừ doanh thu."
                   : button.textContent+" · "+r.order_code+"?";
                 if (!confirm(question)) return;
               }
-              const restock = !cancelled && result === "resolved" && refund && confirm("Đã nhận lại đầy đủ hàng có thể bán? Chọn OK để cộng lại kho, Hủy để giữ nguyên kho.");
+              const restock = !cancelled && result === "resolved" && refund && confirm("Đã nhận lại đúng số lượng và màu trong yêu cầu, đủ điều kiện bán lại? Chọn OK để cộng lại kho, Hủy để giữ nguyên kho.");
               button.disabled = true;
               try {
                 await api("/api/admin/service/"+r.id,{method:"PATCH",body:JSON.stringify({status:result,restock,note:note||undefined})});

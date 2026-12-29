@@ -28,9 +28,11 @@ const fixtures = {
  "/api/ai/compatibility":{source:"local",status:"need_more_info",status_label:"Cần xác nhận",answer:"Demo USB-C",specs:"USB-C • 65 W"},
  "/api/products":[demo,{...demo,id:2,name:"Mouse Demo"}], "/api/products/1":demo,
  "/api/admin/receipts":[{ref:"PN-001",supplier:"Đức Anh",full_name:"Demo",created_at:"2026-12-01T02:00:00Z",quantity:2,total:200000,items:[{product_id:1,product_name:demo.name,cost:100000,quantity:2}]}],
+ "/api/admin/latest-costs":[{product_id:2,color_id:"purple",cost:160000},{product_id:2,color_id:"white",cost:130000}],
  "/api/admin/combo-costs":[{sku:"DAT-49",name:"Combo",price:990000,cost:785000}],
  "/api/admin/stock-profit":{covered:1,missing:1,revenue:750000,cost:500000},
- "/api/admin/dashboard":{"profit":{covered:1,missing:0,revenue:750000,cost:500000},kpi:{pending_revenue:50000,total_revenue:100000}},
+ "/api/admin/dashboard":{"profit":{covered:1,missing:0,revenue:750000,cost:500000},
+   kpi:{pending_revenue:50000,total_revenue:100000,low_stock_count:2,low_stock_color_count:2}},
  "/api/admin/operations":{sales:[{name:"Mouse",stock:2,sold:1}],requests:[],soon:[],actions:[],stock:[],chat:{total:5,fallback:2}},
  "/api/admin/orders":[{id:1,delivery_method:"pickup",status:"completed",payment_method:"cod",items:[]},
    {id:2,order_code:"DA1002",delivery_method:"pickup",status:"cancelled",payment_method:"vietqr",
@@ -38,13 +40,21 @@ const fixtures = {
    {id:3,delivery_method:"delivery",status:"pending",payment_method:"cod",shipping_type:"express_morning",
     fast_label:"Giao nhanh buổi sáng · Dự kiến trước 11:00 ngày 29/12/2026",total_amount:400000,items:[]}],
  "/api/orders/my-orders":[{id:1,order_code:"DA1001",delivery_method:"pickup",status:"pending",payment_method:"vietqr",
-    payment_status:"unpaid",total_amount:400000,items:[],vietqr_url:"test.jpg",pickup_expires_at:"2027-02-01T13:00:00Z"}],
+    payment_status:"unpaid",total_amount:400000,items:[],vietqr_url:"test.jpg",pickup_expires_at:"2027-02-01T13:00:00Z"},
+   {id:2,order_code:"DA1002",status:"completed",payment_method:"cod",total_amount:540000,discount_amount:60000,
+    items:[{id:7,product_name:"Mouse · Tím",quantity:2,price:200000},{id:8,product_name:"Mouse · Đen",quantity:1,price:200000}]}],
  "/api/orders/1/payment-status":{order_id:1,status:"pending",payment_status:"unpaid"},
  "/api/admin/reservations":[{id:1,product_name:"Mouse",status:"Hết hạn"}],
  "/api/chat":{reply:"Test reply",event_id:eventId,recommended_products:[demo]},
  "/api/admin/chat-conversion":{window_days:7,summary:chatStats,sources:[{...chatStats,source:"fallback"}],
    products:[{...chatStats,product_id:1,product_name:"Keyboard Demo <Test>"}]}
 };
+if(location.pathname.endsWith("admin.html")){
+  fixtures["/api/products"]=[demo,{...demo,id:2,sku:"DAT-02",name:"Mouse Demo",stock:9,colors:[
+    {id:"black",name:"Đen",stock:5},{id:"purple",name:"Tím",stock:4},{id:"white",name:"Trắng",stock:0}]},
+    {...demo,id:3,sku:"DAT-49",name:"Combo",stock:0,component_ids:[1,2]},
+    {...demo,id:4,sku:"DAT-04",name:"Headset",stock:5}];
+}
 window.fetch = async (url, options={}) => {
  const key = new URL(url,location.href).pathname;
  if(key==="/api/chat" && innerWidth>768){
@@ -82,7 +92,17 @@ window.fetch = async (url, options={}) => {
  }
  if(key==="/api/admin/receipts" && options.method==="POST"){
    window.savedReceipt=JSON.parse(options.body);
+   const mouse=fixtures["/api/products"][1];
+   for(const line of savedReceipt.items.filter(i=>i.product_id===mouse.id)){
+     mouse.colors.find(c=>c.id===line.color_id).stock+=line.quantity;
+     mouse.stock+=line.quantity;
+   }
+   fixtures["/api/admin/dashboard"].kpi.low_stock_color_count=mouse.colors.filter(c=>c.stock<5).length;
    return new Response(JSON.stringify({id:2}));
+ }
+ if(key==="/api/orders/2/service" && options.method==="POST"){
+   window.returnRequest=JSON.parse(options.body);
+   return new Response(JSON.stringify({ok:true,refund_amount:180000}));
  }
  return new Response(JSON.stringify(fixtures[key] ?? []),{headers:{"Content-Type":"application/json"}});
 };
@@ -121,6 +141,12 @@ window.addEventListener("load",async ()=>{
        const warehouse=profile.role==="warehouse";
        assert(elem(".tab-panel.active").id===(warehouse?"tab-retail":"tab-orders"),"staff tab");
        assert(!elem("#stockProfit") && Boolean(elem("#receiptForm"))===warehouse,"staff permissions");
+       assert(Boolean(elem("#stockAlerts"))===warehouse,"warehouse alerts only");
+       if(warehouse){
+         elem("#stockAlerts summary").click();
+         elem("[data-stock-add]").click();
+         assert(elem(".stock-name").value.endsWith("Trắng") && !window.savedReceipt,"warehouse draft");
+       }
        assert(elem("[data-tab=customers]").style.display==="none","restricted navigation");
        assert(!elem("[data-reconcile]"),"staff cannot reconcile");
        assert(elem("[data-tab=advice]").style.display==="none" && !window.reportPeriod,"staff report hidden");
@@ -136,13 +162,45 @@ window.addEventListener("load",async ()=>{
      elem('[data-period="all"]').click();
      await wait();
      assert(window.reportPeriod==="all" && elem("#adviceRate"),"all periods");
-     elem("[data-tab=retail]").click();
+     assert(elem("#kpiLowStock").textContent==="2" && elem("#kpiStockBadge").textContent.includes("2 màu"),"stock KPI");
+     elem("#kpiLowStockCard").click();
      await wait();
      assert(elem("#receiptForm") && !elem("#dealForm") && elem("#pageTitle").textContent==="Nhập kho","retail admin");
      assert(elem("#dashboardProfit").textContent.includes("33,33%"),"profit margin");
      assert(elem("#comboCosts").textContent.includes("205.000"),"combo profit");
      assert(elem("#profitNumbers").textContent.includes("250.000"),"gross profit");
      const setValue=(input,value)=>{ input.value=value; input.dispatchEvent(new Event("input",{bubbles:true})); };
+     assert(elem("#stockAlerts").open && document.querySelectorAll(".stock-alert-row").length===3,"two colors and one plain item");
+     assert(elem(".stock-alert-row").textContent.includes("Hết hàng") && !elem("#stockAlertList").textContent.includes("Combo"),"empty first and no kits");
+     assert(elem("#stockAlertList").scrollWidth<=elem("#stockAlertList").clientWidth+1,"alert list width");
+     setValue(elem("#findStockAlert"),"trang");
+     assert(document.querySelectorAll(".stock-alert-row").length===1,"search by unaccented color");
+     elem("[data-stock-add]").click();
+     setValue(elem(".stock-qty"),"3");
+     assert(elem("[data-stock-add]").textContent==="Xem dòng đã thêm","draft item indicator");
+     elem("[data-stock-add]").click();
+     assert(document.querySelectorAll(".stock-line").length===1 && elem(".stock-qty").value==="3"
+       && elem(".stock-balance").textContent.includes("Trắng · Tồn 0 → 3"),"reuse selected color without resetting");
+     elem("[data-tab=products]").click();
+     elem("#lowStockFilterBtn").click();
+     assert(document.querySelectorAll("#productsTableBody tr").length===2 && elem('[data-stock-alert="2"]').textContent.includes("2 màu"),"product filter includes low color");
+     elem('[data-stock-alert="2"]').click();
+     assert(elem("#findStockAlert").value==="DAT-02" && document.querySelectorAll(".stock-alert-row").length===2,"product scope");
+     document.querySelectorAll("[data-stock-add]")[1].click();
+     const draft=document.querySelectorAll(".stock-line");
+     assert(draft.length===2 && draft[0].querySelector(".stock-qty").value==="3"
+       && draft[1].querySelector(".stock-name").value.endsWith("Tím") && !window.savedReceipt,"two colors in draft");
+     assert(draft[0].querySelector(".stock-balance").textContent.includes("130.000")
+       && draft[1].querySelector(".stock-balance").textContent.includes("160.000"),"per-color last receipt cost");
+     setValue(elem("#receiptForm [name=supplier]"),"Demo");
+     draft.forEach(line=>setValue(line.querySelector(".stock-cost"),"100000"));
+     elem("#receiptForm").requestSubmit();
+     elem("#confirmOkBtn").click();
+     await wait();
+     assert(savedReceipt.items.map(i=>i.color_id).join(",")==="white,purple","correct color identifiers");
+     assert(elem("#kpiStockBadge").textContent.includes("1 màu") && !elem("#stockAlertList").textContent.includes("Tím"),"updated after receipt");
+     window.savedReceipt=null;
+     elem("#lowStockFilterBtn").click();
      setValue(elem("#findReceipt"),"duc anh");
      assert(elem(".stock-entry summary").textContent.includes("PN-001"),"supplier filter");
      setValue(elem("#receiptForm [name=supplier]"),"Demo");
@@ -421,6 +479,21 @@ window.addEventListener("load",async ()=>{
      assert(!JSON.parse(localStorage.getItem("dat_cart"))[0].chatEventId && interactions.length===3,"ordinary add");
      window.openTrackOrderModal();
      await wait();
+     const service=elem('[data-service="2"]');
+     service.closest("details").open=true;
+     const changeService=(input,value)=>{input.value=value;input.dispatchEvent(new Event("change",{bubbles:true}));};
+     changeService(service.elements.kind,"refund");
+     changeService(service.elements.refund_method,"store");
+     service.querySelector("[data-return-all]").click();
+     assert(service.querySelector(".refund-estimate").textContent.includes("540.000"),"whole order credit");
+     service.querySelector("[data-return-all]").click();
+     changeService(service.querySelector("[data-return-id='7']"),"1");
+     assert(service.querySelector(".refund-estimate").textContent.includes("180.000"),"discounted line credit");
+     service.elements.reason.value="Lỗi sản phẩm";
+     service.requestSubmit();
+     await wait();
+     assert(window.returnRequest?.items.length===1 && returnRequest.items[0].order_item_id===7
+       && returnRequest.items[0].quantity===1,"request selected color and quantity");
      elem("[data-rescan-vietqr]").click();
      await wait();
      assert(elem("#checkoutSuccessView .vietqr-card") && elem("#confirmTransferBtn"),"unpaid QR");

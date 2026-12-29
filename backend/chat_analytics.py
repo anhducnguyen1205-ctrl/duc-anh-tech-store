@@ -77,6 +77,8 @@ def report(cur, period):
         LEFT JOIN chat_recommendations r ON r.event_id=m.id
         LEFT JOIN chat_conversions c ON c.event_id=r.event_id AND c.product_id=r.product_id
         LEFT JOIN orders o ON o.id=c.order_id AND o.status NOT IN ('cancelled','Đã hủy') AND NOT o.refunded
+            AND EXISTS (SELECT 1 FROM order_items oi WHERE oi.order_id=o.id
+                        AND oi.product_id=c.product_id AND oi.quantity>oi.returned_quantity)
         WHERE %s::int IS NULL OR m.created_at >=
             (((now() AT TIME ZONE 'Asia/Ho_Chi_Minh')::date - (%s::int - 1))::timestamp
                 AT TIME ZONE 'Asia/Ho_Chi_Minh')
