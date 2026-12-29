@@ -163,8 +163,15 @@ def _sync_cloud_catalog_data():
                 from scripts.seed_opening_stock import seed as seed_opening
                 seed_opening(cur)
                 logging.info("Đã đồng bộ phiếu tồn đầu kỳ theo màu trên cloud DB.")
+
+            cur.execute("SELECT COUNT(*) AS cnt FROM products WHERE COALESCE(video_id, '') <> ''")
+            video_cnt = int((cur.fetchone() or {}).get("cnt") or 0)
+            if video_cnt == 0:
+                from scripts.seed_product_videos import seed as seed_videos
+                updated_videos = seed_videos(cur)
+                logging.info("Đã đồng bộ video YouTube cho %s sản phẩm trên cloud DB.", updated_videos)
     except Exception:
-        logging.exception("Không thể đồng bộ tự động màu sản phẩm / tồn đầu kỳ")
+        logging.exception("Không thể đồng bộ tự động màu sản phẩm / tồn đầu kỳ / video")
 
 
 @asynccontextmanager
