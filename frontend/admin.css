@@ -1270,7 +1270,8 @@ textarea {
 
 .order-filters {
   display: grid;
-  grid-template-columns: minmax(150px, 1.3fr) minmax(0, 1fr) minmax(0, 1.1fr) minmax(0, 0.85fr) auto;
+  grid-template-columns: minmax(160px, 1.3fr) minmax(0, 1fr) minmax(0, 1.05fr) minmax(0, 0.9fr) minmax(155px, 1.05fr) auto;
+  align-items: center;
 }
 
 .order-filters .search-box,
@@ -1278,6 +1279,35 @@ textarea {
   width: 100%;
   min-width: 0;
   max-width: none;
+}
+
+.order-filters .form-input,
+.order-filters .form-select {
+  background-color: #f8fafc;
+  border-color: #cbd5e1;
+}
+
+.order-filters .form-input:focus,
+.order-filters .form-select:focus {
+  background-color: #ffffff;
+}
+
+.order-filters .form-select.is-filtered {
+  background-color: #ffffff;
+  border-color: #94a3b8;
+  font-weight: 600;
+}
+
+.order-filters .form-select.is-priority {
+  background-color: #fff1f2;
+  border-color: #fda4af;
+  color: #9f1239;
+  font-weight: 700;
+}
+
+.order-filters .order-clear-filters {
+  white-space: nowrap;
+  justify-self: end;
 }
 
 .order-clear-filters[hidden],
@@ -1646,6 +1676,36 @@ textarea {
   background: linear-gradient(135deg, var(--emerald-soft), var(--amber-soft));
   color: var(--emerald);
   border: 1px solid rgba(5, 150, 105, 0.25);
+}
+
+.badge-overdue[hidden], .order-overdue-note[hidden] { display: none; }
+
+.badge-overdue {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 8px;
+  border-radius: 999px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  background: #fff1f2;
+  color: #be123c;
+  border: 1px solid #fecdd3;
+  vertical-align: middle;
+}
+
+.order-date.is-overdue {
+  color: #be123c;
+  font-weight: 600;
+}
+
+.order-overdue-note {
+  margin-top: 6px;
+  padding: 6px 10px;
+  border-radius: 8px;
+  background: #fff1f2;
+  color: #9f1239;
+  border: 1px solid #fecdd3;
+  font-size: 0.82rem;
 }
 
 .badge-pay {

@@ -888,6 +888,61 @@
     </button>
   </div>
 
+  <dialog id="quickColorDialog" class="quick-color" aria-labelledby="quickColorTitle" aria-describedby="quickColorName">
+    <header class="modal-header">
+      <h2 id="quickColorTitle" class="modal-title">Chọn màu</h2>
+      <button type="button" class="modal-close" aria-label="Đóng">&times;</button>
+    </header>
+    <div class="quick-color-body">
+      <div class="quick-color-product">
+        <button type="button" id="quickColorPreview" aria-haspopup="dialog" aria-controls="quickColorZoom">
+          <img id="quickColorImage" alt="" width="220" height="164" />
+          <i data-lucide="zoom-in" aria-hidden="true"></i>
+        </button>
+        <div>
+          <h3 id="quickColorName"></h3>
+          <strong id="quickColorPrice"></strong>
+          <div class="quick-color-meta">
+            <span id="quickColorStock"></span>
+            <span><i data-lucide="shield-check" aria-hidden="true"></i><span id="quickColorWarranty"></span></span>
+          </div>
+          <div id="quickColorSavings" hidden></div>
+        </div>
+      </div>
+      <div id="quickColorOptions"></div>
+      <section id="quickColorSummary" aria-labelledby="quickColorSummaryTitle" hidden>
+        <h3 id="quickColorSummaryTitle">Các món đã chọn</h3>
+        <div id="quickColorParts"></div>
+      </section>
+    </div>
+    <footer class="quick-color-actions">
+      <div id="quickColorNotice" role="status" hidden></div>
+      <div class="quick-color-quantity">
+        <span id="quickQtyLabel">Số lượng</span>
+        <div class="qty-stepper" role="group" aria-labelledby="quickQtyLabel">
+          <button type="button" id="quickQtyDec" aria-label="Giảm số lượng">−</button>
+          <span id="quickQtyVal" aria-live="polite">1</span>
+          <button type="button" id="quickQtyInc" aria-label="Tăng số lượng">+</button>
+        </div>
+      </div>
+      <div class="quick-color-total">
+        <span>Thành tiền</span>
+        <strong id="quickColorTotal" aria-live="polite"></strong>
+      </div>
+      <div class="quick-color-buttons">
+        <button type="button" class="btn-outline" id="quickColorAdd">
+          <i data-lucide="shopping-cart" aria-hidden="true"></i>Thêm vào giỏ
+        </button>
+        <button type="button" class="btn-primary" id="quickColorBuy">Mua ngay</button>
+      </div>
+    </footer>
+  </dialog>
+  <dialog id="quickColorZoom" aria-labelledby="quickZoomCaption">
+    <button type="button" class="modal-close" aria-label="Đóng ảnh phóng to">&times;</button>
+    <img id="quickZoomImage" alt="" />
+    <div id="quickZoomCaption"></div>
+  </dialog>
+
   <div class="drawer-backdrop" id="cartDrawerBackdrop"></div>
   <aside class="cart-drawer" id="cartDrawer" role="dialog" aria-modal="true" aria-labelledby="cartDrawerTitle" inert>
     <div class="cart-drawer-header">
@@ -1038,7 +1093,7 @@
               <span class="auth-input-icon" aria-hidden="true">
                 <i data-lucide="phone" width="16" height="16" stroke-width="1.75"></i>
               </span>
-              <input type="tel" id="regPhone" class="form-input auth-clean-input" placeholder="03xx / 09xx..." autocomplete="tel" required />
+              <input type="tel" id="regPhone" class="form-input auth-clean-input" placeholder="0912 345 678" maxlength="30" autocomplete="tel" required />
             </div>
           </div>
 
@@ -1171,7 +1226,7 @@
             </div>
             <div class="form-group">
               <label class="form-label" for="profilePhone">Số điện thoại</label>
-              <input type="tel" id="profilePhone" class="form-input" placeholder="Số điện thoại..." required />
+              <input type="tel" id="profilePhone" class="form-input" placeholder="0912 345 678" maxlength="30" autocomplete="tel" required />
             </div>
             <div class="form-group">
               <label class="form-label" for="profileAddressTrigger">Địa chỉ giao hàng mặc định</label>
@@ -1413,7 +1468,7 @@
             <!-- Ghi chú -->
             <div class="form-group" style="margin-bottom: 0;">
               <label class="form-label" for="coNote">Ghi chú đơn hàng (tùy chọn)</label>
-              <input type="text" id="coNote" class="form-input" placeholder="VD: Giao giờ hành chính, xuất hóa đơn, giữ màu đen..." />
+              <input type="text" id="coNote" class="form-input" autocomplete="off" placeholder="VD: Giao giờ hành chính, xuất hóa đơn, giữ màu đen..." />
             </div>
           </div>
 
@@ -1820,7 +1875,7 @@
               </div>
               <div class="o2o-field">
                 <label for="holdPhone">Số điện thoại</label>
-                <input type="tel" id="holdPhone" name="phone" placeholder="VD: 0901 234 567" required />
+                <input type="tel" id="holdPhone" name="phone" placeholder="VD: 0901 234 567" maxlength="30" autocomplete="tel" required />
               </div>
             </div>
 
@@ -1916,7 +1971,7 @@
 
   <!-- Scripts -->
   <script src="vietnam-addresses.js"></script>
-  <script src="https://unpkg.com/lucide@0.474.0/dist/umd/lucide.min.js"></script>
+  <script src="vendor/lucide-0.474.0.min.js"></script>
   <script src="api-config.js"></script>
   <script src="guest.js"></script>
   <script src="store-tools.js"></script>

@@ -527,6 +527,43 @@ class Shop(unittest.TestCase):
         session = m.login_user(m.LoginRequest(identifier="new@example.test",password="Example123!"))
         self.assertEqual(m._load_user_from_token(session["token"])["email"],"new@example.test")
 
+    def test_bad_phone_does_not_reserve_stock_or_create_order(self):
+        for phone in ("abc", "", "090123456", "0123456789", "09123456789", "abc0912345678", "+85912345678"):
+            with self.subTest(phone=phone):
+                self.reject(400, self.order, customer_phone=phone)
+                self.reject(400, m.create_showroom_reservation, m.ShowroomReservePayload(
+                    customer_name="Test", phone=phone, product_id=1))
+        self.assertEqual(self.stock(), 2)
+        self.q.execute("SELECT COUNT(*) AS n FROM orders")
+        self.assertEqual(self.q.fetchone()["n"], 0)
+        self.order(customer_phone="+84 912-345.678")
+        self.q.execute("SELECT customer_phone FROM orders")
+        self.assertEqual(self.q.fetchone()["customer_phone"], "0912345678")
+
+    def test_account_phone_normalization_and_conflicts(self):
+        signup = m.RegisterRequest(full_name="Customer", email="other@example.test",
+                                   phone="abc", password="Example123!")
+        self.reject(400, m.register_user, signup)
+        profile = m.ProfileUpdateRequest(full_name="Test", phone="abc")
+        self.reject(400, m.update_profile, profile, self.user)
+        signup.phone = "+84 912 345 678"
+        account = m.register_user(signup)["user"]
+        self.assertEqual(account["phone"], "0912345678")
+        self.reject(400, self.register)
+        profile.phone = "84 912.345.678"
+        self.reject(400, m.update_profile, profile, self.user)
+        self.assertEqual(m.update_profile(profile, account)["user"]["phone"], "0912345678")
+        session = m.login_user(m.LoginRequest(identifier="+84 912-345-678", password=signup.password))
+        self.assertEqual(session["user"]["id"], account["id"])
+
+    def test_legacy_formatted_phone(self):
+        account = self.register()["user"]
+        self.q.execute("UPDATE users SET phone='+84 (912) 345-678' WHERE id=%s", (account["id"],))
+        self.reject(400, m.register_user, m.RegisterRequest(full_name="Other", email="other@example.test",
+                    phone="0912345678", password="Example123!"))
+        session = m.login_user(m.LoginRequest(identifier="0912345678", password="Example123!"))
+        self.assertEqual(session["user"]["id"], account["id"])
+
     def test_04_guest(self):
         self.reject(401,m.get_current_user,None)
 

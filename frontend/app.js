@@ -738,7 +738,13 @@
 
     document.addEventListener("keydown", (e) => {
       if (e.key === "Escape") {
-        if (document.getElementById("reviewPlayer")?.open) return;
+        const zoom = document.getElementById("quickColorZoom");
+        if (zoom.open) {
+          e.preventDefault();
+          zoom.close();
+          return;
+        }
+        if (document.getElementById("reviewPlayer")?.open || document.getElementById("quickColorDialog").open) return;
         if (document.getElementById("galleryLightbox")?.classList.contains("open")) {
           e.preventDefault();
           closeGalleryLightbox();
@@ -849,7 +855,7 @@
     saveCart(cart);
   }
 
-  function renderDetailColors(product, selected) {
+  function renderColorChoices(product, selected, showStock = false) {
     const groups = colorGroups(product).filter(group => group.colors.length > 1);
     if (!groups.length) return "";
     return `<div class="detail-colors">${groups.map(group => {
@@ -858,10 +864,180 @@
         <div class="color-choices">${group.colors.map(c => `
           <button type="button" class="color-choice" data-part="${group.product_id}" data-color="${escapeHtml(c.id)}"
             aria-pressed="${selected[group.product_id] === c.id}" ${c.stock ? "" : "disabled"}>
-            <img src="${escapeHtml(c.images[0])}" alt=""><span>${escapeHtml(c.name)}${c.stock ? "" : "<small>Hết hàng</small>"}</span>
+            <img src="${escapeHtml(c.images[0])}" alt="">
+            <span>${escapeHtml(c.name)}${!c.stock ? "<small>Hết hàng</small>" : showStock
+              ? `<small class="${c.stock < 5 ? "is-low" : ""}">${c.stock < 5 ? "Chỉ còn" : "Còn"} ${Number(c.stock)}</small>` : ""}</span>
           </button>`).join("")}</div>
       </fieldset>`;
     }).join("")}</div>`;
+  }
+
+  function bindColorChoices(container, product, initial, onChange) {
+    const choices = container.querySelector(".detail-colors");
+    if (!choices) return;
+    let selected = initial;
+    choices.addEventListener("click", event => {
+      const button = event.target.closest("[data-color]");
+      if (!button || button.disabled || button.getAttribute("aria-pressed") === "true") return;
+      const next = colorSelection(product, { ...selected, [button.dataset.part]:button.dataset.color });
+      if (next.incomplete || !next.stock) return;
+      selected = next.ids;
+      for (const choice of button.closest("fieldset").querySelectorAll("[data-color]")) {
+        choice.setAttribute("aria-pressed", String(choice === button));
+      }
+      onChange(next, Number(button.dataset.part));
+    });
+  }
+
+  function previewQuickColor(img, src, name) {
+    img.alt = name;
+    if (img.getAttribute("src") === src) return;
+    img.onload = () => {
+      if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        img.animate([{opacity:0.35, transform:"scale(.96)"}, {opacity:1, transform:"scale(1)"}],
+          {duration:200, easing:"ease-out"});
+      }
+    };
+    img.src = src;
+  }
+
+  function zoomQuickColor(img) {
+    const viewer = document.getElementById("quickColorZoom");
+    document.getElementById("quickZoomImage").src = img.src;
+    document.getElementById("quickZoomCaption").textContent = img.alt;
+    viewer.onclick = event => {
+      if (event.target === viewer || event.target.closest("button, img")) viewer.close();
+    };
+    viewer.showModal();
+  }
+
+  function quickColorParts(product, selected) {
+    return (product.component_ids || []).map(id => {
+      const item = state.productCacheById.get(id);
+      const group = product.color_parts?.find(g => g.product_id === id);
+      const color = group?.colors.find(c => c.id === selected[id]);
+      return {
+        id, name:group?.name || item?.name || `Sản phẩm #${id}`,
+        price:item?.price, image:color?.images[0] || item?.image, color,
+      };
+    });
+  }
+
+  function renderQuickColorParts(container, parts) {
+    container.innerHTML = parts.map(part => `
+      <button type="button" data-preview-part="${part.id}" aria-haspopup="dialog" aria-controls="quickColorZoom"
+        ${part.image ? "" : "disabled"}>
+        <img alt="" width="60" height="54">
+        <span>${escapeHtml(part.name)}<strong></strong></span>
+      </button>`).join("");
+    container.onclick = event => {
+      const part = event.target.closest("[data-preview-part]");
+      if (part) zoomQuickColor(part.querySelector("img"));
+    };
+  }
+
+  function openQuickColorDialog(product) {
+    const dialog = document.getElementById("quickColorDialog");
+    const options = document.getElementById("quickColorOptions");
+    const add = document.getElementById("quickColorAdd");
+    const buy = document.getElementById("quickColorBuy");
+    const dec = document.getElementById("quickQtyDec");
+    const inc = document.getElementById("quickQtyInc");
+    const notice = document.getElementById("quickColorNotice");
+    const stock = document.getElementById("quickColorStock");
+    const image = document.getElementById("quickColorImage");
+    const partsBox = document.getElementById("quickColorParts");
+    const savings = document.getElementById("quickColorSavings");
+    const isKit = Boolean(product.component_ids?.length);
+    let selection = colorSelection(product, {}, true);
+    let quantity = 1;
+    let parts = quickColorParts(product, selection.ids);
+    document.getElementById("quickColorTitle").textContent = isKit ? "Chọn màu cho combo" : "Chọn màu";
+    document.getElementById("quickColorName").textContent = product.name;
+    document.getElementById("quickColorPrice").textContent = formatVND(product.price);
+    document.getElementById("quickColorWarranty").textContent = getDetailPolicy(product).title;
+    document.getElementById("quickColorPreview").onclick = () => zoomQuickColor(image);
+    document.getElementById("quickColorSummary").hidden = !isKit;
+    renderQuickColorParts(partsBox, parts);
+    options.innerHTML = renderColorChoices(product, selection.ids, true);
+
+    function updateQuantity(requested) {
+      const cart = getCart();
+      const key = cartKey(product.id, selection.ids);
+      const existing = cart.find(item => cartKey(item.id, item.colorIds) === key)?.quantity || 0;
+      const available = remainingStock(product, selection, cart);
+      quantity = Math.max(1, Math.min(requested, available));
+      document.getElementById("quickQtyVal").textContent = quantity;
+      document.getElementById("quickColorTotal").textContent = formatVND(product.price * quantity);
+      dec.disabled = quantity <= 1;
+      inc.disabled = quantity >= available;
+      add.disabled = available < quantity;
+      // Buy now reuses units already in the cart, just like the product detail page.
+      buy.disabled = Math.max(0, quantity - existing) > available;
+
+      savings.hidden = !isKit || parts.some(part => !Number.isFinite(part.price));
+      if (!savings.hidden) {
+        const retail = parts.reduce((sum, part) => sum + part.price, 0) * quantity;
+        const saved = retail - product.price * quantity;
+        savings.innerHTML = `Tổng giá mua lẻ ${formatVND(retail)}${saved > 0
+          ? ` <strong>Tiết kiệm ${formatVND(saved)}</strong>` : ""}`;
+      }
+      const messages = [];
+      if (available < 1) messages.push("Không thể thêm vì giỏ đã đủ số lượng còn trong kho.");
+      else if (requested > available) messages.push(`Đã giảm số lượng còn ${quantity} theo tồn kho.`);
+      else if (available < selection.stock) messages.push(`Có thể thêm tối đa ${available} vào giỏ.`);
+      if (existing) messages.push(`Giỏ có ${existing}. Mua ngay sẽ tính ${Math.max(existing, quantity)} cho lựa chọn này và thanh toán cả giỏ.`);
+      else if (cart.length && !buy.disabled) messages.push("Mua ngay sẽ thanh toán cả giỏ.");
+      notice.textContent = messages.join(" ");
+      notice.hidden = !messages.length;
+    }
+
+    function updateSelection(next, changedPart) {
+      selection = next;
+      parts = quickColorParts(product, next.ids);
+      const preview = parts.find(part => part.id === changedPart);
+      const caption = preview ? `${preview.name} · ${preview.color.name}`
+        : isKit ? product.name : `${product.name} · ${next.label}`;
+      previewQuickColor(image, preview?.image || next.image || product.images?.[0], caption);
+      for (const part of parts) {
+        const button = partsBox.querySelector(`[data-preview-part="${part.id}"]`);
+        const color = part.color?.name || "Mặc định";
+        if (part.image) previewQuickColor(button.querySelector("img"), part.image, `${part.name} · ${color}`);
+        const low = part.color && part.color.stock < 5;
+        button.querySelector("strong").textContent = low ? `${color} · Chỉ còn ${part.color.stock}` : color;
+      }
+      stock.classList.toggle("is-low", next.stock < 5);
+      stock.textContent = isKit ? `Ghép được ${next.stock} bộ` : `Còn ${next.stock} sản phẩm`;
+      updateQuantity(quantity);
+    }
+
+    function submit(buyNow) {
+      const requested = quantity;
+      updateQuantity(requested);
+      if (quantity !== requested || (buyNow ? buy : add).disabled) return;
+      if (!addToCart(product, quantity, null, buyNow, selection.ids)) return;
+      dialog.close();
+      if (buyNow) openCheckoutModal();
+    }
+
+    bindColorChoices(options, product, selection.ids, updateSelection);
+    updateSelection(selection);
+    dec.onclick = () => updateQuantity(quantity - 1);
+    inc.onclick = () => updateQuantity(quantity + 1);
+    add.onclick = () => submit(false);
+    buy.onclick = () => submit(true);
+    dialog.querySelector(".modal-close").onclick = () => dialog.close();
+    dialog.onclick = event => {
+      if (event.target === dialog) dialog.close();
+    };
+    dialog.onclose = () => {
+      if (dialog.open) return;
+      options.replaceChildren();
+      partsBox.replaceChildren();
+      dec.onclick = inc.onclick = add.onclick = buy.onclick = null;
+    };
+    dialog.showModal();
+    dialog.querySelector(".quick-color-body").scrollTop = 0;
   }
 
   function cartSubtotal(cart) {
@@ -881,27 +1057,51 @@
     }
   }
 
-  function cartStockWarnings(cart) {
+  function stockParts(product) {
+    return product.component_ids?.length ? product.component_ids : [Number(product.id)];
+  }
+
+  function cartDemand(cart) {
     // A retail item can also be part of one or more kits in the same cart.
-    const parts = cart.map(item => {
-      const ids = state.productCacheById.get(Number(item.id))?.component_ids;
-      return ids?.length ? ids : [Number(item.id)];
-    });
     const required = new Map();
     const perColor = new Map();
     for (const line of cart) {
-      for (const colorId of Object.values(line.colorIds || {})) {
-        perColor.set(colorId, (perColor.get(colorId) || 0) + line.quantity);
+      for (const id of stockParts(state.productCacheById.get(Number(line.id)) || line)) {
+        required.set(id, (required.get(id) || 0) + line.quantity);
+      }
+      for (const [id, colorId] of Object.entries(line.colorIds || {})) {
+        const key = `${id}:${colorId}`;
+        perColor.set(key, (perColor.get(key) || 0) + line.quantity);
       }
     }
-    parts.forEach((ids, i) => {
-      for (const id of ids) required.set(id, (required.get(id) || 0) + cart[i].quantity);
-    });
-    return cart.map((item, i) => {
+    return {required, perColor};
+  }
+
+  function remainingStock(product, selection, cart) {
+    if (selection.incomplete) return 0;
+    const {required, perColor} = cartDemand(cart);
+    let available = selection.stock;
+    for (const id of stockParts(product)) {
+      const part = state.productCacheById.get(id);
+      if (part) available = Math.min(available, part.stock - (required.get(id) || 0));
+    }
+    for (const group of colorGroups(product)) {
+      const id = group.product_id;
+      const color = group.colors.find(c => c.id === selection.ids[id]);
+      if (!color) return 0;
+      available = Math.min(available, color.stock - (perColor.get(`${id}:${color.id}`) || 0));
+    }
+    return Math.max(0, available);
+  }
+
+  function cartStockWarnings(cart) {
+    const {required, perColor} = cartDemand(cart);
+    return cart.map(item => {
       if (item.needsColor) return "Hãy chọn màu để tiếp tục. Nếu màu đã bị gỡ, vui lòng thêm lại sản phẩm.";
-      for (const group of colorGroups(state.productCacheById.get(Number(item.id)))) {
+      const product = state.productCacheById.get(Number(item.id));
+      for (const group of colorGroups(product)) {
         const color = group.colors.find(c => c.id === item.colorIds?.[group.product_id]);
-        if (color && perColor.get(color.id) > color.stock) {
+        if (color && perColor.get(`${group.product_id}:${color.id}`) > color.stock) {
           return `Màu ${color.name} chỉ còn ${color.stock} sản phẩm cho cả giỏ.`;
         }
       }
@@ -909,7 +1109,7 @@
         return item.stock > 0 ? `Chỉ còn ${item.stock} sản phẩm. Vui lòng giảm số lượng.`
           : "Đã hết hàng. Vui lòng xóa sản phẩm khỏi giỏ.";
       }
-      for (const id of parts[i]) {
+      for (const id of stockParts(product || item)) {
         const part = state.productCacheById.get(id);
         if (part && required.get(id) > part.stock) {
           return `Chỉ còn ${part.stock} ${part.name} cho cả giỏ. Hãy giảm số lượng món lẻ hoặc combo.`;
@@ -1567,8 +1767,9 @@
             </div>
 
             <div class="product-actions">
-              <button type="button" class="btn-card btn-card-add" ${chooseColor ? "data-open-detail" : "data-add-cart"}="${p.id}" ${outOfStock ? "disabled" : ""}>
-                ${outOfStock ? "Tạm hết hàng" : chooseColor ? "Chọn màu" : `${SVG_ICONS.cartSm}<span>Thêm giỏ</span>`}
+              <button type="button" class="btn-card btn-card-add" data-add-cart="${p.id}"
+                ${chooseColor ? 'aria-haspopup="dialog" aria-controls="quickColorDialog" title="Chọn màu để thêm vào giỏ"' : ""} ${outOfStock ? "disabled" : ""}>
+                ${outOfStock ? "Tạm hết hàng" : `${SVG_ICONS.cartSm}<span>Thêm giỏ</span>`}
               </button>
               <button type="button" class="btn-card btn-card-compare ${isCompared ? "selected" : ""} ${isCompareMismatch ? "is-mismatch" : ""}" data-compare-id="${p.id}" title="${escapeHtml(compareBtnTitle)}">
                 ${isCompared ? `${SVG_ICONS.check}<span>Đã chọn</span>` : `${SVG_ICONS.compare}<span>So sánh</span>`}
@@ -1589,7 +1790,9 @@
     grid.querySelectorAll("[data-add-cart]").forEach((btn) => {
       btn.addEventListener("click", () => {
         const prod = state.productCacheById.get(Number(btn.dataset.addCart));
-        if (prod) addToCart(prod, 1);
+        if (!prod) return;
+        if (colorGroups(prod).some(group => group.colors.length > 1)) openQuickColorDialog(prod);
+        else addToCart(prod, 1);
       });
     });
     grid.querySelectorAll("[data-compare-id]").forEach((btn) => {
@@ -3111,7 +3314,7 @@
               ${saveAmount > 0 ? `<span class="detail-save-badge">Tiết kiệm ${formatVND(saveAmount)}</span>` : ""}
             </div>
 
-            ${renderDetailColors(p, selection.ids)}
+            ${renderColorChoices(p, selection.ids)}
             ${outOfStock ? "" : document.getElementById("detailDeliveryTemplate").innerHTML}
 
             ${
@@ -3390,15 +3593,8 @@
       if (strip) strip.hidden = !multiple && !hasVideo;
     };
     toggleGallery();
-    body.querySelector(".detail-colors")?.addEventListener("click", event => {
-      const button = event.target.closest("[data-color]");
-      if (!button || button.disabled || button.getAttribute("aria-pressed") === "true") return;
-      const next = colorSelection(p, { ...state.detailModal.colorIds, [button.dataset.part]:button.dataset.color });
-      if (next.incomplete || !next.stock) return;
+    bindColorChoices(body, p, selection.ids, next => {
       state.detailModal.colorIds = next.ids;
-      for (const choice of button.closest("fieldset").querySelectorAll("[data-color]")) {
-        choice.setAttribute("aria-pressed", String(choice === button));
-      }
       maxQty = next.stock;
       state.detailModal.qty = Math.min(maxQty, state.detailModal.qty);
       document.getElementById("detailQtyVal").textContent = String(state.detailModal.qty);
@@ -5553,6 +5749,14 @@
     }
   }
 
+  function readMobile(input, onError) {
+    const phone = input.value.replace(/[\s.()\-]+/g, "").replace(/^\+?840?/, "0");
+    if (/^0[35789][0-9]{8}$/.test(phone)) return phone;
+    onError("Nhập số di động Việt Nam hợp lệ, ví dụ 0912 345 678 hoặc +84 912 345 678.");
+    input.focus();
+    return "";
+  }
+
   function clearAuthMessages() {
     [
       "loginErrorBox",
@@ -5895,10 +6099,11 @@
 
       const full_name = (document.getElementById("regFullName")?.value || "").trim();
       const email = (document.getElementById("regEmail")?.value || "").trim();
-      const phone = (document.getElementById("regPhone")?.value || "").trim();
+      const phone = readMobile(document.getElementById("regPhone"), msg => setInlineMsg("registerErrorBox", msg));
+      if (!phone) return;
       const password = (document.getElementById("regPassword")?.value || "").trim();
 
-      if (!full_name || !email || !phone || !password) {
+      if (!full_name || !email || !password) {
         setInlineMsg("registerErrorBox", "Vui lòng điền đầy đủ Họ tên, Email, SĐT và Mật khẩu!");
         return;
       }
@@ -6143,8 +6348,9 @@
       setInlineMsg("profileSuccessBox", "");
 
       const full_name = (document.getElementById("profileFullName")?.value || "").trim();
-      const phone = (document.getElementById("profilePhone")?.value || "").trim();
-      if (!full_name || !phone) {
+      const phone = readMobile(document.getElementById("profilePhone"), msg => setInlineMsg("profileErrorBox", msg));
+      if (!phone) return;
+      if (!full_name) {
         setInlineMsg("profileErrorBox", "Họ tên và số điện thoại không được để trống!");
         return;
       }
@@ -6759,10 +6965,17 @@
   // A house number and delivery notes must never be inferred from this choice.
   let selectedDeliveryArea = null;
   let deliveryOwner = getStoredUser()?.id;
-  window.addEventListener("dat-account", () => {
+  function syncDeliveryOwner() {
     const owner = getStoredUser()?.id;
-    if (deliveryOwner !== owner) selectedDeliveryArea = null;
+    if (deliveryOwner !== owner) {
+      selectedDeliveryArea = null;
+      document.getElementById("coNote").value = "";
+    }
     deliveryOwner = owner;
+  }
+  window.addEventListener("dat-account", syncDeliveryOwner);
+  window.addEventListener("storage", event => {
+    if (!event.key || event.key === "dat_user" || event.key === "user") syncDeliveryOwner();
   });
 
   function deliveryAreaLine(address) {
@@ -7986,7 +8199,7 @@
 
   function initCheckoutModal() {
     checkoutOtp = window.installGuestOtp(document.getElementById("guestCheckoutOtp"),
-      document.getElementById("coEmail"), document.getElementById("coPhone"));
+      document.getElementById("coEmail"), document.getElementById("coPhone"), {readMobile});
     document.getElementById("guestCheckoutBtn").addEventListener("click", () => {
       closeModal("authModal");
       openCheckoutModal(true);
@@ -8125,11 +8338,12 @@
       }
 
       const customer_name = (document.getElementById("coName")?.value || "").trim();
-      const customer_phone = (document.getElementById("coPhone")?.value || "").trim();
+      const customer_phone = readMobile(document.getElementById("coPhone"), msg => setInlineMsg("checkoutErrorBox", msg));
+      if (!customer_phone) return;
       const customer_email = (document.getElementById("coEmail")?.value || "").trim();
       const note = (document.getElementById("coNote")?.value || "").trim();
 
-      if (!customer_name || !customer_phone) {
+      if (!customer_name) {
         setInlineMsg("checkoutErrorBox", "Vui lòng nhập đầy đủ Họ tên và Số điện thoại người nhận!");
         return;
       }
@@ -8224,6 +8438,7 @@
         }
         // Xóa các món vừa đặt khỏi giỏ hàng & đồng bộ tồn kho ngoài trang chủ
         trackFunnelEvent("purchase", { order_id: data.order_id });
+        document.getElementById("coNote").value = "";
         resetFunnelSession();
         resetCheckoutVoucher();
         saveCart([]);
@@ -8716,7 +8931,7 @@
   function initTrackOrderModal() {
     const orderCode = document.getElementById("guestOrderCode");
     const email = document.getElementById("guestOrderEmail");
-    lookupOtp = window.installGuestOtp(document.getElementById("guestLookupOtp"), email, orderCode, true);
+    lookupOtp = window.installGuestOtp(document.getElementById("guestLookupOtp"), email, orderCode, {lookup:true});
     document.getElementById("switchOrderMode").onclick = () => {
       if (!trackState.guest) return openTrackOrderModal("guest");
       if (getAuthToken()) return openTrackOrderModal("my-orders");
@@ -9174,13 +9389,8 @@
           return;
         }
 
-        const phoneDigits = phone.replace(/\D+/g, "");
-        if (phoneDigits.length < 10 || phoneDigits.length > 11) {
-          setFeedback("Số điện thoại không hợp lệ (vui lòng nhập 10–11 chữ số).", "error");
-          showToast("Số điện thoại cần có 10–11 chữ số.", "error");
-          if (phoneInput) phoneInput.focus();
-          return;
-        }
+        const phoneDigits = readMobile(phoneInput, msg => setFeedback(msg, "error"));
+        if (!phoneDigits) return;
 
         const todayISO = getTodayLocalISO();
         if (!visitDate || visitDate < todayISO) {

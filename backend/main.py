@@ -39,6 +39,7 @@ from psycopg2.extras import Json
 from pydantic import BaseModel, Field
 from backend import colors, guest, advice, chat_analytics, commerce, database, delivery, operations, videos, retail, discovery, seo, warranty
 from backend.database import BASE_DIR, get_db
+from backend.phones import USER_PHONE_SQL, check_phone_available, normalize_phone, require_mobile
 from backend.search import search_products
 from backend.catalog import CATEGORIES, CATEGORY_MAP, parse_json_list, _format_vnd_dot
 from backend.comparison import (
@@ -605,11 +606,11 @@ def home(request: Request):
 def register_user(payload: RegisterRequest):
     full_name = payload.full_name.strip()
     email = payload.email.strip().lower()
-    phone = payload.phone.strip()
+    phone = require_mobile(payload.phone)
     address = (payload.address or "").strip()
     password = payload.password.strip()
 
-    if not full_name or not email or not phone:
+    if not full_name or not email:
         raise HTTPException(status_code=400, detail="Vui lòng nhập đầy đủ họ tên, email và số điện thoại!")
     if "@" not in email or "." not in email:
         raise HTTPException(status_code=400, detail="Địa chỉ email không hợp lệ!")
@@ -619,15 +620,10 @@ def register_user(payload: RegisterRequest):
     conn = get_db()
     cur = conn.cursor()
     try:
-        cur.execute(
-            "SELECT id, email, phone FROM users WHERE LOWER(email) = LOWER(%s) OR phone = %s LIMIT 1",
-            (email, phone),
-        )
-        existing = cur.fetchone()
-        if existing:
-            if (existing["email"] or "").lower() == email:
-                raise HTTPException(status_code=400, detail="Email này đã được đăng ký!")
-            raise HTTPException(status_code=400, detail="Số điện thoại này đã được đăng ký!")
+        check_phone_available(cur, phone)
+        cur.execute("SELECT 1 FROM users WHERE LOWER(email) = %s LIMIT 1", (email,))
+        if cur.fetchone():
+            raise HTTPException(status_code=400, detail="Email này đã được đăng ký!")
 
         cur.execute(
             """
@@ -670,17 +666,22 @@ def login_user(payload: LoginRequest):
     conn = get_db()
     cur = conn.cursor()
     try:
+        if "@" in identifier:
+            condition, value = "LOWER(email) = LOWER(%s)", identifier
+        else:
+            number = normalize_phone(identifier)
+            if re.fullmatch(r"0[35789][0-9]{8}", number):
+                condition, value = f"{USER_PHONE_SQL} = %s", number
+            else:
+                condition, value = "phone = %s", identifier
         cur.execute(
-            """
-            SELECT id, full_name, email, phone, address, address_details, password_hash, role
-            FROM users
-            WHERE LOWER(email) = LOWER(%s) OR phone = %s
-            LIMIT 1
-            """,
-            (identifier, identifier),
+            f"""SELECT id, full_name, email, phone, address, address_details, password_hash, role
+                FROM users WHERE {condition} LIMIT 2""",
+            (value,),
         )
+        # If old accounts share a number, require an unambiguous email login.
         row = cur.fetchone()
-        if not row or not verify_password(password, row["password_hash"]):
+        if not row or cur.fetchone() or not verify_password(password, row["password_hash"]):
             raise HTTPException(status_code=401, detail="Email/SĐT hoặc mật khẩu không đúng!")
 
         # Tự động nâng cấp hash mật khẩu cũ (pbkdf2/sha256) sang bcrypt khi đăng nhập thành công
@@ -728,12 +729,12 @@ def update_profile(
     current_user: Dict[str, Any] = Depends(get_current_user),
 ):
     full_name = payload.full_name.strip()
-    phone = payload.phone.strip()
+    phone = require_mobile(payload.phone)
     address = (payload.address or "").strip()
     update_address = "address" in payload.model_fields_set
     details = payload.address_details
 
-    if not full_name or not phone:
+    if not full_name:
         raise HTTPException(status_code=400, detail="Họ tên và số điện thoại không được để trống!")
     if details:
         if not update_address or not address or (details.useOldAddress and not details.district):
@@ -753,12 +754,7 @@ def update_profile(
     conn = get_db()
     cur = conn.cursor()
     try:
-        cur.execute(
-            "SELECT id FROM users WHERE phone = %s AND id <> %s LIMIT 1",
-            (phone, current_user["id"]),
-        )
-        if cur.fetchone():
-            raise HTTPException(status_code=400, detail="Số điện thoại đã được sử dụng bởi tài khoản khác!")
+        check_phone_available(cur, phone, current_user["id"])
 
         cur.execute(
             """
@@ -1798,7 +1794,7 @@ def check_express(payload: DeliveryCheck):
 
 @app.post("/api/guest/otp")
 def request_guest_code(payload: guest.RequestCode):
-    return guest.request_code(payload, get_db, send_email_smtp, normalize_phone, JWT_SECRET)
+    return guest.request_code(payload, get_db, send_email_smtp, JWT_SECRET)
 
 
 @app.post("/api/guest/verify")
@@ -1841,18 +1837,17 @@ def create_order(
         raise HTTPException(status_code=400, detail="Giỏ hàng đang trống!")
 
     customer_name = payload.customer_name.strip()
-    customer_phone = payload.customer_phone.strip()
+    customer_phone = require_mobile(payload.customer_phone)
     customer_email = (payload.customer_email or current_user.get("email") or "").strip()
     is_guest = current_user["role"] == "guest"
     if is_guest:
         customer_email = customer_email.lower()
-        customer_phone = normalize_phone(customer_phone)
         if len(customer_name) > 255:
             raise HTTPException(400, "Tên người nhận quá dài.")
     delivery_method = payload.delivery_method.strip().lower()
     payment_method = payload.payment_method.strip().lower()
 
-    if not customer_name or not customer_phone:
+    if not customer_name:
         raise HTTPException(status_code=400, detail="Vui lòng nhập họ tên và số điện thoại người nhận!")
     if delivery_method not in ALLOWED_DELIVERY_METHODS:
         raise HTTPException(status_code=400, detail="Hình thức nhận hàng không hợp lệ ('delivery' hoặc 'pickup')!")
@@ -4909,16 +4904,12 @@ def _format_reservation_row(row: Dict[str, Any]) -> Dict[str, Any]:
 @app.post("/api/showroom/reserve")
 def create_showroom_reservation(payload: ShowroomReservePayload):
     customer_name = (payload.customer_name or "").strip()
-    raw_phone = (payload.phone or "").strip()
+    digits_phone = require_mobile(payload.phone)
     visit_date = (payload.visit_date or "").strip() or None
     time_slot = (payload.time_slot or "").strip() or None
 
     if not customer_name:
         raise HTTPException(status_code=400, detail="Vui lòng nhập họ và tên.")
-
-    digits_phone = re.sub(r"\D+", "", raw_phone)
-    if len(digits_phone) < 10 or len(digits_phone) > 11:
-        raise HTTPException(status_code=400, detail="Số điện thoại không hợp lệ (vui lòng nhập 10–11 chữ số).")
 
     if visit_date:
         try:
@@ -5009,20 +5000,6 @@ def admin_update_reservation_status(
 WELCOME_COUPON_PREFIX = "DA50-"
 WELCOME_PHONE_USED_ERROR = "Số điện thoại này đã sử dụng ưu đãi chào mừng 50K trước đó."
 CANCELLED_ORDER_STATUSES = ("cancelled", "canceled", "đã hủy", "da huy")
-
-
-def normalize_phone(phone: str) -> str:
-    """Chuẩn hóa số điện thoại Việt Nam về dạng 0xxxxxxxxx để so sánh chống trùng lặp."""
-    if not phone:
-        return ""
-    cleaned = re.sub(r"[\s.\-()]+", "", str(phone).strip())
-    if cleaned.startswith("+84") and len(cleaned) >= 11:
-        rest = cleaned[3:]
-        cleaned = rest if rest.startswith("0") else f"0{rest}"
-    elif cleaned.startswith("84") and len(cleaned) >= 11:
-        rest = cleaned[2:]
-        cleaned = rest if rest.startswith("0") else f"0{rest}"
-    return cleaned
 
 
 def is_welcome_coupon(code: str, allowed_email: Optional[str] = None) -> bool:

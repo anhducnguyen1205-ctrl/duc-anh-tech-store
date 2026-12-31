@@ -7,6 +7,7 @@ from contextlib import closing
 
 from fastapi import HTTPException
 from pydantic import BaseModel, Field
+from backend.phones import require_mobile
 
 MAX_PENDING = 3
 EXPIRED = "Phiên xác minh đã hết hạn. Vui lòng nhận mã mới qua email."
@@ -37,16 +38,14 @@ def _lock(cur, key):
     cur.execute("SELECT pg_advisory_xact_lock(hashtextextended(%s, 0))", ("guest:" + key,))
 
 
-def request_code(payload, get_db, send, normalize_phone, secret):
+def request_code(payload, get_db, send, secret):
     email = payload.email.strip().lower()
     order_code = payload.order_code.strip().upper() or None
-    phone = None if order_code else normalize_phone(payload.phone)
     if not re.fullmatch(r"[a-z0-9._%+'-]+@[a-z0-9.-]+\.[a-z]{2,}", email):
         raise HTTPException(400, "Vui lòng nhập địa chỉ email hợp lệ.")
     if order_code and not re.fullmatch(r"DA[0-9]{4,12}", order_code):
         raise HTTPException(400, "Nhập mã đơn trên email xác nhận, ví dụ DA1024.")
-    if not order_code and not re.fullmatch(r"0[35789][0-9]{8}", phone):
-        raise HTTPException(400, "Nhập số di động Việt Nam gồm 10 chữ số hoặc bắt đầu bằng +84.")
+    phone = None if order_code else require_mobile(payload.phone)
     challenge = secrets.token_urlsafe(24)
     code = f"{secrets.randbelow(1000000):06d}"
     with closing(get_db()) as db, db, db.cursor() as cur:

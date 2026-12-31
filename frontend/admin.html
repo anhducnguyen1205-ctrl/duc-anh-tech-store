@@ -36,8 +36,8 @@
     rel="stylesheet"
   />
   <link rel="stylesheet" href="admin.css" />
-  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js" defer></script>
-  <script src="https://unpkg.com/lucide@latest" defer></script>
+  <script src="vendor/chart-4.4.4.umd.min.js" defer></script>
+  <script src="vendor/lucide-0.474.0.min.js" defer></script>
   <script src="api-config.js" defer></script>
   <script src="operations.js" defer></script>
   <script src="chat-analytics.js" defer></script>
@@ -493,6 +493,10 @@
                 <option value="today">Hôm nay</option>
                 <option value="7">7 ngày qua</option>
                 <option value="30">30 ngày qua</option>
+              </select>
+              <select id="orderSortFilter" class="form-select" aria-label="Sắp xếp đơn hàng">
+                <option value="newest">Sắp xếp: Mới nhất</option>
+                <option value="priority">Sắp xếp: Ưu tiên xử lý</option>
               </select>
               <button type="button" id="clearOrderFilters" class="btn btn-secondary btn-xs order-clear-filters" hidden>Xóa lọc</button>
             </div>

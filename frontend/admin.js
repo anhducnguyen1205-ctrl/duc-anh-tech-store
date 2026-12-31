@@ -14,12 +14,14 @@
     status: "all",
     payment: "all",
     time: "all",
+    sort: "newest",
     search: "",
   };
   const ORDER_FILTER_CONTROLS = {
     status: "orderStatusFilter",
     payment: "orderPaymentFilter",
     time: "orderTimeFilter",
+    sort: "orderSortFilter",
     search: "orderSearchInput",
   };
   const ORDER_PAYMENT_LABELS = {
@@ -2855,6 +2857,43 @@
     return "Giữ đến " + formatDateTimeVN(order.pickup_expires_at, "Asia/Ho_Chi_Minh");
   }
 
+  function activeDeliveryDeadline(order) {
+    if (order.delivery_method === "pickup" || !order.delivery_by) return NaN;
+    const status = normalizeOrderStatus(order.status);
+    if (status === "completed" || status === "cancelled") return NaN;
+    return Date.parse(order.delivery_by);
+  }
+
+  function isDeliveryOverdue(order) {
+    return activeDeliveryDeadline(order) <= Date.now();
+  }
+
+  let deadlineTimer;
+  let nextDeadline = Infinity;
+
+  function scheduleDeliveryCheck() {
+    clearTimeout(deadlineTimer);
+    const now = Date.now();
+    nextDeadline = Infinity;
+    for (const order of state.orders) {
+      const due = activeDeliveryDeadline(order);
+      if (due > now && due < nextDeadline) nextDeadline = due;
+    }
+    if (Number.isFinite(nextDeadline)) {
+      deadlineTimer = setTimeout(renderOrdersTable, Math.min(nextDeadline - now, 2147483647));
+    }
+  }
+
+  function updateOpenOrderDeadline() {
+    const modal = document.getElementById("orderModal");
+    if (!modal.classList.contains("open")) return;
+    const order = state.orders.find(o => o.id === state.activeOrderForPrint?.id);
+    const overdue = order && isDeliveryOverdue(order);
+    for (const el of modal.querySelectorAll(".badge-overdue, .order-overdue-note")) {
+      el.hidden = !overdue;
+    }
+  }
+
   function getShippingTypeLabel(order) {
     if (order.delivery_method === "pickup") {
       return "Nhận tại Cửa hàng Thủ Đức";
@@ -2887,8 +2926,20 @@
     renderOrdersTable();
   }
 
+  function orderPriorityRank(order) {
+    const status = normalizeOrderStatus(order.status);
+    if (isDeliveryOverdue(order)) return 0;
+    if (order.service_status === "pending" || (status === "cancelled" && getOrderPayment(order) === "pending")) return 1;
+    const isFast = Boolean(order.fast_label || order.shipping_type === "express_2h" || order.shipping_type === "express_morning");
+    if (status === "pending") return isFast ? 2 : 3;
+    if (status === "confirmed") return isFast ? 4 : 5;
+    if (status === "shipping") return 6;
+    if (status === "completed") return 7;
+    return 8;
+  }
+
   function getFilteredOrders() {
-    const { delivery, status, payment, time, search } = state.orderFilters;
+    const { delivery, status, payment, time, sort, search } = state.orderFilters;
     const q = search.trim().toLocaleLowerCase("vi-VN");
     const today = new Date();
     today.setHours(0, 0, 0, 0);
@@ -2897,7 +2948,7 @@
     if (time !== "all" && time !== "today") start.setDate(start.getDate() - (Number(time) - 1));
     end.setDate(end.getDate() + 1);
 
-    return state.orders.filter((o) => {
+    const filtered = state.orders.filter((o) => {
       if (delivery !== "all" && o.delivery_method !== delivery) return false;
       const orderStatus = normalizeOrderStatus(o.status);
       if (status === "service") {
@@ -2913,6 +2964,16 @@
       return !q || [o.order_code || `DA${1000 + o.id}`, o.customer_phone, o.customer_name].some(
         (value) => String(value ?? "").toLocaleLowerCase("vi-VN").includes(q)
       );
+    });
+
+    if (sort !== "priority") return filtered;
+    return [...filtered].sort((a, b) => {
+      const rankDiff = orderPriorityRank(a) - orderPriorityRank(b);
+      if (rankDiff !== 0) return rankDiff;
+      const aDue = a.delivery_by ? Date.parse(a.delivery_by) : Number.POSITIVE_INFINITY;
+      const bDue = b.delivery_by ? Date.parse(b.delivery_by) : Number.POSITIVE_INFINITY;
+      if (aDue !== bDue) return aDue - bDue;
+      return (Number(b.id) || 0) - (Number(a.id) || 0);
     });
   }
 
@@ -2946,6 +3007,11 @@
     for (const [filter, id] of Object.entries(ORDER_FILTER_CONTROLS)) {
       const control = document.getElementById(id);
       if (control.value !== filters[filter]) control.value = filters[filter];
+      if (control.tagName === "SELECT") {
+        const changed = filters[filter] !== ORDER_FILTER_DEFAULTS[filter];
+        control.classList.toggle("is-filtered", changed && filter !== "sort");
+        control.classList.toggle("is-priority", filter === "sort" && filters.sort === "priority");
+      }
     }
     document.getElementById("clearOrderFilters").hidden = !Object.entries(ORDER_FILTER_DEFAULTS).some(
       ([key, value]) => filters[key].trim() !== value
@@ -2977,6 +3043,8 @@
   }
 
   function renderOrdersTable() {
+    scheduleDeliveryCheck();
+    updateOpenOrderDeadline();
     const tbody = document.getElementById("ordersTableBody");
     const list = getFilteredOrders();
     const pageCount = Math.max(1, Math.ceil(list.length / ORDER_PAGE_SIZE));
@@ -2992,6 +3060,7 @@
           ? `<span class="badge-o2o badge-o2o-pickup">${adminIcon("store")} Giữ hàng tại Cửa hàng</span>`
           : `<span class="badge-o2o badge-o2o-delivery">${adminIcon("truck")} ${o.fast_label ? "Giao nhanh" : "Giao tận nơi"}</span>`;
         const schedule = pickupDeadline(o) || o.fast_label;
+        const overdue = isDeliveryOverdue(o);
 
         const status = normalizeOrderStatus(o.status);
         const isCancelled = status === "cancelled";
@@ -3035,7 +3104,7 @@
               <div><strong>${escapeHtml(o.customer_name)}</strong></div>
               <div class="customer-phone">${escapeHtml(o.customer_phone)}</div>
             </td>
-            <td>${o2oBadge}${schedule ? `<div class="order-date">${escapeHtml(schedule)}</div>` : ""}</td>
+            <td>${o2oBadge}${overdue ? ' <span class="badge-overdue">Quá hạn giao</span>' : ""}${schedule ? `<div class="order-date${overdue ? " is-overdue" : ""}">${escapeHtml(schedule)}</div>` : ""}</td>
             <td>${renderOrderPaymentBadge(getOrderPayment(o))}</td>
             <td class="price-cell">
               <div class="price-main">${formatVND(o.total_amount)}</div>
@@ -3360,6 +3429,8 @@
   }
 
   function openOrderDetailModal(order) {
+    if (typeof order === "number") order = state.orders.find(o => o.id === order);
+    if (!order) return;
     state.activeOrderForPrint = order;
     const isPickup = order.delivery_method === "pickup";
     const payment = getOrderPayment(order);
@@ -3454,10 +3525,11 @@
             ${
               isPickup
                 ? `<span class="badge-o2o badge-o2o-pickup">${adminIcon("store")} Giữ hàng tại Cửa hàng</span>`
-                : `<span class="badge-o2o badge-o2o-delivery">${adminIcon("truck")} Giao tận nơi</span>`
+                : `<span class="badge-o2o badge-o2o-delivery">${adminIcon("truck")} Giao tận nơi</span> <span class="badge-overdue" hidden>Quá hạn giao</span>`
             }
           </div>
           <div class="detail-line"><strong>Hình thức nhận:</strong> ${escapeHtml(getShippingTypeLabel(order))}</div>
+          <div class="detail-line order-overdue-note" role="status" hidden><strong>Quá hạn giao:</strong> Đã quá mốc dự kiến, vui lòng liên hệ khách xác nhận lại thời gian giao hoặc hủy đơn nếu khách không còn nhu cầu.</div>
           ${pickupDeadline(order) ? `<div class="detail-line">${escapeHtml(pickupDeadline(order))} · tự hủy nếu chưa thanh toán</div>` : ""}
           <div class="detail-line"><strong>${isPickup ? "Cửa hàng giữ hàng" : "Địa chỉ giao hàng"}:</strong> ${escapeHtml(shippingAddress)}</div>
           <div class="detail-line"><strong>Thanh toán:</strong> ${renderOrderPaymentBadge(payment)}</div>
@@ -3498,6 +3570,7 @@
     document.getElementById("printInvoiceArea").innerHTML = buildInvoiceHtml(order);
     renderOrderQuickAction(order);
     openModal("orderModal");
+    updateOpenOrderDeadline();
     window.lucide?.createIcons({ attrs: { "stroke-width": 1.75 } });
   }
 
@@ -3508,6 +3581,9 @@
   }
 
   function initOrdersTab() {
+    document.addEventListener("visibilitychange", () => {
+      if (!document.hidden && Date.now() >= nextDeadline) renderOrdersTable();
+    });
     document.getElementById("orderO2OChips").addEventListener("click", (e) => {
       const chip = e.target.closest(".filter-chip");
       if (!chip) return;

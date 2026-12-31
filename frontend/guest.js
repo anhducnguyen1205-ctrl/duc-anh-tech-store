@@ -1,5 +1,5 @@
 // A checkout verification can be retried on validation errors, but can buy only once.
-window.installGuestOtp = function (root, email, contact, lookup = false) {
+window.installGuestOtp = function (root, email, contact, {lookup = false, readMobile} = {}) {
   const id = root.id + "Code";
   root.innerHTML = `
     <div class="guest-otp-row">
@@ -49,6 +49,10 @@ window.installGuestOtp = function (root, email, contact, lookup = false) {
       hint.textContent = lookup ? "Hãy nhập mã đơn hàng." : "Hãy nhập số điện thoại nhận hàng.";
       return;
     }
+    if (!lookup && !readMobile(contact, message => {
+      hint.classList.add("is-error");
+      hint.textContent = message;
+    })) return;
     if (!email.value.trim() || !email.reportValidity()) {
       email.focus();
       hint.textContent = "Hãy nhập email nhận mã.";
